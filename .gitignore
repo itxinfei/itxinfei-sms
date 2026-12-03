@@ -34,3 +34,8 @@ generatorConfig.xml
 third-party/nacos/derby.log
 third-party/nacos/data/
 third-party/nacos/work/
+
+# 讲义与图片仅保留本地，不纳入版本控制
+/docs/*
+!/docs/index.html
+!/docs/.nojekyll
