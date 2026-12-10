@@ -36,28 +36,28 @@ export default class HistoryRecords extends Vue {
     {
       date: '2020',
       content: '人工智能大咖座谈会',
-      info: '&#91传智播客]您的验证码…',
+      info: '&#91心飞]您的验证码…',
       name: '慕容小鱼',
       type: 0
     },
     {
       date: '2020',
       content: '人工智能大咖座谈会',
-      info: '&#91传智播客]您的验证码…',
+      info: '&#91心飞]您的验证码…',
       name: '慕容小鱼',
       type: 1
     },
     {
       date: '2020',
       content: '人工智能大咖座谈会',
-      info: '&#91传智播客]您的验证码…',
+      info: '&#91心飞]您的验证码…',
       name: '慕容小鱼',
       type: 0
     },
     {
       date: '2020',
       content: '人工智能大咖座谈会',
-      info: '&#91传智播客]您的验证码…',
+      info: '&#91心飞]您的验证码…',
       name: '慕容小鱼',
       type: 1
     }
