@@ -11,18 +11,11 @@
     </parent>
 
     <artifactId>pd-sms-sdk</artifactId>
-    <groupId>com.itheima</groupId>
+    <groupId>com.itxinfei</groupId>
     <name>${project.artifactId}</name>
     <version>1.0.0</version>
     <description>短信SDK模块</description>
 
-    <distributionManagement>
-        <repository>
-            <id>nexus-release</id>
-            <name>Nexus release Repository</name>
-            <url>http://repo.itheima.net/repository/maven-releases/</url>
-        </repository>
-    </distributionManagement>
 
     <dependencies>
         <dependency>

@@ -3,7 +3,7 @@
          xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <groupId>com.itheima</groupId>
+        <groupId>com.itxinfei</groupId>
         <artifactId>sms-backend</artifactId>
         <version>1.0.0</version>
         <relativePath>../</relativePath>
@@ -15,7 +15,7 @@
     <description>短信服务实体模块</description>
     <dependencies>
         <dependency>
-            <groupId>com.itheima</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>pd-tools-common</artifactId>
         </dependency>
 

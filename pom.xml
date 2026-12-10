@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.itheima</groupId>
+    <groupId>com.itxinfei</groupId>
     <artifactId>sms-backend</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
@@ -49,7 +49,7 @@
             <properties>
                 <pom.profile.name>test</pom.profile.name>
                 <!--Nacos配置中心地址-->
-                <pom.nacos.ip>nacos-test.itcast.cn</pom.nacos.ip>
+                <pom.nacos.ip>nacos-test.local</pom.nacos.ip>
                 <pom.nacos.port>8848</pom.nacos.port>
                 <!--Nacos配置中心命名空间,用于支持多环境.这里必须使用ID，不能使用名称,默认为空-->
                 <pom.nacos.namespace>1ed3f65e-a51b-4de3-a2e1-27b3785fbb0f</pom.nacos.namespace>
@@ -124,73 +124,73 @@
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-sms-entity</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-auth-entity</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-auth-api</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <!-- pd-tools -->
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-common</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-j2cache</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-user</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-core</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-databases</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-swagger2</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-dozer</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-log</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-validator</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-jwt</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.itheima</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>pd-tools-xss</artifactId>
                 <version>${pd-tools.version}</version>
             </dependency>
@@ -280,14 +280,6 @@
         </dependency>
     </dependencies>
 
-    <!-- 配置maven项目的远程仓库-->
-    <repositories>
-        <repository>
-            <id>itheima</id>
-            <name>itheima</name>
-            <url>http://repo.itheima.net/repository/maven-releases/</url>
-        </repository>
-    </repositories>
 
     <build>
         <finalName>${project.artifactId}</finalName>

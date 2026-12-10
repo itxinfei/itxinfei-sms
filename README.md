@@ -17,7 +17,6 @@
 ---
 
 ## 🌐 在线体验  
-[演示地址](https://jxd.itheima.net/#/login)  
 👉 推荐使用Chrome浏览器访问，测试账号：`admin/123456`
 
 ![输入图片说明](assets/%E5%8A%9F%E8%83%BD%E7%BB%93%E6%9E%84%E5%9B%BE-1605840544382.png)

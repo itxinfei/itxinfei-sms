@@ -25,9 +25,8 @@ build-master:
     # - yarn build
     - cnpm i
     - npm run build
-    - rm -rf /home/cicd/docker-data/nginx/html/sms.itheima.net
-    - cp -rf ./dist /home/cicd/docker-data/nginx/html/sms.itheima.net
-    # - python /home/tools/cdn.py Action=PushObjectCache ObjectPath=https://pip.itcast.cn/
+    - rm -rf /home/cicd/docker-data/nginx/html/xinfei-sms
+    - cp -rf ./dist /home/cicd/docker-data/nginx/html/xinfei-sms
   tags:
     - centos-aliyun-158
   only:
@@ -40,8 +39,8 @@ build-master:
 #     # - yarn build
 #     - cnpm i
 #     - npm run build
-#     - rm -rf /home/cicd/docker-data/nginx/html/project-dev.itheima.net
-#     - cp -rf ./dist /home/cicd/docker-data/nginx/html/project-dev.itheima.net
+#     - rm -rf /home/cicd/docker-data/nginx/html/xinfei-sms-dev
+#     - cp -rf ./dist /home/cicd/docker-data/nginx/html/xinfei-sms-dev
 #   tags:
 #     - centos-aliyun-158
 #   only:
