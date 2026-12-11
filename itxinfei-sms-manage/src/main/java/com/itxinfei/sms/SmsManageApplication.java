@@ -1,7 +1,7 @@
 package com.itxinfei.sms;
 
-import com.itxinfei.pinda.user.annotation.EnableLoginArgResolver;
-import com.itxinfei.pinda.validator.config.EnableFormValidator;
+import com.itxinfei.sms.tools.user.annotation.EnableLoginArgResolver;
+import com.itxinfei.sms.tools.validator.config.EnableFormValidator;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;

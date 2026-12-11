@@ -15,8 +15,13 @@
     <description>短信服务实体模块</description>
     <dependencies>
         <dependency>
-            <groupId>com.itxinfei</groupId>
-            <artifactId>pd-tools-common</artifactId>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>1.5.20</version>
         </dependency>
 
         <dependency>

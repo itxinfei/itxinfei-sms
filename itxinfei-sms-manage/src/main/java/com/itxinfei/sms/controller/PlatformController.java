@@ -2,10 +2,10 @@ package com.itxinfei.sms.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.itxinfei.sms.annotation.DefaultParams;
-import com.itxinfei.pinda.base.BaseController;
-import com.itxinfei.pinda.base.R;
-import com.itxinfei.pinda.database.mybatis.conditions.Wraps;
-import com.itxinfei.pinda.database.mybatis.conditions.query.LbqWrapper;
+import com.itxinfei.sms.tools.base.BaseController;
+import com.itxinfei.sms.tools.base.R;
+import com.itxinfei.sms.tools.database.mybatis.conditions.Wraps;
+import com.itxinfei.sms.tools.database.mybatis.conditions.query.LbqWrapper;
 import com.itxinfei.sms.dto.PlatformDTO;
 import com.itxinfei.sms.entity.PlatformEntity;
 import com.itxinfei.sms.service.PlatformService;

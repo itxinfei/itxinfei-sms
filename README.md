@@ -48,13 +48,14 @@
 | 服务模块       | 端口  | 核心功能                     |
 |----------------|-------|------------------------------|
 | itxinfei-sms-manage  | 8770  | 后台管理服务（签名/模板管理）|
-| pa-sms-api     | 8771  | 短信接收服务（API网关）      |
+| itxinfei-sms-api     | 8771  | 短信接收服务（API网关）      |
+| itxinfei-sms-tools   | -     | 公共基础库（响应体/分页/异常/校验） |
 | itxinfei-sms-server  | 8772  | 短信发送服务（通道调度）     |
 
 ---
 ### 🔗 项目链接 & 社区支持  
 ![微信公众号二维码](wechat-qr.jpg)  
-🚀 项目地址：[https://gitee.com/itxinfei/jixinda](https://gitee.com/itxinfei/jixinda)  
+🚀 项目地址：[https://gitee.com/itxinfei/itxinfei-sms](https://gitee.com/itxinfei/itxinfei-sms)  
 👥 QQ交流群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0&jump_from=webapi&authKey=QHSRnxQvu+h5S3AXGn/DSHrVPiFQAYEk6bSlCE1lS276SFjQAUagV4FG7bHf0OSM)  
 📧 邮箱支持：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 

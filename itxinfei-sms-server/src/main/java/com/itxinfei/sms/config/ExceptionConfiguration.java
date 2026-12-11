@@ -1,6 +1,6 @@
 package com.itxinfei.sms.config;
 
-import com.itxinfei.pinda.common.handler.DefaultGlobalExceptionHandler;
+import com.itxinfei.sms.tools.common.handler.DefaultGlobalExceptionHandler;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ControllerAdvice;

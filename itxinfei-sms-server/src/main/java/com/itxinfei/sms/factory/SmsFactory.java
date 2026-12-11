@@ -254,7 +254,7 @@ public class SmsFactory {
                 //   当前通道失败次数大于 固定阈值的固定因子时  执行预排序通道  异步启动
                 log.info("当前通道失败次数大于 固定阈值的固定因子时  执行预排序通道  异步启动 buildNewConnect");
 
-                //通道选举, 调用方法：com.itxinfei.pinda.service.impl.ConfigServiceImpl.listForNewConnect
+                //通道选举, 调用方法：com.itxinfei.sms.tools.service.impl.ConfigServiceImpl.listForNewConnect
                 smsConnectLoader.buildNewConnect();     //通道选举
             }
             // 设置通道失败次数异常时间 10分钟，代表十分钟内失败次数达到阈值就会被切换掉

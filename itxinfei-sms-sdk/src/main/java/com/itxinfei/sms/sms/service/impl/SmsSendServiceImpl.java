@@ -23,13 +23,13 @@ import org.springframework.util.CollectionUtils;
 @Service
 @Slf4j
 public class SmsSendServiceImpl implements SmsSendService {
-    @Value("${itheima.sms.auth}")
+    @Value("${itxinfei.sms.auth}")
     private boolean auth;
-    @Value("${itheima.sms.domain}")
+    @Value("${itxinfei.sms.domain}")
     private String domain;
-    @Value("${itheima.sms.accessKeyId}")
+    @Value("${itxinfei.sms.accessKeyId}")
     private String accessKeyId;
-    @Value("${itheima.sms.accessKeySecret}")
+    @Value("${itxinfei.sms.accessKeySecret}")
     private String accessKeySecret;
 
     private String send = "/sms/send";

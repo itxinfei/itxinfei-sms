@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.itxinfei.sms.dto.SmsParamsDTO;
 import com.itxinfei.sms.service.SmsSendService;
 import com.itxinfei.sms.service.impl.SmsSendServiceImpl;
-import com.itxinfei.pinda.utils.SpringUtils;
+import com.itxinfei.sms.tools.utils.SpringUtils;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
 import lombok.extern.slf4j.Slf4j;

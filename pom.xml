@@ -19,6 +19,7 @@
 
     <modules>
         <module>itxinfei-sms-entity</module>
+        <module>itxinfei-sms-tools</module>
         <module>itxinfei-sms-server</module>
         <module>itxinfei-sms-api</module>
         <module>itxinfei-sms-manage</module>
@@ -70,7 +71,6 @@
     </profiles>
 
     <properties>
-        <pd-tools.version>1.0.0</pd-tools.version>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -130,69 +130,8 @@
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>pd-auth-entity</artifactId>
+                <artifactId>itxinfei-sms-tools</artifactId>
                 <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-auth-api</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <!-- pd-tools -->
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-common</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-j2cache</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-user</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-core</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-databases</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-swagger2</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-dozer</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-log</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-validator</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-jwt</artifactId>
-                <version>${pd-tools.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.itxinfei</groupId>
-                <artifactId>pd-tools-xss</artifactId>
-                <version>${pd-tools.version}</version>
             </dependency>
             <!-- 持久层相关 -->
             <dependency>

@@ -8,7 +8,7 @@ import com.itxinfei.sms.model.ServerTopic;
 import com.itxinfei.sms.service.ConfigService;
 import com.itxinfei.sms.service.impl.SignatureServiceImpl;
 import com.itxinfei.sms.service.impl.TemplateServiceImpl;
-import com.itxinfei.pinda.utils.SpringUtils;
+import com.itxinfei.sms.tools.utils.SpringUtils;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;

@@ -1,6 +1,6 @@
 package com.itxinfei.sms.controller;
 
-import com.itxinfei.pinda.base.R;
+import com.itxinfei.sms.tools.base.R;
 import com.itxinfei.sms.dto.SmsBatchParamsDTO;
 import com.itxinfei.sms.dto.SmsParamsDTO;
 import com.itxinfei.sms.exception.SmsException;

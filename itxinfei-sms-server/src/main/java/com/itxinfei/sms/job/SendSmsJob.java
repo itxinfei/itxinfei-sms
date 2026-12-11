@@ -1,7 +1,7 @@
 package com.itxinfei.sms.job;
 
 import com.itxinfei.sms.config.RedisLock;
-import com.itxinfei.pinda.utils.DateUtils;
+import com.itxinfei.sms.tools.utils.DateUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;

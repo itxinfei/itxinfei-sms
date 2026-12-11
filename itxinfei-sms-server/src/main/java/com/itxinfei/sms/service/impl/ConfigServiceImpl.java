@@ -8,7 +8,7 @@ import com.itxinfei.sms.entity.SendLogEntity;
 import com.itxinfei.sms.mapper.ConfigMapper;
 import com.itxinfei.sms.mapper.SendLogMapper;
 import com.itxinfei.sms.service.ConfigService;
-import com.itxinfei.pinda.utils.DateUtils;
+import com.itxinfei.sms.tools.utils.DateUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -13,7 +13,7 @@ import com.aliyuncs.profile.DefaultProfile;
 import com.aliyuncs.profile.IClientProfile;
 import com.itxinfei.sms.entity.SignatureEntity;
 import com.itxinfei.sms.entity.SmsConfig;
-import com.itxinfei.pinda.utils.DateUtils;
+import com.itxinfei.sms.tools.utils.DateUtils;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.LocalDateTime;

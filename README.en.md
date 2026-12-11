@@ -1,10 +1,10 @@
-# Jixinda SMS Platform (jixinda)
+# XINFEI SMS Platform (itxinfei-sms)
 
 [中文](README.md) · English
 
 An enterprise SMS platform that centralises short-message delivery. As message volume grows, the usual approach runs into three problems: every service integrates the carriers again on its own, channels cannot fail over automatically, and there is no central view of delivery statistics.
 
-Jixinda answers with three capabilities:
+XINFEI answers with three capabilities:
 
 - **Unified access** — one standard SDK/API for every caller
 - **Smart routing** — dynamic channel election and failover
