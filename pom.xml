@@ -11,18 +11,18 @@
     </parent>
 
     <groupId>com.itxinfei</groupId>
-    <artifactId>sms-backend</artifactId>
+    <artifactId>itxinfei-sms-backend</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>${project.artifactId}</name>
     <description>心飞短信业务系统服务父</description>
 
     <modules>
-        <module>pd-sms-entity</module>
-        <module>pd-sms-server</module>
-        <module>pd-sms-api</module>
-        <module>pd-sms-manage</module>
-        <module>pd-sms-sdk</module>
+        <module>itxinfei-sms-entity</module>
+        <module>itxinfei-sms-server</module>
+        <module>itxinfei-sms-api</module>
+        <module>itxinfei-sms-manage</module>
+        <module>itxinfei-sms-sdk</module>
     </modules>
 
     <profiles>
@@ -125,7 +125,7 @@
             </dependency>
             <dependency>
                 <groupId>com.itxinfei</groupId>
-                <artifactId>pd-sms-entity</artifactId>
+                <artifactId>itxinfei-sms-entity</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

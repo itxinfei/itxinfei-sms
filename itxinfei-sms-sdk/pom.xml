@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
 
-    <artifactId>pd-sms-sdk</artifactId>
+    <artifactId>itxinfei-sms-sdk</artifactId>
     <groupId>com.itxinfei</groupId>
     <name>${project.artifactId}</name>
     <version>1.0.0</version>
