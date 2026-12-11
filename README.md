@@ -56,13 +56,13 @@
 ![微信公众号二维码](wechat-qr.jpg)  
 🚀 项目地址：[https://gitee.com/itxinfei/jixinda](https://gitee.com/itxinfei/jixinda)  
 👥 QQ交流群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0&jump_from=webapi&authKey=QHSRnxQvu+h5S3AXGn/DSHrVPiFQAYEk6bSlCE1lS276SFjQAUagV4FG7bHf0OSM)  
-📧 邮箱支持：[747011882@qq.com](http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=f0hLSE9OTkdHTT8ODlEcEBI)
+📧 邮箱支持：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 
 ## 联系
 
 心飞系列项目之一，持续维护与迭代；有问题欢迎直接交流：
 
-- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
 - 微信公众号：心飞为你飞
 - Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
