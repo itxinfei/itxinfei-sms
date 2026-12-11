@@ -6,7 +6,7 @@ vue2 + ts + spa
 
 ## 对外访问
 
-https://sms.itheima.net
+
 
 ## Project setup
 

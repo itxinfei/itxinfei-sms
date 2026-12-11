@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
 
-    <include resource="com/itheima/pinda/log/logback/pinda-defaults.xml"/>
+    <include resource="com/itxinfei/pinda/log/logback/pinda-defaults.xml"/>
 
     <springProfile name="test,docker,prod">
         <logger name="com.itxinfei.sms.controller" additivity="true" level="${log.level.controller}">

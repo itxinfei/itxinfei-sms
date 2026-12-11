@@ -15,7 +15,7 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>${project.artifactId}</name>
-    <description>集信达业务系统服务父</description>
+    <description>心飞短信业务系统服务父</description>
 
     <modules>
         <module>pd-sms-entity</module>
