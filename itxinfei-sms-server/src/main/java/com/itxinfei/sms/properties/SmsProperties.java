@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
  */
 @Data
 @Component
-@ConfigurationProperties(prefix = "pinda.sms")
+@ConfigurationProperties(prefix = "itxinfei.sms")
 @RefreshScope
 public class SmsProperties {
     // 消息最大失败次数

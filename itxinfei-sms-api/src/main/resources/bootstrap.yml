@@ -1,4 +1,4 @@
-pinda:
+itxinfei:
   local-ip: ${LOCAL_IP:${spring.cloud.client.ip-address}}   # docker部署时，需要指定， 表示的运行该服务的宿主机IP
   nacos:
     ip: ${NACOS_IP:@pom.nacos.ip@}
@@ -15,15 +15,15 @@ spring:
   cloud:
     nacos:
       config:
-        server-addr: ${pinda.nacos.ip}:${pinda.nacos.port}
+        server-addr: ${itxinfei.nacos.ip}:${itxinfei.nacos.port}
         file-extension: yml
-        namespace: ${pinda.nacos.namespace}
+        namespace: ${itxinfei.nacos.namespace}
         shared-dataids: common.yml,redis.yml,mysql.yml
         refreshable-dataids: common.yml
         enabled: true
       discovery:
-        server-addr: ${pinda.nacos.ip}:${pinda.nacos.port}
-        namespace: ${pinda.nacos.namespace}
+        server-addr: ${itxinfei.nacos.ip}:${itxinfei.nacos.port}
+        namespace: ${itxinfei.nacos.namespace}
         metadata:
           management.context-path: ${server.servlet.context-path:}${spring.mvc.servlet.path:}${management.endpoints.web.base-path:}
 
