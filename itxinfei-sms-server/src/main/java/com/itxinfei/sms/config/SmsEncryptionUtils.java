@@ -1,6 +1,7 @@
 package com.itxinfei.sms.config;
 
-import com.alibaba.nacos.common.util.Md5Utils;
+import org.apache.commons.codec.digest.DigestUtils;
+import java.nio.charset.StandardCharsets;
 
 public class SmsEncryptionUtils {
     /**
@@ -32,6 +33,6 @@ public class SmsEncryptionUtils {
         System.arraycopy(cakss, 0, md5Bytes, accessKeyIds.length, cakss.length);
         System.arraycopy(accessKeySecrets, 0, md5Bytes, cakss.length, accessKeySecrets.length);
 
-        return Md5Utils.getMD5(Md5Utils.getMD5(md5Bytes).getBytes());
+        return DigestUtils.md5Hex(DigestUtils.md5Hex(md5Bytes).getBytes(StandardCharsets.UTF_8));
     }
 }

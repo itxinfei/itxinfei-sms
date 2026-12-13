@@ -1,7 +1,7 @@
 package com.itxinfei.sms.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.entity.PlatformEntity;
 import com.itxinfei.sms.mapper.PlatformMapper;
 import com.itxinfei.sms.service.PlatformService;

@@ -1,14 +1,14 @@
 package com.itxinfei.sms.dto;
 
 import com.itxinfei.sms.entity.ReceiveLogEntity;
-import io.swagger.annotations.ApiModel;
 import lombok.Data;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * 接收日志表
  */
 @Data
-@ApiModel(description = "接收日志表")
+@Schema(description = "接收日志表")
 public class ReceiveLogDTO extends ReceiveLogEntity {
 
 }

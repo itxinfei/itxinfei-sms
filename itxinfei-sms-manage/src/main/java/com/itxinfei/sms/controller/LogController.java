@@ -10,10 +10,6 @@ import com.itxinfei.sms.tools.utils.DateUtils;
 import com.itxinfei.sms.vo.ReceiveLogVO;
 import com.itxinfei.sms.vo.SendLogPageVO;
 import com.itxinfei.sms.vo.SendLogVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,6 +21,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 
 /**
@@ -35,7 +34,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("log")
-@Api(tags = "日志")
+@Tag(name = "日志")
 public class LogController extends BaseController {
     @Autowired
     private SendLogService sendLogService;
@@ -43,15 +42,7 @@ public class LogController extends BaseController {
     private ReceiveLogService receiveLogService;
 
     @GetMapping("sendPage")
-    @ApiOperation("发送日志")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "发送日志")
     public R<Page<SendLogVO>> sendPage(SendLogVO sendLogVO) {
         Page<SendLogVO> page = getPage();
         Map<String, Object> params = new HashMap<>();
@@ -68,15 +59,7 @@ public class LogController extends BaseController {
     }
 
     @GetMapping("receivePage")
-    @ApiOperation("接收日志")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "接收日志")
     public R<Page<ReceiveLogVO>> receivePage(ReceiveLogVO receiveLogVO) {
         Page<ReceiveLogVO> page = getPage();
         Map<String, Object> params = new HashMap<>();
@@ -92,7 +75,7 @@ public class LogController extends BaseController {
     }
 
     @GetMapping("{id}")
-    @ApiOperation("信息")
+    @Operation(summary = "信息")
     public R<SendLogEntity> get(@PathVariable("id") Long id) {
         SendLogEntity data = sendLogService.getById(id);
 
@@ -101,15 +84,7 @@ public class LogController extends BaseController {
 
 
     @GetMapping("sendLogPage")
-    @ApiOperation("发送记录")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "发送记录")
     public R<Page<SendLogPageVO>> sendLogPage(SendLogPageVO sendLogPageVO) {
         Page<SendLogPageVO> page = getPage();
         Page<SendLogPageVO> sendLogVOPage = sendLogService.sendLogPage(page, sendLogPageVO);

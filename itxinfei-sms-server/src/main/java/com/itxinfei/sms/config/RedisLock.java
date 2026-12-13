@@ -88,7 +88,7 @@ public class RedisLock {
             if (result != null && result)
                 return token;
         } finally {
-            RedisConnectionUtils.releaseConnection(conn, factory,false);
+            RedisConnectionUtils.releaseConnection(conn, factory);
         }
         return null;
     }
@@ -112,7 +112,7 @@ public class RedisLock {
             if (result != null && result > 0)
                 return true;
         } finally {
-            RedisConnectionUtils.releaseConnection(conn, factory,false);
+            RedisConnectionUtils.releaseConnection(conn, factory);
         }
 
         return false;

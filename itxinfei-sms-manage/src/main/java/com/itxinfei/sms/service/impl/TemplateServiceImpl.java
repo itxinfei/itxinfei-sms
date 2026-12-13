@@ -3,7 +3,7 @@ package com.itxinfei.sms.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.dto.TemplateDTO;
 import com.itxinfei.sms.entity.TemplateEntity;
 import com.itxinfei.sms.entity.base.BaseEntity;

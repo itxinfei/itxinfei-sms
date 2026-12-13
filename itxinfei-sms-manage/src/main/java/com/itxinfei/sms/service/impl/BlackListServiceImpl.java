@@ -2,16 +2,24 @@ package com.itxinfei.sms.service.impl;
 
 import cn.afterturn.easypoi.excel.ExcelImportUtil;
 import cn.afterturn.easypoi.excel.entity.ImportParams;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.tools.base.R;
 import com.itxinfei.sms.entity.BlackListEntity;
 import com.itxinfei.sms.excel.BlackListExcelDTO;
 import com.itxinfei.sms.mapper.BlackListMapper;
 import com.itxinfei.sms.service.BlackListService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import lombok.SneakyThrows;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
@@ -27,8 +35,9 @@ import java.util.regex.Pattern;
  *
  */
 @Service
-@Slf4j
 public class BlackListServiceImpl extends ServiceImpl<BlackListMapper, BlackListEntity> implements BlackListService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(BlackListServiceImpl.class);
 
     private static Pattern PHONE_PATTERN = Pattern.compile("^[1]\\d{10}$");
 
@@ -39,7 +48,7 @@ public class BlackListServiceImpl extends ServiceImpl<BlackListMapper, BlackList
         List<BlackListExcelDTO> blackListExcelDTOs = ExcelImportUtil.importExcel(file.getInputStream(), BlackListExcelDTO.class, importParams);
 
         int total = blackListExcelDTOs.size();
-        log.debug("黑名单导入 解析文件:{} 条", total);
+        LOG.debug("黑名单导入 解析文件:{} 条", total);
         List<String> nullErrorMsg = new ArrayList<>();
         List<String> matchErrorMsg = new ArrayList<>();
         List<String> duplicateErrorMsg = new ArrayList<>();
@@ -63,14 +72,14 @@ public class BlackListServiceImpl extends ServiceImpl<BlackListMapper, BlackList
                 if (e.getClass().getName().equals("org.springframework.dao.DuplicateKeyException")) {
                     duplicateErrorMsg.add("第" + (i + 1) + "条");
                 } else {
-                    log.warn("入库异常 {} ：", e.getClass().getName(), e);
+        LOG.warn("入库异常 {} ：", e.getClass().getName(), e);
                 }
             }
         }
 
 
         int fail = nullErrorMsg.size() + matchErrorMsg.size() + duplicateErrorMsg.size();
-        log.debug("黑名单导入 入库成功:{} 条", (total - fail));
+        LOG.debug("黑名单导入 入库成功:{} 条", (total - fail));
         Map result = new HashMap<>();
         result.put("total", total);
         result.put("success", total - fail);

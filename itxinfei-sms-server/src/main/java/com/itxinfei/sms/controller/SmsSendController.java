@@ -5,8 +5,6 @@ import com.itxinfei.sms.tools.base.R;
 import com.itxinfei.sms.entity.*;
 import com.itxinfei.sms.service.*;
 import com.itxinfei.sms.tools.utils.DateUtils;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 
 /**
@@ -29,7 +29,7 @@ import java.util.UUID;
  */
 @RestController
 @RequestMapping("sms")
-@Api(tags = "短信")
+@Tag(name = "短信")
 @Slf4j
 public class SmsSendController {
 
@@ -58,7 +58,7 @@ public class SmsSendController {
     private PlatformEntity platformEntity;
 
     @PostMapping("simulation")
-    @ApiOperation("模拟发送")
+    @Operation(summary = "模拟发送")
     public R send(@RequestParam("date") String date, @RequestParam Integer num) {
         log.info("模拟发送 date:{}", date);
         if (num <= 0) {

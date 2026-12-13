@@ -1,8 +1,8 @@
 package com.itxinfei.sms.dto;
 
 import com.itxinfei.sms.entity.ManualProcessEntity;
-import io.swagger.annotations.ApiModel;
 import lombok.Data;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * 人工处理任务表
@@ -10,7 +10,7 @@ import lombok.Data;
  * @author 传智播客
  */
 @Data
-@ApiModel(description = "人工处理任务表")
+@Schema(description = "人工处理任务表")
 public class ManualProcessDTO extends ManualProcessEntity {
 
 }

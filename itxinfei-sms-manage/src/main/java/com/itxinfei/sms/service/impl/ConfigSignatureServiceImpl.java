@@ -1,13 +1,19 @@
 package com.itxinfei.sms.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.dto.ConfigDTO;
 import com.itxinfei.sms.entity.ConfigSignatureEntity;
 import com.itxinfei.sms.mapper.ConfigSignatureMapper;
 import com.itxinfei.sms.service.ConfigSignatureService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
@@ -17,8 +23,9 @@ import java.util.stream.Collectors;
  * 配置—签名表
  */
 @Service
-@Slf4j
 public class ConfigSignatureServiceImpl extends ServiceImpl<ConfigSignatureMapper, ConfigSignatureEntity> implements ConfigSignatureService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ConfigSignatureServiceImpl.class);
 
     @Override
     public void merge(ConfigDTO entity) {
@@ -38,7 +45,7 @@ public class ConfigSignatureServiceImpl extends ServiceImpl<ConfigSignatureMappe
             if (!CollectionUtils.isEmpty(deleteIds)) {
                 wrapper.in(ConfigSignatureEntity::getSignatureId, deleteIds);
                 this.remove(wrapper);
-                log.info("删除成功 config:{} deleteIds:{}", entity.getId(), deleteIds);
+        LOG.info("删除成功 config:{} deleteIds:{}", entity.getId(), deleteIds);
             }
             if (!CollectionUtils.isEmpty(addIds)) {
                 List<ConfigSignatureEntity> configSignatureEntities = addIds.stream().map(item -> {
@@ -48,7 +55,7 @@ public class ConfigSignatureServiceImpl extends ServiceImpl<ConfigSignatureMappe
                     return configSignatureEntity;
                 }).collect(Collectors.toList());
                 this.saveBatch(configSignatureEntities);
-                log.info("新增成功 config:{} addIds:{}", entity.getId(), addIds);
+        LOG.info("新增成功 config:{} addIds:{}", entity.getId(), addIds);
             }
         }
     }

@@ -1,11 +1,9 @@
 package com.itxinfei.sms.vo;
-
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * @author Administrator
@@ -14,17 +12,17 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel("数量统计")
+@Schema(description = "数量统计")
 public class StatisticsCountVO {
 
-    @ApiModelProperty("总数")
+    @Schema(description = "总数")
     private int count;
-    @ApiModelProperty("成功数")
+    @Schema(description = "成功数")
     private int success;
-    @ApiModelProperty("失败数")
+    @Schema(description = "失败数")
     private int fail;
-    @ApiModelProperty("时间")
+    @Schema(description = "时间")
     private String date;
-    @ApiModelProperty("成功率")
+    @Schema(description = "成功率")
     private String successRate;
 }

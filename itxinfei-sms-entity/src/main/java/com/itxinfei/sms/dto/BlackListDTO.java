@@ -1,15 +1,15 @@
 package com.itxinfei.sms.dto;
 
 import com.itxinfei.sms.entity.BlackListEntity;
-import io.swagger.annotations.ApiModel;
 import lombok.Data;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 
 /**
  * 黑名单
  */
 @Data
-@ApiModel(description = "黑名单")
+@Schema(description = "黑名单")
 public class BlackListDTO extends BlackListEntity {
 
 }

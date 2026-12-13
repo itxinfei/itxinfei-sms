@@ -1,7 +1,7 @@
 package com.itxinfei.sms.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.sms.entity.SendLogEntity;
 import com.itxinfei.sms.vo.MarketingStatisticsCountVO;
 import com.itxinfei.sms.vo.SendLogPageVO;

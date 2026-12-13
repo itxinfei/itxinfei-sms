@@ -1,8 +1,8 @@
 package com.itxinfei.sms.dto;
 
 import com.itxinfei.sms.entity.ConfigTemplateEntity;
-import io.swagger.annotations.ApiModel;
 import lombok.Data;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 
 /**
@@ -12,7 +12,7 @@ import lombok.Data;
  *
  */
 @Data
-@ApiModel(description = "配置—模板表")
+@Schema(description = "配置—模板表")
 public class ConfigTemplateDTO extends ConfigTemplateEntity {
 
 }

@@ -1,6 +1,6 @@
 package com.itxinfei.sms.service.impl;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.sms.dto.SmsBatchParamsDTO;
 import com.itxinfei.sms.dto.SmsParamsDTO;
 import com.itxinfei.sms.dto.SmsSendDTO;

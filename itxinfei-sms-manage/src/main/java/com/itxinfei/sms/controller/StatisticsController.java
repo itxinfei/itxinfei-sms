@@ -14,10 +14,6 @@ import com.itxinfei.sms.tools.utils.DateUtils;
 import com.itxinfei.sms.vo.MarketingStatisticsCountVO;
 import com.itxinfei.sms.vo.SendLogVO;
 import com.itxinfei.sms.vo.StatisticsCountVO;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,6 +25,9 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.*;
 import java.util.stream.Collectors;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 
 /**
@@ -39,7 +38,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("statistics")
-@Api(tags = "统计")
+@Tag(name = "统计")
 public class StatisticsController extends BaseController {
     @Autowired
     private SendLogService sendLogService;
@@ -47,13 +46,7 @@ public class StatisticsController extends BaseController {
     private ReceiveLogService receiveLogService;
 
     @GetMapping("count/page")
-    @ApiOperation("发送量统计(列表)")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "发送量统计(列表)")
     public R<Page<StatisticsCountVO>> countPage(SendLogVO sendLogVO) {
         Page<StatisticsCountVO> page = getPage();
         Map<String, Object> params = new HashMap<>();
@@ -69,31 +62,23 @@ public class StatisticsController extends BaseController {
     }
 
     @GetMapping("count")
-    @ApiOperation("发送量统计")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间", paramType = "query", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间", paramType = "query", required = true, dataType = "String")
-    })
+    @Operation(summary = "发送量统计")
     public R<StatisticsCountVO> count() {
         LocalDateTime start = getStartCreateTime();
         LocalDateTime end = getEndCreateTime();
 
         LambdaQueryWrapper<SendLogEntity> countWrapper = new LambdaQueryWrapper<>();
         countWrapper.between(BaseEntity::getCreateTime, start, end);
-        int count = sendLogService.count(countWrapper);
+        int count = (int) sendLogService.count(countWrapper);
 
         countWrapper.eq(SendLogEntity::getStatus, 1);// 成功
-        int success = sendLogService.count(countWrapper);
+        int success = (int) sendLogService.count(countWrapper);
 
         return R.success(StatisticsCountVO.builder().count(count).success(success).fail(count - success).build());
     }
 
     @GetMapping("trend")
-    @ApiOperation("发送量趋势")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间", paramType = "query", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间", paramType = "query", required = true, dataType = "String")
-    })
+    @Operation(summary = "发送量趋势")
     public R trend() {
         Map params = new HashMap();
         if (getStartCreateTime() != null)
@@ -130,11 +115,7 @@ public class StatisticsController extends BaseController {
     }
 
     @GetMapping("countForConfig")
-    @ApiOperation("各通道成功量（条）")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间", paramType = "query", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间", paramType = "query", required = true, dataType = "String")
-    })
+    @Operation(summary = "各通道成功量（条）")
     public R<List<Map>> countForConfig() {
         Map params = new HashMap();
         if (getStartCreateTime() != null)
@@ -148,11 +129,7 @@ public class StatisticsController extends BaseController {
     }
 
     @GetMapping("rateForConfig")
-    @ApiOperation("各通道送达率")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间", paramType = "query", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间", paramType = "query", required = true, dataType = "String")
-    })
+    @Operation(summary = "各通道送达率")
     public R<Map> rateForConfig() {
         Map params = new HashMap();
         if (getStartCreateTime() != null)
@@ -169,11 +146,7 @@ public class StatisticsController extends BaseController {
     }
 
     @GetMapping("top10")
-    @ApiOperation("应用发送数量TOP10")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间", paramType = "query", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间", paramType = "query", required = true, dataType = "String")
-    })
+    @Operation(summary = "应用发送数量TOP10")
     public R top10() {
         Map params = new HashMap();
         if (getStartCreateTime() != null)
@@ -184,9 +157,9 @@ public class StatisticsController extends BaseController {
 
         LambdaQueryWrapper<ReceiveLogEntity> countWrapper = new LambdaQueryWrapper<>();
         countWrapper.between((getStartCreateTime() != null && getEndCreateTime() != null), BaseEntity::getCreateTime, getStartCreateTime(), getEndCreateTime());
-        int count = receiveLogService.count(countWrapper);
+        int count = (int) receiveLogService.count(countWrapper);
         countWrapper.eq(ReceiveLogEntity::getStatus, 1);// 成功
-        int success = receiveLogService.count(countWrapper);
+        int success = (int) receiveLogService.count(countWrapper);
 
         List<StatisticsCountVO> logs = receiveLogService.top10(params);
 
@@ -219,11 +192,7 @@ public class StatisticsController extends BaseController {
     }
 
     @GetMapping("marketingTrend")
-    @ApiOperation("营销短信发送量趋势")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间", paramType = "query", required = true, dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间", paramType = "query", required = true, dataType = "String")
-    })
+    @Operation(summary = "营销短信发送量趋势")
     public R marketingTrend() {
         String platformId = "00000";// 营销平台id  先写死
         Map params = new HashMap();
@@ -238,9 +207,9 @@ public class StatisticsController extends BaseController {
         LambdaQueryWrapper<ReceiveLogEntity> countWrapper = new LambdaQueryWrapper<>();
         countWrapper.between((getStartCreateTime() != null && getEndCreateTime() != null), BaseEntity::getCreateTime, getStartCreateTime(), getEndCreateTime());
         countWrapper.eq(ReceiveLogEntity::getPlatformId, platformId);
-        int count = receiveLogService.count(countWrapper);
+        int count = (int) receiveLogService.count(countWrapper);
         countWrapper.eq(ReceiveLogEntity::getStatus, 1);// 成功
-        int success = receiveLogService.count(countWrapper);
+        int success = (int) receiveLogService.count(countWrapper);
 
         // 构建时间数组
         List<String> days = getDays(getStartCreateTime(), getEndCreateTime(), "M.d");

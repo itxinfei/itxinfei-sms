@@ -1,6 +1,6 @@
 package com.itxinfei.sms.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.entity.ConfigSignatureEntity;
 import com.itxinfei.sms.mapper.ConfigSignatureMapper;
 import com.itxinfei.sms.service.ConfigSignatureService;

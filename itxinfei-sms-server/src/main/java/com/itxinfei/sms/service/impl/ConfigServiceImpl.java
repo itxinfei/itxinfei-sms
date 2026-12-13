@@ -1,7 +1,7 @@
 package com.itxinfei.sms.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.dto.ConfigDTO;
 import com.itxinfei.sms.entity.ConfigEntity;
 import com.itxinfei.sms.entity.SendLogEntity;
@@ -9,12 +9,26 @@ import com.itxinfei.sms.mapper.ConfigMapper;
 import com.itxinfei.sms.mapper.SendLogMapper;
 import com.itxinfei.sms.service.ConfigService;
 import com.itxinfei.sms.tools.utils.DateUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.ValueOperations;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.util.*;
@@ -28,8 +42,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *
  */
 @Service
-@Slf4j
 public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> implements ConfigService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ConfigServiceImpl.class);
 
     @Autowired
     private RedisTemplate redisTemplate;
@@ -45,7 +60,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
         //获取Redis的通道列表
         ValueOperations<String, List<ConfigEntity>> ops = redisTemplate.opsForValue();
         List<ConfigEntity> configEntities = ops.get("listForConnect");
-        log.info("listForConnect value for cache: {}", configEntities);
+        LOG.info("listForConnect value for cache: {}", configEntities);
 
         //如果Redis中不存在，查询数据库
         if (CollectionUtils.isEmpty(configEntities)) {
@@ -55,7 +70,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
             wrapper.eq(ConfigEntity::getIsEnable, 1);
             wrapper.orderByAsc(ConfigEntity::getLevel);
             configEntities = super.list(wrapper);
-            log.info("listForConnect value for db: {}", configEntities);
+        LOG.info("listForConnect value for db: {}", configEntities);
             ops.set("listForConnect", configEntities, 60, TimeUnit.SECONDS);
         }
         return configEntities;
@@ -79,7 +94,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
         ConfigEntity firstConfigEntity = null;
         if (it.hasNext()) {
             firstConfigEntity = it.next();
-            log.info("当前第一级别通道:{}", firstConfigEntity);
+        LOG.info("当前第一级别通道:{}", firstConfigEntity);
         }
 
         // 3 排除第一级别配置，查询可用通道配置
@@ -88,7 +103,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
         queryWrapper.eq(ConfigEntity::getIsActive, 1);
         queryWrapper.orderByAsc(ConfigEntity::getLevel);
         List<ConfigEntity> list = baseMapper.selectList(queryWrapper);
-        log.info("全部开启通道:{}", list);
+        LOG.info("全部开启通道:{}", list);
 
 
         //获取当前时间前一个小时的时间
@@ -124,7 +139,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
          * 5. 根据最近一小时内发送成功进行通道排序
          */
         configDTOS.sort(Comparator.comparing(ConfigDTO::getLastSuccessNumInAnHour, Collections.reverseOrder()).thenComparing(ConfigDTO::getLevel, Collections.reverseOrder()));
-        log.info("第一轮排序后:{}", configDTOS);
+        LOG.info("第一轮排序后:{}", configDTOS);
 
         /**
          * 6. 如果最近一个小时内没有发送成功的通道，执行以下排序方案:
@@ -143,7 +158,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
             });
             //次数相同，按级别排序
             configDTOS.sort(Comparator.comparing(ConfigDTO::getLastSuccessNum, Collections.reverseOrder()).thenComparing(ConfigDTO::getLevel));
-            log.info("第二轮排序后:{}", configDTOS);
+        LOG.info("第二轮排序后:{}", configDTOS);
         }
 
         int level = 1;
@@ -171,8 +186,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
         firstConfigEntity.setLevel(99);
         firstConfigEntity.setIsEnable(0);
         list.add(firstConfigEntity);
-
-        log.info("listForNewConnect value: {}", list);
+        LOG.info("listForNewConnect value: {}", list);
         return list;
     }
 

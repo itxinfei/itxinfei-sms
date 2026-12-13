@@ -12,10 +12,6 @@ import com.itxinfei.sms.entity.ReceiveLogEntity;
 import com.itxinfei.sms.entity.SignatureEntity;
 import com.itxinfei.sms.service.ReceiveLogService;
 import com.itxinfei.sms.service.SignatureService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,6 +19,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 
 /**
@@ -33,7 +32,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("signature")
-@Api(tags = "签名表")
+@Tag(name = "签名表")
 public class SignatureController extends BaseController {
     @Autowired
     private SignatureService signatureService;
@@ -41,15 +40,7 @@ public class SignatureController extends BaseController {
     private ReceiveLogService receiveLogService;
 
     @GetMapping("page")
-    @ApiOperation("分页")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "分页")
     public R<Page<SignatureEntity>> page(SignatureDTO signatureDTO) {
         Page<SignatureEntity> page = getPage();
         LbqWrapper<SignatureEntity> wrapper = Wraps.lbQ();
@@ -64,15 +55,7 @@ public class SignatureController extends BaseController {
     }
 
     @GetMapping("customPage")
-    @ApiOperation("自定义分页")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "自定义分页")
     public R<Page<SignatureDTO>> customPage(SignatureDTO signatureDTO) {
         Page<SignatureDTO> page = getPage();
 
@@ -86,11 +69,7 @@ public class SignatureController extends BaseController {
     }
 
     @GetMapping("list")
-    @ApiOperation("全部")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "全部")
     public R<List<SignatureEntity>> list(SignatureDTO signatureDTO) {
         LbqWrapper<SignatureEntity> wrapper = Wraps.lbQ();
 
@@ -104,7 +83,7 @@ public class SignatureController extends BaseController {
     }
 
     @GetMapping("{id}")
-    @ApiOperation("信息")
+    @Operation(summary = "信息")
     public R<SignatureEntity> get(@PathVariable("id") String id) {
         SignatureEntity data = signatureService.getById(id);
 
@@ -112,7 +91,7 @@ public class SignatureController extends BaseController {
     }
 
     @PostMapping
-    @ApiOperation("保存")
+    @Operation(summary = "保存")
     @DefaultParams
     public R save(@RequestBody SignatureEntity entity) {
         String code = signatureService.getNextCode();
@@ -126,7 +105,7 @@ public class SignatureController extends BaseController {
     }
 
     @PutMapping
-    @ApiOperation("修改")
+    @Operation(summary = "修改")
     @DefaultParams
     public R update(@RequestBody SignatureEntity entity) {
         SignatureEntity signature = signatureService.getByName(entity.getName());
@@ -139,7 +118,7 @@ public class SignatureController extends BaseController {
     }
 
     @DeleteMapping
-    @ApiOperation("删除")
+    @Operation(summary = "删除")
     public R delete(@RequestBody List<String> ids) {
 
         List<String> codes = new ArrayList<>();

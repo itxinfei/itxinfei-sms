@@ -1,6 +1,6 @@
 package com.itxinfei.sms.sms;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.sms.entity.SmsConfig;
 import com.itxinfei.sms.entity.TemplateEntity;
 import com.itxinfei.sms.utils.StringHelper;

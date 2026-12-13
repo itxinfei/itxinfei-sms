@@ -1,16 +1,26 @@
 package com.itxinfei.sms.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.dto.ConfigDTO;
 import com.itxinfei.sms.entity.ConfigEntity;
 import com.itxinfei.sms.mapper.ConfigMapper;
 import com.itxinfei.sms.model.ServerTopic;
 import com.itxinfei.sms.service.ConfigService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.util.Comparator;
@@ -22,8 +32,9 @@ import java.util.stream.Collectors;
  * 通道配置表
  */
 @Service
-@Slf4j
 public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> implements ConfigService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ConfigServiceImpl.class);
 
     @Autowired
     private RedisTemplate redisTemplate;
@@ -55,7 +66,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, ConfigEntity> i
         // TODO 发送消息，通知短信发送服务更新内存中的通道优先级
 
         Map map = redisTemplate.opsForHash().entries("SERVER_ID_HASH");
-        log.info("所有的短信发送服务实例：" + map);
+        LOG.info("所有的短信发送服务实例：" + map);
         long currentTimeMillis = System.currentTimeMillis();
 
         for (Object key : map.keySet()) {

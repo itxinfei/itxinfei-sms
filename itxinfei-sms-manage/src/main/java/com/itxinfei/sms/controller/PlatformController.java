@@ -9,16 +9,15 @@ import com.itxinfei.sms.tools.database.mybatis.conditions.query.LbqWrapper;
 import com.itxinfei.sms.dto.PlatformDTO;
 import com.itxinfei.sms.entity.PlatformEntity;
 import com.itxinfei.sms.service.PlatformService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 
 /**
@@ -29,7 +28,7 @@ import java.util.UUID;
  */
 @RestController
 @RequestMapping("platform")
-@Api(tags = {"接入平台"})
+@Tag(name = "接入平台")
 public class PlatformController extends BaseController {
 
     @Autowired
@@ -43,15 +42,7 @@ public class PlatformController extends BaseController {
      *
      */
     @GetMapping("page")
-    @ApiOperation("分页")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "分页")
     public R<Page<PlatformEntity>> page(PlatformDTO platformDTO) {
         Page<PlatformEntity> page = getPage();
         LbqWrapper<PlatformEntity> wrapper = Wraps.lbQ();
@@ -69,7 +60,7 @@ public class PlatformController extends BaseController {
     }
 
     @GetMapping("{id}")
-    @ApiOperation("信息")
+    @Operation(summary = "信息")
     public R<PlatformEntity> get(@PathVariable("id") String id) {
         PlatformEntity data = platformService.getById(id);
 
@@ -77,7 +68,7 @@ public class PlatformController extends BaseController {
     }
 
     @PostMapping
-    @ApiOperation("保存")
+    @Operation(summary = "保存")
     @DefaultParams
     public R save(@RequestBody PlatformEntity entity) {
         if (StringUtils.isBlank(entity.getAccessKeyId())) {
@@ -95,7 +86,7 @@ public class PlatformController extends BaseController {
     }
 
     @PutMapping
-    @ApiOperation("修改")
+    @Operation(summary = "修改")
     @DefaultParams
     public R update(@RequestBody PlatformEntity entity) {
         PlatformEntity platform = platformService.getByName(entity.getName());
@@ -109,7 +100,7 @@ public class PlatformController extends BaseController {
     }
 
     @DeleteMapping
-    @ApiOperation("删除")
+    @Operation(summary = "删除")
     public R delete(@RequestBody List<String> ids) {
 
         platformService.removeByIds(ids);

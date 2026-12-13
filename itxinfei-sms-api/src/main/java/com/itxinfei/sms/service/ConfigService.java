@@ -1,6 +1,6 @@
 package com.itxinfei.sms.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.sms.entity.ConfigEntity;
 
 import java.util.List;

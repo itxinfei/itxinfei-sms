@@ -1,13 +1,19 @@
 package com.itxinfei.sms.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.sms.dto.ConfigDTO;
 import com.itxinfei.sms.entity.ConfigTemplateEntity;
 import com.itxinfei.sms.mapper.ConfigTemplateMapper;
 import com.itxinfei.sms.service.ConfigTemplateService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
@@ -20,8 +26,9 @@ import java.util.stream.Collectors;
  *
  */
 @Service
-@Slf4j
 public class ConfigTemplateServiceImpl extends ServiceImpl<ConfigTemplateMapper, ConfigTemplateEntity> implements ConfigTemplateService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ConfigTemplateServiceImpl.class);
 
     @Override
     public void merge(ConfigDTO entity) {
@@ -41,7 +48,7 @@ public class ConfigTemplateServiceImpl extends ServiceImpl<ConfigTemplateMapper,
             if (!CollectionUtils.isEmpty(deleteIds)) {
                 wrapper.in(ConfigTemplateEntity::getTemplateId, deleteIds);
                 this.remove(wrapper);
-                log.info("删除成功 config:{} deleteIds:{}", entity.getId(), deleteIds);
+        LOG.info("删除成功 config:{} deleteIds:{}", entity.getId(), deleteIds);
             }
             if (!CollectionUtils.isEmpty(addIds)) {
                 List<ConfigTemplateEntity> configTemplateEntities = addIds.stream().map(item -> {
@@ -51,7 +58,7 @@ public class ConfigTemplateServiceImpl extends ServiceImpl<ConfigTemplateMapper,
                     return configTemplateEntity;
                 }).collect(Collectors.toList());
                 this.saveBatch(configTemplateEntities);
-                log.info("新增成功 config:{} addIds:{}", entity.getId(), addIds);
+        LOG.info("新增成功 config:{} addIds:{}", entity.getId(), addIds);
             }
         }
     }

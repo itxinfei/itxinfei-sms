@@ -17,10 +17,6 @@ import com.itxinfei.sms.entity.ConfigSignatureEntity;
 import com.itxinfei.sms.entity.ConfigTemplateEntity;
 import com.itxinfei.sms.entity.base.BaseEntity;
 import com.itxinfei.sms.service.*;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiImplicitParam;
-import io.swagger.annotations.ApiImplicitParams;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
@@ -30,6 +26,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 
 
 /**
@@ -39,7 +38,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("config")
-@Api(tags = "通道配置")
+@Tag(name = "通道配置")
 public class ConfigController extends BaseController {
 
     @Autowired
@@ -61,15 +60,7 @@ public class ConfigController extends BaseController {
      *
      */
     @GetMapping("page")
-    @ApiOperation("分页")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "current", value = "当前页码，从1开始", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "size", value = "每页显示记录数", paramType = "query", required = true, dataType = "int"),
-            @ApiImplicitParam(name = "排序字段", value = "排序字段", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "排序方式", value = "排序方式，可选值(asc、desc)", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "startCreateTime", value = "开始时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String"),
-            @ApiImplicitParam(name = "endCreateTime", value = "结束时间（yyyy-MM-dd HH:mm:ss）", paramType = "query", dataType = "String")
-    })
+    @Operation(summary = "分页")
     public R<Page<ConfigEntity>> page(ConfigDTO configDTO) {
         Page<ConfigEntity> page = getPage();
         LbqWrapper<ConfigEntity> wrapper = Wraps.lbQ();
@@ -93,7 +84,7 @@ public class ConfigController extends BaseController {
      * 根据id查询通道信息
      */
     @GetMapping("{id}")
-    @ApiOperation("信息")
+    @Operation(summary = "信息")
     public R<ConfigDTO> get(@PathVariable("id") String id) {
 
         ConfigEntity data = configService.getById(id);
@@ -117,7 +108,7 @@ public class ConfigController extends BaseController {
     }
 
     @PostMapping
-    @ApiOperation("保存")
+    @Operation(summary = "保存")
     @DefaultParams
     public R save(@RequestBody ConfigDTO entity) {
         if (configService.getByName(entity.getName()) != null) {
@@ -137,7 +128,7 @@ public class ConfigController extends BaseController {
     }
 
     @PostMapping("level")
-    @ApiOperation("排序")
+    @Operation(summary = "排序")
     public R level(@RequestBody List<String> ids) {
         for (int i = 0; i < ids.size(); i++) {
             LambdaUpdateWrapper<ConfigEntity> updateWrapper = new LambdaUpdateWrapper();
@@ -152,7 +143,7 @@ public class ConfigController extends BaseController {
 
 
     @PutMapping
-    @ApiOperation("修改")
+    @Operation(summary = "修改")
     @DefaultParams
     public R update(@RequestBody ConfigDTO entity) {
         ConfigEntity config = configService.getByName(entity.getName());
@@ -176,7 +167,7 @@ public class ConfigController extends BaseController {
     }
 
     @PutMapping("other")
-    @ApiOperation("关联内修改")
+    @Operation(summary = "关联内修改")
     public R updateOther(@RequestBody ConfigUpdateOtherDTO dto) {
         if (org.apache.commons.lang3.StringUtils.isNotBlank(dto.getSignatureId())) {
             LambdaUpdateWrapper<ConfigSignatureEntity> wrapper = new LambdaUpdateWrapper<>();
@@ -196,7 +187,7 @@ public class ConfigController extends BaseController {
     }
 
     @DeleteMapping
-    @ApiOperation("删除")
+    @Operation(summary = "删除")
     public R delete(@RequestBody List<String> ids) {
         configService.removeByIds(ids);
 

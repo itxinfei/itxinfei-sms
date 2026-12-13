@@ -8,12 +8,12 @@
 
 package com.itxinfei.sms.sms;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.itxinfei.sms.entity.SmsConfig;
 import com.itxinfei.sms.entity.TemplateEntity;
 import com.itxinfei.sms.utils.StringHelper;
-import io.undertow.util.StatusCodes;
+import org.apache.http.HttpStatus;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.http.HttpEntity;
@@ -81,7 +81,7 @@ public class MengWangSmsService extends AbstractSmsService {
         try {
             HttpEntity entity = response.getEntity();
 
-            if (StatusCodes.OK == response.getStatusLine().getStatusCode()) {
+            if (HttpStatus.SC_OK == response.getStatusLine().getStatusCode()) {
                 log.info("httpRequest access success, StatusCode is:{}", response.getStatusLine()
                         .getStatusCode());
                 String responseContent = EntityUtils.toString(entity);

@@ -7,13 +7,11 @@
  */
 
 package com.itxinfei.sms.entity;
-
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.io.Serializable;
 import java.util.LinkedHashMap;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * 短信配置信息
@@ -21,7 +19,7 @@ import java.util.LinkedHashMap;
  * @author
  */
 @Data
-@ApiModel(description = "短信配置信息")
+@Schema(description = "短信配置信息")
 public class SmsConfig implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -29,13 +27,13 @@ public class SmsConfig implements Serializable {
     private String domain;
     private String name;
 
-    @ApiModelProperty(value = "平台 ali：阿里云  mengwang：梦网")
+    @Schema(description = "平台 ali：阿里云  mengwang：梦网")
     private String platform;
 
-    @ApiModelProperty(value = "AccessKeyId")
+    @Schema(description = "AccessKeyId")
     private String accessKeyId;
 
-    @ApiModelProperty(value = "AccessKeySecret")
+    @Schema(description = "AccessKeySecret")
     private String accessKeySecret;
 
     private LinkedHashMap<String, String> otherConfig = new LinkedHashMap<>();

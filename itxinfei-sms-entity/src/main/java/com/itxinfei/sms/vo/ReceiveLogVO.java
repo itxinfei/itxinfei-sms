@@ -1,21 +1,20 @@
 package com.itxinfei.sms.vo;
 
 import com.itxinfei.sms.entity.ReceiveLogEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * @author Administrator
  */
 @Data
-@ApiModel(description = "接收日志表")
+@Schema(description = "接收日志表")
 public class ReceiveLogVO extends ReceiveLogEntity {
 
-    @ApiModelProperty("通道名称")
+    @Schema(description = "通道名称")
     private String configName;
-    @ApiModelProperty("签名名称")
+    @Schema(description = "签名名称")
     private String signatureName;
-    @ApiModelProperty("模板名称")
+    @Schema(description = "模板名称")
     private String templateName;
 }

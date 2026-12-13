@@ -1,54 +1,53 @@
 package com.itxinfei.sms.vo;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDateTime;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * @author Administrator
  */
 @Data
-@ApiModel(description = "发送记录")
+@Schema(description = "发送记录")
 public class SendLogPageVO {
-    @ApiModelProperty("手机号")
+    @Schema(description = "手机号")
     private String mobile;
 
-    @ApiModelProperty("签名名称")
+    @Schema(description = "签名名称")
     private String signatureName;
 
-    @ApiModelProperty("模板名称")
+    @Schema(description = "模板名称")
     private String templateName;
 
-    @ApiModelProperty("模板类型")
+    @Schema(description = "模板类型")
     private String templateType;
 
-    @ApiModelProperty("模板内容")
+    @Schema(description = "模板内容")
     private String templateContent;
 
-    @ApiModelProperty("发信方")
+    @Schema(description = "发信方")
     private String platformName;
 
-    @ApiModelProperty(value = "短信内容")
+    @Schema(description = "短信内容")
     private String contentText;
 
-    @ApiModelProperty(value = "状态：0失败，1成功")
+    @Schema(description = "状态：0失败，1成功")
     private Integer status;
 
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
-    @ApiModelProperty(value = "时间 精确到日")
+    @Schema(description = "时间 精确到日")
     private String date;
 
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     private LocalDateTime createTime;
 
-    @ApiModelProperty(value = "营销短信主键")
+    @Schema(description = "营销短信主键")
     private String marketingId;
 
     private String response;

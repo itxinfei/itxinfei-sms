@@ -5,14 +5,14 @@ import com.itxinfei.sms.dto.SmsBatchParamsDTO;
 import com.itxinfei.sms.dto.SmsParamsDTO;
 import com.itxinfei.sms.exception.SmsException;
 import com.itxinfei.sms.service.SmsSendService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 /**
  * 短信发送接口
@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("sms")
-@Api(tags = "短信发送接口")
+@Tag(name = "短信发送接口")
 @Slf4j
 public class SmsSendController {
 
@@ -29,7 +29,7 @@ public class SmsSendController {
     private SmsSendService smsSendService;
 
     @PostMapping("send")
-    @ApiOperation("发送短信")
+    @Operation(summary = "发送短信")
     public R send(@RequestBody SmsParamsDTO smsParamsDTO) {
         log.info("发送短信 params:{}", smsParamsDTO);
         try {
@@ -42,7 +42,7 @@ public class SmsSendController {
     }
 
     @PostMapping("batchSend")
-    @ApiOperation("批量发送短信(手机号、签名、模板、参数 一一对应)")
+    @Operation(summary = "批量发送短信(手机号、签名、模板、参数 一一对应)")
     public R batchSend(@RequestBody SmsBatchParamsDTO smsBatchParamsDTO) {
         log.info("批量发送短信 params:{}", smsBatchParamsDTO);
         try {

@@ -1,6 +1,6 @@
 package com.itxinfei.sms.netty;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.itxinfei.sms.dto.SmsParamsDTO;
 import com.itxinfei.sms.service.SmsSendService;
 import com.itxinfei.sms.service.impl.SmsSendServiceImpl;
@@ -8,7 +8,7 @@ import com.itxinfei.sms.tools.utils.SpringUtils;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.net.InetSocketAddress;
 
@@ -62,14 +62,14 @@ public class NettyServerHandler extends SimpleChannelInboundHandler<String> {
      * 设备不同报文也不同，直接使用json格式传输
      */
     private SmsParamsDTO parseMessage(String body) {
-        if (org.apache.commons.lang.StringUtils.isBlank(body)) {
+        if (org.apache.commons.lang3.StringUtils.isBlank(body)) {
             log.warn("报文为空");
             return null;
         }
         body = body.trim();
         // 其它格式的报文需要解析后放入SmsParamsDTO实体
         SmsParamsDTO message = JSON.parseObject(body, SmsParamsDTO.class);
-        if (message == null || org.apache.commons.lang.StringUtils.isBlank(message.getMobile()) || org.apache.commons.lang.StringUtils.isBlank(message.getSignature()) || StringUtils.isBlank(message.getTemplate())) {
+        if (message == null || org.apache.commons.lang3.StringUtils.isBlank(message.getMobile()) || org.apache.commons.lang3.StringUtils.isBlank(message.getSignature()) || StringUtils.isBlank(message.getTemplate())) {
             log.warn("报文内容异常");
             return null;
         }
