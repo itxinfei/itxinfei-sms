@@ -1,4 +1,6 @@
 <!-- 项目标题与徽章 -->
+
+> 官网：<https://itxinfei-sms.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-sms> · <https://github.com/itxinfei/itxinfei-sms>
 <div align="center">
 
   # 💬 心飞短信短信平台  

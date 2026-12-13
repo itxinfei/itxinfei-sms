@@ -1,5 +1,7 @@
 # XINFEI SMS Platform (itxinfei-sms)
 
+> Website: <https://itxinfei-sms.pages.dev/> | Repository: <https://github.com/itxinfei/itxinfei-sms>
+
 [中文](README.md) · English
 
 An enterprise SMS platform that centralises short-message delivery. As message volume grows, the usual approach runs into three problems: every service integrates the carriers again on its own, channels cannot fail over automatically, and there is no central view of delivery statistics.
