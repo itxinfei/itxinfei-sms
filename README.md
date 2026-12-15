@@ -73,6 +73,34 @@
 
 > 说明：这是多服务工程，无单键启动脚本，需按依赖顺序逐个启动。
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-01.png" alt="运营后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-02.png" alt="运营后台 · 发送记录" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 发送记录</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-console-01.png" alt="业务方控制台 · 发送概览" width="100%">
+</div>
+
+<p align="center"><sub>业务方控制台 · 发送概览</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-console-02.png" alt="业务方控制台 · 模板与通道" width="100%">
+</div>
+
+<p align="center"><sub>业务方控制台 · 模板与通道</sub></p>
+
 ## 边界与限制
 
 - 在线演示为 mock 数据；真实短信发送需要短信通道账号与密钥，仓库不含任何真实凭据。
