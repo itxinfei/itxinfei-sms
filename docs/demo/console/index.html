@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心飞短信 · 业务方控制台 演示</title>
+<meta name="description" content="心飞短信 业务方控制台 演示环境，数据为本地虚构。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/demo.css">
+<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-sms" data-demo-title="心飞短信 · 业务方控制台" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>
+</head>
+<body>
+<div id="app"></div>
+<script id="demo-data" type="application/json">{"menu":["发送概览","模板与通道"],"glyph":"CON","name":"心飞短信","updated":"数据截至 12-15 10:45","module":"业务方控制台","project":"itxinfei-sms","subtitle":"业务方控制台 · 演示","views":[{"title":"发送概览","chart":{"title":"近 7 日发送量","note":"单位：千条","bars":[{"l":"周三","v":9.8},{"l":"周四","v":11.2},{"l":"周五","v":13.4},{"l":"周六","v":8.6},{"l":"周日","v":7.2},{"l":"周一","v":12.1},{"l":"今日","v":12.5}]},"lines":{"title":"通道与告警","items":[{"title":"移动通道 送达率 99.4%","meta":"主力通道 · 今日 7,820 条","time":"正常"},{"title":"联通通道 送达率 98.1%","meta":"今日 3,140 条","time":"正常"},{"title":"电信通道 短时限流","meta":"运营商单小时限 5,000 条","time":"观察"},{"title":"模板「订单发货通知」审核通过","meta":"预计 12-15 生效","time":"09:20"},{"title":"失败原因分布","meta":"空号 61% · 停机 24% · 其他 15%","time":"今日"}],"note":"按优先级"},"sub":"业务方：心飞商城 · 本月额度 50 万条","kpis":[{"delta":"较昨日 +6.2%","value":"12,486","label":"今日发送","unit":"条","tone":"up"},{"value":"98.7","label":"送达成功率","unit":"%"},{"delta":"主要为空号与停机","value":"162","label":"失败","unit":"条","tone":"warn"},{"value":"31.2","label":"剩余额度","unit":"万条"}]},{"title":"模板与通道","table":{"title":"模板列表","rows":[["登录验证码","验证码","code","已生效"],["订单发货通知","通知","orderNo,express","已生效"],["支付成功提醒","通知","amount,time","已生效"],["退款到账提醒","通知","amount,days","已生效"],["优惠券到期提醒","营销","title,date","审核中"],["会员积分变动","通知","points,reason","已生效"],["预约提醒","通知","time,store","审核中"],["安全登录提醒","验证码","time,ip","已生效"]],"cols":["模板名称","场景","变量","状态"],"note":"含变量占位"},"sub":"模板状态与通道占比","kpis":[{"value":"14","label":"可用模板","unit":"个"},{"delta":"等待运营商","value":"2","label":"审核中","unit":"个","tone":"warn"},{"value":"3","label":"通道数","unit":"条"}]}],"brand":"#4F46E5","mode":"admin"}</script>
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
+</body></html>

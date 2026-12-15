@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心飞短信 · 发送监控大屏 演示</title>
+<meta name="description" content="心飞短信 发送监控大屏 演示环境，数据为本地虚构。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/demo.css">
+<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-sms" data-demo-title="心飞短信 · 发送监控大屏" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>
+</head>
+<body>
+<div id="app"></div>
+<script id="demo-data" type="application/json">{"menu":["实时监控","通道健康"],"glyph":"MON","name":"心飞短信","updated":"数据截至 12-15 10:45","module":"监控大屏","project":"itxinfei-sms","subtitle":"发送监控 · 实时","views":[{"title":"实时监控","chart":{"title":"近 7 小时发送量","note":"单位：百条","bars":[{"l":"04","v":6},{"l":"05","v":8},{"l":"06","v":14},{"l":"07","v":22},{"l":"08","v":28},{"l":"09","v":26},{"l":"10","v":31}]},"lines":{"title":"最近告警","items":[{"title":"电信通道限流触发","meta":"单小时 5,000 条上限，已切移动通道","time":"10:12"},{"title":"业务方「心飞商城」并发上升","meta":"QPS 420 → 680","time":"09:58"},{"title":"模板命中黑名单 12 条","meta":"已拦截，未计费","time":"09:30"},{"title":"通道「联通」延迟升高","meta":"P99 460ms · 阈值 800ms","time":"09:02"},{"title":"日发送量达 62% 额度","meta":"预计 18:00 触发提醒","time":"08:40"}],"note":"按时间倒序"},"sub":"近 1 分钟 · 全业务方汇总","kpis":[{"delta":"峰值 3,120","value":"1,284","label":"1 分钟发送","unit":"条","tone":"up"},{"value":"46","label":"排队中","unit":"条"},{"delta":"阈值 2%","value":"0.8","label":"失败率","unit":"%","tone":"ok"},{"value":"218","label":"平均耗时","unit":"ms"}]},{"title":"通道健康","table":{"title":"通道明细","rows":[["移动","99.4%","7,820 条","186ms",{"t":"正常","tone":"ok"}],["联通","98.1%","3,140 条","240ms",{"t":"正常","tone":"ok"}],["电信","96.2%","1,526 条","612ms",{"t":"限流","tone":"warn"}],["移动-备用","—","0 条","—",{"t":"待命","tone":"mute"}],["回执拉取任务","—","每分钟","—",{"t":"正常","tone":"ok"}],["计费对账任务","—","每小时","—",{"t":"正常","tone":"ok"}]],"cols":["通道","送达率","今日量","P99 耗时","状态"],"note":"按送达率排序"},"sub":"三通道实时质量","kpis":[{"delta":"今日 7,820 条","value":"99.4","label":"移动","unit":"%","tone":"up"},{"value":"98.1","label":"联通","unit":"%"},{"delta":"限流中","value":"96.2","label":"电信","unit":"%","tone":"warn"}]}],"brand":"#4F46E5","mode":"admin"}</script>
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
+</body></html>
