@@ -1,6 +1,8 @@
 <!-- 项目标题与徽章 -->
 
-> 官网：<https://itxinfei-sms.pages.dev/> ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-sms> · <https://github.com/itxinfei/itxinfei-sms>
+<a href="https://gitee.com/itxinfei/itxinfei-sms/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-sms/badge/star.svg?theme=gvp" alt="star"></a>
+
+> 官网：<https://itxinfei-sms.pages.dev/> ｜ 演示：<https://itxinfei-sms.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-sms> · <https://github.com/itxinfei/itxinfei-sms>
 <div align="center">
 
   # 💬 心飞短信短信平台  
@@ -27,7 +29,7 @@
 
 ## 📌 项目概述  
 
-### 1.1 背景挑战  
+### 1.1 痛点与背景挑战
 随着企业短信业务规模扩大，传统方案面临以下痛点：
 - **对接复杂**：多个服务需重复接入短信通道
 - **稳定性差**：通道异常时无法自动切换
@@ -53,6 +55,30 @@
 | itxinfei-sms-api     | 8771  | 短信接收服务（API网关）      |
 | itxinfei-sms-tools   | -     | 公共基础库（响应体/分页/异常/校验） |
 | itxinfei-sms-server  | 8772  | 短信发送服务（通道调度）     |
+
+## 关键数字
+
+以下数字来自仓库源码与 README，可核对（结构/版本统计，非压测数据）：
+
+- **4** 个服务/模块：manage、api、server、tools
+- 服务端口：管理端 **8770**、接收端 **8771**、发送端 **8772**
+- 技术栈：**Spring Boot 4.0.10 / JDK 25**，Spring Cloud Alibaba
+
+## 本地启动
+
+1. 准备 MySQL、Redis、RabbitMQ、Nacos，并按各服务 `application*.yml` 配置连接地址。
+2. 初始化短信相关数据库表（见 `assets` 下的表结构图与项目 SQL）。
+3. 根目录执行 `mvn clean install` 构建全部模块。
+4. 先启动 Nacos 与 RabbitMQ，再按 manage（8770）、api（8771）、server（8772）顺序启动各服务；或用仓库提供的 Docker 配置部署。
+
+> 说明：这是多服务工程，无单键启动脚本，需按依赖顺序逐个启动。
+
+## 边界与限制
+
+- 在线演示为 mock 数据；真实短信发送需要短信通道账号与密钥，仓库不含任何真实凭据。
+- 未附压测报告与性能数字；上文数字是结构与版本统计，不是性能数据。
+- `assets/` 下的图片含功能结构图、表结构图与短信样式截图，不是后台系统 UI 截图，故未计入界面截图。
+- 项目用于学习与二次开发参考，未做生产级安全审计。
 
 ---
 ### 🔗 项目链接 & 社区支持  
