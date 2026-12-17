@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "ui:check": "node scripts/ui-style.mjs",
+    "ui:baseline": "node scripts/ui-style.mjs --update-baseline",
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint"

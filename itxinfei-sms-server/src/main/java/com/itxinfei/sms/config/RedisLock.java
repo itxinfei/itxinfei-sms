@@ -17,6 +17,7 @@ import java.util.concurrent.TimeUnit;
  */
 @Repository
 public class RedisLock {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RedisLock.class);
 
     /**
      * 解锁脚本，原子操作
@@ -54,7 +55,7 @@ public class RedisLock {
                 try {
                     Thread.sleep(50); //try 50 per sec
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
+                    log.error("if", e);
                     return null;
                 }
             }

@@ -45,6 +45,7 @@ import java.util.*;
  */
 @Slf4j
 public class HuaweiSmsService extends AbstractSmsService {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(HuaweiSmsService.class);
 
     //无需修改,用于格式化鉴权头域,给"X-WSSE"参数赋值
     private static final String WSSE_HEADER_FORMAT = "UsernameToken Username=\"%s\",PasswordDigest=\"%s\",Nonce=\"%s\",Created=\"%s\"";
@@ -103,7 +104,7 @@ public class HuaweiSmsService extends AbstractSmsService {
         //请求Body,不携带签名名称时,signature请填null
         String body = buildRequestBody(sender, receiver, templateId, templateParas, statusCallBack, signature);
         if (null == body || body.isEmpty()) {
-            System.out.println("body is null.");
+            log.info("body is null.");
             return failResponse("消息体为空", "");
         }
 
@@ -161,7 +162,7 @@ public class HuaweiSmsService extends AbstractSmsService {
                                    String statusCallbackUrl, String signature) {
         if (null == sender || null == receiver || null == templateId || sender.isEmpty() || receiver.isEmpty()
                 || templateId.isEmpty()) {
-            System.out.println("buildRequestBody(): sender, receiver or templateId is null.");
+            log.info("buildRequestBody(): sender, receiver or templateId is null.");
             return null;
         }
         List<NameValuePair> keyValues = new ArrayList<NameValuePair>();
@@ -191,7 +192,7 @@ public class HuaweiSmsService extends AbstractSmsService {
      */
     private String buildWsseHeader(String appKey, String appSecret) {
         if (null == appKey || null == appSecret || appKey.isEmpty() || appSecret.isEmpty()) {
-            System.out.println("buildWsseHeader(): appKey or appSecret is null.");
+            log.info("buildWsseHeader(): appKey or appSecret is null.");
             return null;
         }
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");

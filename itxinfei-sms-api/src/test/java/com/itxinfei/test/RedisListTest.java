@@ -9,6 +9,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import java.util.concurrent.TimeUnit;
 @SpringBootTest(classes = SmsApiApplication.class)
 public class RedisListTest {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RedisListTest.class);
     @Autowired
     private RedisTemplate redisTemplate;
 
@@ -26,7 +27,7 @@ public class RedisListTest {
         while (true){
             Object mylist = redisTemplate.opsForList().rightPop("mylist",5l, TimeUnit.SECONDS);
             if(mylist != null){
-                System.out.println("消费消息："+mylist);
+                log.info("消费消息：{}", mylist);
             }
         }
     }

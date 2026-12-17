@@ -35,6 +35,7 @@ import java.util.List;
 @Slf4j
 @Order(value = 101)
 public class SmsConnectLoader implements CommandLineRunner {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SmsConnectLoader.class);
 
     private static final List<Object> CONNECT_LIST = new ArrayList<>();
 
@@ -111,7 +112,7 @@ public class SmsConnectLoader implements CommandLineRunner {
 
                 beanList.add(beanService);
             }catch (Exception e){
-                e.printStackTrace();
+                log.error("if", e);
             }
         });
 

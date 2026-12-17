@@ -18,6 +18,7 @@ import java.time.LocalDateTime;
 @Aspect
 @Slf4j
 public class DefaultParamsAspect {
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultParamsAspect.class);
     @SneakyThrows
     @Before("@annotation(com.itxinfei.sms.annotation.DefaultParams)")
     public void beforeEvent(JoinPoint point) {
@@ -69,7 +70,7 @@ public class DefaultParamsAspect {
             }
         }
 
-        System.out.println(point);
+        log.info("{}", point);
     }
 
     /**
