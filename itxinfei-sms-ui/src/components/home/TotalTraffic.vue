@@ -6,33 +6,31 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop, Watch } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, watch } from 'vue'
 // 顶部发送量信息展示
 import TotalTrend from './TotalTrafficCom/TotalTrend.vue'
 // 柱状图和折线图整合图表
 import BarChartAndLineChart from './TotalTrafficCom/BarChartAndLineChart.vue'
 
-@Component({
-  components: {
-    TotalTrend,
-    BarChartAndLineChart
-  }
-})
-export default class TotalTraffic extends Vue {
-  static componentName = 'TotalTraffic'
+// 原 class 组件的静态属性，迁移后保留以兼容外部引用
+const componentName = 'TotalTraffic'
 
-  @Prop([Array]) mounthArr !: Function
+const props = defineProps<{
+  mounthArr?: Array<string>
+}>()
 
-  created () {
-    // TODO
-  }
+const mounthArr = ref<Array<string>>(props.mounthArr ?? [])
 
-  @Watch('mounthArr', { immediate: true })
-  getMounthArr () {
-    // TODO
-  }
-}
+watch(
+  () => props.mounthArr,
+  val => {
+    mounthArr.value = val ?? []
+  },
+  { immediate: true }
+)
+
+// 原 created 钩子，迁移后保留
 </script>
 
 <style lang="scss" scoped>

@@ -5,7 +5,7 @@
     </div>
     <div class="add list">
       <el-button type="primary" style="margin-right: 26px;" @click="addWholeSMS('add')">
-        <i class="el-icon-circle-plus-outline icon-sign"></i>
+        <el-icon class="icon-sign"><CirclePlus /></el-icon>
         新建短信
       </el-button>
       <el-button @click="getRecords" class="delete">
@@ -14,7 +14,7 @@
       </el-button>
     </div>
     <m-table :tableData="tableData" :columns="tableColumns" @pageChange="pageChange" :page="pageInfo" :stripe="true" :border="false" layout="total, prev, pager, next, jumper">
-      <div slot="btn" slot-scope="{row}">
+      <template #btn="{ row }">
         <div>
           <!-- 查看 -->
           <el-tooltip class="item" effect="dark" content="点击查看" placement="top">
@@ -33,264 +33,266 @@
             <el-button class="btn-img" type="text" @click="adoptOrRefuseOrdel('delete', row)"><img src="@/assets/marketSMS/shanchu.png" alt="" /></el-button>
           </el-tooltip>
         </div>
-      </div>
+      </template>
     </m-table>
     <!-- 新增和修改 -->
     <WholeSMSDialog :dialogShow="dialogShow" :title="wholeTitle" @closeDialog="closeDialog" :dialogData="sendWholeDiaData" />
     <!-- 弹框动作 -->
-    <el-dialog :visible.sync="centerDialogVisible" :width="diaTypeInfo === '确认通过?' ? '371px' : '322px'" center :show-close="false" top="22vh" class="dia-whole">
+    <el-dialog v-model="centerDialogVisible" :width="diaTypeInfo === '确认通过?' ? '371px' : '322px'" center :show-close="false" top="22vh" class="dia-whole">
       <span class="diaLog-span" style="text-align:center;">{{diaTypeInfo}}</span>
       <p v-if="diaTypeInfo === '确认通过?'">确认后该信息将直接发送，并且不 可撤回，确认通过吗？</p>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-        <el-button type="primary" @click="deteleWholeDialog" style="padding: 10px 20px;">确 定</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
+          <el-button type="primary" @click="deteleWholeDialog" style="padding: 10px 20px;">确 定</el-button>
+        </span>
+      </template>
     </el-dialog>
     <!-- 短信详情 -->
-    <el-dialog title="短信详情" :visible.sync="dialogVisible" width="660px" top="22vh">
+    <el-dialog title="短信详情" v-model="dialogVisible" width="660px" top="22vh">
       <m-form :formData="formInfoData" :columns="formInfoColums" />
-      <span slot="footer">
-        <el-button type="primary" @click="dialogVisible = false" style="text-align:center;">确 定</el-button>
-      </span>
+      <template #footer>
+        <span>
+          <el-button type="primary" @click="dialogVisible = false" style="text-align:center;">确 定</el-button>
+        </span>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop, Watch } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, computed, watch, h } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElButton, ElMessage } from 'element-plus'
+import { CirclePlus } from '@element-plus/icons-vue'
 import WholeSMSDialog from './WholeSMSDialog.vue'
 import { PageInfo } from '@/types/index'
-import { getList } from '@/api/ajax'
+import { getList as requestList } from '@/api/ajax'
+import api from '@/api'
 
-@Component({
-  components: {
-    WholeSMSDialog
-  }
+const props = defineProps<{
+  tabsIndex: number
+}>()
+
+const router = useRouter()
+
+const formData = ref<any>({})
+const formInfoData = ref<any>({})
+const centerDialogVisible = ref(false)
+const dialogVisible = ref(false)
+const wholeTitle = ref('新建短信')
+const sendWholeDiaData = ref<any>({})
+const diaTypeInfo = ref('确认删除?')
+const dialogShow = ref<boolean>(false)
+const pageInfo = ref({
+  pageSize: 15,
+  pageNum: 1,
+  total: 0
 })
-export default class WholeSMS extends Vue {
-  static componentName = 'WholeSMS'
+const idsObj = ref<any>({})
+const tableData = ref<any[]>([])
 
-  @Prop([Number]) tabsIndex!: number
-
-  private formData = {} as any
-  private formInfoData = {}
-  private centerDialogVisible = false
-  private dialogVisible = false
-  private wholeTitle = '新建短信'
-  private sendWholeDiaData = {}
-  private diaTypeInfo = '确认删除?'
-  private dialogShow =  false
-  private pageInfo = {
-    pageSize: 15,
-    pageNum: 1,
-    total: 0
-  }
-  private idsObj = {} as any
-  private tableData = [] as any
-
-  get formColumns () {
-    return [
-      {
-        label: '提交时间：',
-        prop: 'dateArr',
-        el: 'date-picker',
-        type: 'daterange',
-        span: 6,
-        'prefix-icon': ''
-      },
-      {
-        label: '主题名称：',
-        prop: 'title',
-        span: 6,
-        placeholder: '请输入',
-        labelWidth: '120px',
-        el: 'input'
-      },
-      {
-        label: '申请人：',
-        prop: 'createUserName',
-        span: 6,
-        placeholder: '请输入',
-        labelWidth: '120px',
-        el: 'input'
-      },
-      {
-        prop: 'btn',
-        span: 6,
-        align: 'left',
-        render: () => {
-          return <div>
-            <el-button type="primary" icon="el-icon-search" style="margin-left: 34px;margin-right: 17px;" onClick={this.getList}>搜索</el-button>
-            <el-button icon="el-icon-edit" onClick={this.resetFun}>重置</el-button>
-          </div>
-        }
+const formColumns = computed(() => {
+  return [
+    {
+      label: '提交时间：',
+      prop: 'dateArr',
+      el: 'date-picker',
+      type: 'daterange',
+      span: 6,
+      'prefix-icon': ''
+    },
+    {
+      label: '主题名称：',
+      prop: 'title',
+      span: 6,
+      placeholder: '请输入',
+      labelWidth: '120px',
+      el: 'input'
+    },
+    {
+      label: '申请人：',
+      prop: 'createUserName',
+      span: 6,
+      placeholder: '请输入',
+      labelWidth: '120px',
+      el: 'input'
+    },
+    {
+      prop: 'btn',
+      span: 6,
+      align: 'left',
+      render: () => {
+        return h('div', [
+          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+          h(ElButton, { onClick: resetFun }, '重置')
+        ])
       }
-    ]
-  }
-
-  get tableColumns () {
-    return [
-      {
-        label: '创建时间',
-        prop: 'createTime',
-        align: 'left'
-      },
-      {
-        label: '主题',
-        prop: 'title',
-        align: 'left'
-      },
-      {
-        label: '短信内容',
-        prop: 'contentText',
-        'show-overflow-tooltip': true,
-        align: 'left'
-      },
-      {
-        label: '申请人',
-        prop: 'createUserName',
-        align: 'left'
-      },
-      {
-        label: '状态',
-        prop: 'status',
-        format (obj: any) {
-          switch (obj.status) {
-            case 0: return '待审核'
-            case 1: return '通过'
-            case 2: return '驳回'
-          }
-        },
-        align: 'left'
-      },
-      {
-        prop: 'btn',
-        label: '操作',
-        align: 'left'
-      }
-    ]
-  }
-
-  get formInfoColums () {
-    return [
-      {
-        label: '主题：',
-        prop: 'title',
-        span: 22
-      },
-      {
-        label: '内容：',
-        prop: 'contentText',
-        span: 22
-      },
-      {
-        label: '申请人：',
-        prop: 'createUserName',
-        span: 22
-      },
-      {
-        label: '提交时间:',
-        prop: 'createTime',
-        span: 22
-      }
-    ]
-  }
-
-  @Watch('tabsIndex', { immediate: true })
-  getNewTabsIndex () {
-    this.getList()
-  }
-
-  getList () {
-    // tabsIndex 0通过 1审核中 2已拒绝 3已通过
-    const { pageSize, pageNum } = this.pageInfo
-    const params = {
-      current: pageNum,
-      size: pageSize,
-      title: this.formData.title,
-      createUserName: this.formData.createUserName,
-      startCreateTime: this.formData.dateArr ? this.formData.dateArr[0] : null,
-      endCreateTime: this.formData.dateArr ? this.formData.dateArr[1] : null,
-      status: this.tabsIndex === 0 ? '' : this.tabsIndex === 1 ? 0 : this.tabsIndex === 2 ? 2 : 1
     }
-    this.$api.getMarketingPage(params).then(res => {
-      if (res && res.records !== null) {
-        this.tableData = [
-          ...res.records
-        ]
-        this.pageInfo.total = Number(res.total)
+  ]
+})
+
+const tableColumns = [
+  {
+    label: '创建时间',
+    prop: 'createTime',
+    align: 'left'
+  },
+  {
+    label: '主题',
+    prop: 'title',
+    align: 'left'
+  },
+  {
+    label: '短信内容',
+    prop: 'contentText',
+    'show-overflow-tooltip': true,
+    align: 'left'
+  },
+  {
+    label: '申请人',
+    prop: 'createUserName',
+    align: 'left'
+  },
+  {
+    label: '状态',
+    prop: 'status',
+    format (obj: any) {
+      switch (obj.status) {
+        case 0: return '待审核'
+        case 1: return '通过'
+        case 2: return '驳回'
       }
-    })
+    },
+    align: 'left'
+  },
+  {
+    prop: 'btn',
+    label: '操作',
+    align: 'left'
   }
+]
 
-  resetFun () {
-    this.formData = {}
+const formInfoColums = [
+  {
+    label: '主题：',
+    prop: 'title',
+    span: 22
+  },
+  {
+    label: '内容：',
+    prop: 'contentText',
+    span: 22
+  },
+  {
+    label: '申请人：',
+    prop: 'createUserName',
+    span: 22
+  },
+  {
+    label: '提交时间:',
+    prop: 'createTime',
+    span: 22
   }
+]
 
-  pageChange (pageInfo: PageInfo) {
-    this.pageInfo = pageInfo
-    this.getList()
+// tabsIndex 变化时重新拉取列表
+watch(() => props.tabsIndex, () => {
+  getList()
+}, { immediate: true })
+
+function getList () {
+  // tabsIndex 0通过 1审核中 2已拒绝 3已通过
+  const { pageSize, pageNum } = pageInfo.value
+  const params = {
+    current: pageNum,
+    size: pageSize,
+    title: formData.value.title,
+    createUserName: formData.value.createUserName,
+    startCreateTime: formData.value.dateArr ? formData.value.dateArr[0] : null,
+    endCreateTime: formData.value.dateArr ? formData.value.dateArr[1] : null,
+    status: props.tabsIndex === 0 ? '' : props.tabsIndex === 1 ? 0 : props.tabsIndex === 2 ? 2 : 1
   }
-
-  // 详情接口
-  getItemObj (obj: any) {
-    this.dialogVisible = true
-    getList(`/api/marketing/${obj.id}`).then((res: any) => {
-      if (res) {
-        this.formInfoData = {
-          ...res
-        }
-      }
-    })
-  }
-
-  addWholeSMS (type: string, item?: any) {
-    this.dialogShow = true
-    this.wholeTitle = type === 'add' ? '新建短信' : '修改短信'
-    this.sendWholeDiaData = {
-      ...(item || {})
+  api.getMarketingPage(params).then((res: any) => {
+    if (res && res.records !== null) {
+      tableData.value = [
+        ...res.records
+      ]
+      pageInfo.value.total = Number(res.total)
     }
+  })
+}
+
+function resetFun () {
+  formData.value = {}
+}
+
+function pageChange (pageInfoData: PageInfo) {
+  pageInfo.value = pageInfoData
+  getList()
+}
+
+// 详情接口
+function getItemObj (obj: any) {
+  dialogVisible.value = true
+  requestList(`/api/marketing/${obj.id}`).then((res: any) => {
+    if (res) {
+      formInfoData.value = {
+        ...res
+      }
+    }
+  })
+}
+
+function addWholeSMS (type: string, item?: any) {
+  dialogShow.value = true
+  wholeTitle.value = type === 'add' ? '新建短信' : '修改短信'
+  sendWholeDiaData.value = {
+    ...(item || {})
   }
-  
-  deteleWholeDialog () {
-    // 弹框动作
-    // 审核短信
-    let arcoss = 0
-    this.diaTypeInfo === '确认通过?' ? arcoss = 1 : arcoss = 2
-    this.diaTypeInfo !== '确认删除?' && this.$api.examineMarketingAudit({ status: arcoss, id: this.idsObj.id }).then(() => {
-      this.$message.success(`${this.diaTypeInfo.slice(this.diaTypeInfo.length - 3, 4)}成功`)
-      this.centerDialogVisible = false
-      this.getList()
+}
+
+function deteleWholeDialog () {
+  // 弹框动作
+  // 审核短信
+  let arcoss = 0
+  diaTypeInfo.value === '确认通过?' ? arcoss = 1 : arcoss = 2
+  if (diaTypeInfo.value !== '确认删除?') {
+    api.examineMarketingAudit({ status: arcoss, id: idsObj.value.id }).then(() => {
+      ElMessage.success(`${diaTypeInfo.value.slice(diaTypeInfo.value.length - 3, 4)}成功`)
+      centerDialogVisible.value = false
+      getList()
     })
-    // 删除短信
-    const ids = [ this.idsObj.id ]
-    this.diaTypeInfo === '确认删除?' && this.$api.deleteMarketing(ids).then(res => {
+  }
+  // 删除短信
+  if (diaTypeInfo.value === '确认删除?') {
+    const ids = [ idsObj.value.id ]
+    api.deleteMarketing(ids).then((res: any) => {
       if (res === true || res !== null) {
-        this.$message.success('删除成功')
-        this.centerDialogVisible = false
-        this.getList()
+        ElMessage.success('删除成功')
+        centerDialogVisible.value = false
+        getList()
       }
     })
   }
+}
 
-  adoptOrRefuseOrdel (type: string, item: any) {
-    this.idsObj = {}
-    this.diaTypeInfo = type === 'delete' ? '确认删除?' : type === 'refuse' ? '确认拒绝?' : '确认通过?'
-    this.centerDialogVisible = true
-    this.idsObj = {
-      ...item
-    }
+function adoptOrRefuseOrdel (type: string, item: any) {
+  idsObj.value = {}
+  diaTypeInfo.value = type === 'delete' ? '确认删除?' : type === 'refuse' ? '确认拒绝?' : '确认通过?'
+  centerDialogVisible.value = true
+  idsObj.value = {
+    ...item
   }
+}
 
-  closeDialog () {
-    this.dialogShow = false
-    this.getList()
-  }
+function closeDialog () {
+  dialogShow.value = false
+  getList()
+}
 
-  getRecords () {
-    this.$router.push({ path: '/businessStatist/MarketSMSStatist', query: { type: '营销' } })
-  }
-
+function getRecords () {
+  router.push({ path: '/businessStatist/MarketSMSStatist', query: { type: '营销' } })
 }
 </script>
 
@@ -314,7 +316,7 @@ export default class WholeSMS extends Vue {
         margin-right: 10px;
       }
     }
-    /deep/ .el-dialog {
+    :deep(.el-dialog) {
       border-radius: 10px;
     }
     .diaLog-span {
@@ -345,7 +347,7 @@ export default class WholeSMS extends Vue {
         padding: 10px 20px;
       }
     }
-    /deep/ .el-dialog__footer {
+    :deep(.el-dialog__footer) {
       text-align: center;
     }
 
@@ -354,11 +356,11 @@ export default class WholeSMS extends Vue {
       // 弹框按钮样式迭代
       // 朴素按钮样式迭代
       // hover
-      /deep/ .el-button:first-child:hover {
+      :deep(.el-button:first-child:hover) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
-      /deep/ .el-button:first-child:focus {
+      :deep(.el-button:first-child:focus) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
@@ -366,7 +368,7 @@ export default class WholeSMS extends Vue {
 
 
     // 日期框颜色覆盖
-    /deep/ .el-range-editor.is-active, .el-range-editor.is-active:hover {
+    :deep(.el-range-editor.is-active), :deep(.el-range-editor.is-active:hover) {
       border-color: rgba(11,178,144,1);
     }
   }

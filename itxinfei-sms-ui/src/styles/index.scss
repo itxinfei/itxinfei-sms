@@ -177,7 +177,7 @@ body,
       border-bottom-left-radius: 30px;
       border-top-right-radius: 30px;
       border-bottom-right-radius: 30px;
-      /deep/ .el-submenu .el-menu-item {
+      ::v-deep .el-submenu .el-menu-item {
         height: 50px;
         line-height: 50px;
         padding: 0 45px;

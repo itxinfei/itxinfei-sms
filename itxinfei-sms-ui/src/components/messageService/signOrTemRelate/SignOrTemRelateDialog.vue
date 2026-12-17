@@ -1,17 +1,22 @@
 <template>
   <div class="SignOrTemRelateDialog">
-    <el-dialog :title="title" :visible.sync="dialogShow" :before-close="closeDialog" :close-on-click-modal="false" :show-close="true" width="660px" top="22vh" height="600px">
-      <m-form ref="mform" :formData="diaFormData" :columns="formColumns"></m-form>
-      <div slot="footer" style="text-align:center;">
-        <el-button @click="closeDialog" style="margin-right:30px;padding: 10px 20px;">取消</el-button>
-        <el-button type="primary" style="margin-bottom:20px;padding: 10px 20px;" @click="signOrTemplate">确认</el-button>
-      </div>
+    <el-dialog :title="title" v-model="dialogModel" :before-close="closeDialog" :close-on-click-modal="false" :show-close="true" width="660px" top="22vh" height="600px">
+      <m-form ref="mformRef" :formData="diaFormData" :columns="formColumns"></m-form>
+      <template #footer>
+        <div style="text-align:center;">
+          <el-button @click="closeDialog" style="margin-right:30px;padding: 10px 20px;">取消</el-button>
+          <el-button type="primary" style="margin-bottom:20px;padding: 10px 20px;" @click="signOrTemplate">确认</el-button>
+        </div>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { ElMessage } from 'element-plus'
+import api from '@/api'
+
 interface DiaCom {
   dataList: Array<object>;
   signatureIds: Array<string>;
@@ -24,106 +29,113 @@ interface DiaCom {
   formPassWayIdTem: string;
 }
 
-@Component
-export default class SignOrTemRelateDialog extends Vue {
-  @Prop([String]) title!: string
-  @Prop([Boolean]) dialogShow!: boolean
-  @Prop([Object]) diaFormData!: DiaCom
-  $refs!: {
-    mform: any;
-  }
+const props = defineProps<{
+  title: string
+  dialogShow: boolean
+  diaFormData: DiaCom
+}>()
 
-  get formColumns () {
-    return [
-      ...(this.title !== '修改其他配置' ? [
-        {
-          label: `${this.title.slice(this.title.length - 2)}名称`,
-          prop: this.title === '关联更多签名' ? 'signatureIds' : 'templateIds',
-          span: 22,
-          el: 'mSelect',
-          multiple: true,
-          dataList: this.diaFormData.dataList,
-          rules: {
-            required: true,
-            trigger: 'blur',
-            message: `${this.title.slice(this.title.length - 2)}名称不能为空`
-          }
-        }
-      ] : []),
-      ...(this.title === '修改其他配置' ? [
-        {
-          label: '',
-          labelWidth: '50px',
-          prop: this.diaFormData.title === '签名' ? 'configSignatureCode' : 'configTemplateCode',
-          span: 22,
-          el: 'input',
-          placeholder: '例如：第三方通道的签名id或内容，没有固定规则',
-          type: 'textarea'
-        }
-      ] : []),
-    ]
-  }
-  closeDialog () {
-    this.$emit('closeDialog')
-  }
+const emit = defineEmits<{
+  (e: 'closeDialog'): void
+}>()
 
-  resetForm () {
-    this.$refs.mform.resetFields()
-  }
+// m-form 组件实例（validate/resetFields 直接取组件实例调用）
+const mformRef = ref<any>(null)
 
-  signOrTemplate () {
-    this.$refs.mform.validate().then((value: boolean) => {
-      if (value) {
-        // TODO
-        if (this.title !== '修改其他配置') {
-          const paramsSign = {
-            id: this.diaFormData.formPassWayId,
-            signatureIds: this.diaFormData.signatureIds
-          }
-          const paramsTem = {
-            id: this.diaFormData.formPassWayIdTem,
-            templateIds: this.diaFormData.templateIds
-          }
-          let params = {}
-          this.title === '关联更多签名' ? params = { ...paramsSign } : params = { ...paramsTem }
-          this.$api.editConfig(params).then(res => {
-            if (res === true || res !== null) {
-              this.$emit('closeDialog')
-              this.$message.success(`关联更多${this.title.slice(this.title.length - 2)}成功`)
-            }
-          })
-        } else {
-          const sign = {
-            configId: this.diaFormData.formPassWayId,
-            signatureId: this.diaFormData.id,
-            configSignatureCode: this.diaFormData.configSignatureCode
-          }
-          const tem = {
-            configId: this.diaFormData.formPassWayIdTem,
-            templateId: this.diaFormData.id,
-            configTemplateCode: this.diaFormData.configTemplateCode
-          }
-          let params = {}
-          this.diaFormData.title === '签名' ? params = { ...sign } : params = { ...tem }
-          this.$api.editConfigOther(params).then(res => {
-            if (res === true || res !== null) {
-              this.$emit('closeDialog')
-              this.$message.success(`${this.diaFormData.title}其他配置修改成功`)
-            }
-          })
+// 关联/修改弹框表单列定义：选择签名或模板（mSelect 多选）/ 或修改其他配置内容
+const formColumns = computed(() => [
+  ...(props.title !== '修改其他配置'
+    ? [
+      {
+        label: `${props.title.slice(props.title.length - 2)}名称`,
+        prop: props.title === '关联更多签名' ? 'signatureIds' : 'templateIds',
+        span: 22,
+        el: 'mSelect',
+        multiple: true,
+        dataList: props.diaFormData.dataList,
+        rules: {
+          required: true,
+          trigger: 'blur',
+          message: `${props.title.slice(props.title.length - 2)}名称不能为空`
         }
       }
-    })
-  }
+    ]
+    : []),
+  ...(props.title === '修改其他配置'
+    ? [
+      {
+        label: '',
+        labelWidth: '50px',
+        prop: props.diaFormData.title === '签名' ? 'configSignatureCode' : 'configTemplateCode',
+        span: 22,
+        el: 'input',
+        placeholder: '例如：第三方通道的签名id或内容，没有固定规则',
+        type: 'textarea'
+      }
+    ]
+    : [])
+])
+
+function closeDialog () {
+  emit('closeDialog')
+}
+
+function resetForm () {
+  mformRef.value?.resetFields()
+}
+
+function signOrTemplate () {
+  mformRef.value?.validate().then((value: boolean) => {
+    if (value) {
+      // TODO
+      if (props.title !== '修改其他配置') {
+        const paramsSign = {
+          id: props.diaFormData.formPassWayId,
+          signatureIds: props.diaFormData.signatureIds
+        }
+        const paramsTem = {
+          id: props.diaFormData.formPassWayIdTem,
+          templateIds: props.diaFormData.templateIds
+        }
+        let params = {}
+        props.title === '关联更多签名' ? (params = { ...paramsSign }) : (params = { ...paramsTem })
+        api.editConfig(params).then((res: any) => {
+          if (res === true || res !== null) {
+            emit('closeDialog')
+            ElMessage.success(`关联更多${props.title.slice(props.title.length - 2)}成功`)
+          }
+        })
+      } else {
+        const sign = {
+          configId: props.diaFormData.formPassWayId,
+          signatureId: props.diaFormData.id,
+          configSignatureCode: props.diaFormData.configSignatureCode
+        }
+        const tem = {
+          configId: props.diaFormData.formPassWayIdTem,
+          templateId: props.diaFormData.id,
+          configTemplateCode: props.diaFormData.configTemplateCode
+        }
+        let params = {}
+        props.diaFormData.title === '签名' ? (params = { ...sign }) : (params = { ...tem })
+        api.editConfigOther(params).then((res: any) => {
+          if (res === true || res !== null) {
+            emit('closeDialog')
+            ElMessage.success(`${props.diaFormData.title}其他配置修改成功`)
+          }
+        })
+      }
+    }
+  })
 }
 </script>
 
 <style lang="scss" scoped>
   .SignOrTemRelateDialog {
-    /deep/ .el-dialog {
+    :deep(.el-dialog) {
       border-radius: 10px;
     }
-    /deep/ .el-dialog__title {
+    :deep(.el-dialog__title) {
       font-size: 16px;
       font-family: PingFangSC, PingFangSC-Semibold;
       font-weight: 600;
@@ -131,32 +143,32 @@ export default class SignOrTemRelateDialog extends Vue {
       color: #333333;
       line-height: 22px;
     }
-    /deep/ .el-textarea__inner {
+    :deep(.el-textarea__inner) {
       height: 134px!important;
     }
-    /deep/ .el-input__inner:focus {
+    :deep(.el-input__inner:focus) {
       border-color: rgba(11,178,144,1);
     }
-    /deep/ .el-textarea__inner:focus {
+    :deep(.el-textarea__inner:focus) {
       border-color: rgba(11,178,144,1);
     }
 
-    /deep/ .el-radio-group {
+    :deep(.el-radio-group) {
       width: 100%;
     }
     // 单选框部分
-    /deep/ .el-radio__input.is-checked .el-radio__inner {
+    :deep(.el-radio__input.is-checked .el-radio__inner) {
       border-color: rgba(11,178,144,1);
       background: rgba(11,178,144,1);
     }
-    /deep/ .el-radio__input.is-checked+.el-radio__label {
+    :deep(.el-radio__input.is-checked+.el-radio__label) {
       color: rgba(11,178,144,1);
     }
 
-    /deep/ .el-radio__inner:hover {
+    :deep(.el-radio__inner:hover) {
       border-color: rgba(11,178,144,1);
     }
-    /deep/ .el-radio {
+    :deep(.el-radio) {
       margin-right: 50px;
     }
 
@@ -164,18 +176,18 @@ export default class SignOrTemRelateDialog extends Vue {
     // 弹框按钮样式迭代
     // 朴素按钮样式迭代
     // hover
-    /deep/ .el-button:first-child:hover {
+    :deep(.el-button:first-child:hover) {
       color: rgba(11,178,144,1);
       border-color: rgba(11,178,144,1);
     }
-    /deep/ .el-button:first-child:focus {
+    :deep(.el-button:first-child:focus) {
       color: rgba(11,178,144,1);
       border-color: rgba(11,178,144,1);
     }
 
 
     // 覆盖多选框颜色样式
-    /deep/ .el-select .el-input.is-focus .el-input__inner {
+    :deep(.el-select .el-input.is-focus .el-input__inner) {
       border-color: rgba(11,178,144,1);
     }
   }

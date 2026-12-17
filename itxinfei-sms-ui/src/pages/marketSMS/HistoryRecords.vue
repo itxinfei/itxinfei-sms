@@ -4,153 +4,154 @@
       <m-form :formData="formData" :columns="formColumns"></m-form>
     </div>
     <m-table :tableData="tableData" :columns="tableColumns" @pageChange="pageChange" :page="pageInfo" :stripe="true">
-      <div slot="发送总数（条）" slot-scope="{row}">
-        <span class="total">{{row}}</span>
-      </div>
-      <div slot="发送成功（条）" slot-scope="{row}">
-        <span class="success">{{row}}</span>
-      </div>
-      <div slot="发送失败（条）" slot-scope="{row}">
-        <span class="file">{{row}}</span>
-      </div>
-      <div slot="btn" slot-scope="{row}">
+      <template #sendTotal="{ row }">
+        <span class="total">{{row['发送总数（条）']}}</span>
+      </template>
+      <template #sendSuccess="{ row }">
+        <span class="success">{{row['发送成功（条）']}}</span>
+      </template>
+      <template #sendFail="{ row }">
+        <span class="file">{{row['发送失败（条）']}}</span>
+      </template>
+      <template #btn="{ row }">
         <el-tooltip class="item" effect="dark" content="点击查看" placement="top">
           <el-button class="btn-img" type="text"><img src="@/assets/marketSMS/xiangqing.png" alt="" /></el-button>
         </el-tooltip>
         <el-tooltip class="item" effect="dark" content="点击重发" placement="top">
           <el-button @click="recordsFun(row)" class="btn-img" type="text"><img src="@/assets/marketSMS/xinxichakan.png" alt="" /></el-button>
         </el-tooltip>
-      </div>
+      </template>
     </m-table>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, computed, h } from 'vue'
+import { ElButton, ElMessage } from 'element-plus'
 import { PageInfo } from '@/types/index'
 
-@Component
-export default class HistoryRecords extends Vue {
-  private formData = {}
-  private tableData = [
+const formData = ref<any>({})
+// TODO 静态假数据，原样保留
+const tableData = ref([
+  {
+    date: '2020',
+    content: '人工智能大咖座谈会',
+    info: '&#91心飞]您的验证码…',
+    name: '慕容小鱼',
+    type: 0
+  },
+  {
+    date: '2020',
+    content: '人工智能大咖座谈会',
+    info: '&#91心飞]您的验证码…',
+    name: '慕容小鱼',
+    type: 1
+  },
+  {
+    date: '2020',
+    content: '人工智能大咖座谈会',
+    info: '&#91心飞]您的验证码…',
+    name: '慕容小鱼',
+    type: 0
+  },
+  {
+    date: '2020',
+    content: '人工智能大咖座谈会',
+    info: '&#91心飞]您的验证码…',
+    name: '慕容小鱼',
+    type: 1
+  }
+])
+const pageInfo = ref({
+  pageSize: 15,
+  pageNum: 1,
+  total: 0
+})
+
+const formColumns = computed(() => {
+  return [
     {
-      date: '2020',
-      content: '人工智能大咖座谈会',
-      info: '&#91心飞]您的验证码…',
-      name: '慕容小鱼',
-      type: 0
+      label: '签名名称：',
+      prop: '签名名称',
+      span: 6,
+      el: 'input',
+      placeholder: '请输入'
     },
     {
-      date: '2020',
-      content: '人工智能大咖座谈会',
-      info: '&#91心飞]您的验证码…',
-      name: '慕容小鱼',
-      type: 1
+      label: '主题名称：',
+      prop: '主题名称',
+      span: 6,
+      el: 'input',
+      placeholder: '请输入'
     },
     {
-      date: '2020',
-      content: '人工智能大咖座谈会',
-      info: '&#91心飞]您的验证码…',
-      name: '慕容小鱼',
-      type: 0
+      label: '发送时间：',
+      prop: '发送时间',
+      el: 'date-picker',
+      type: 'dates',
+      span: 6
     },
     {
-      date: '2020',
-      content: '人工智能大咖座谈会',
-      info: '&#91心飞]您的验证码…',
-      name: '慕容小鱼',
-      type: 1
+      prop: 'btn',
+      span: 6,
+      render: () => {
+        return h('div', [
+          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 34px;', onClick: getList }, '搜索'),
+          h(ElButton, { onClick: resetFun }, '重置')
+        ])
+      }
     }
   ]
-  private pageInfo = {
-    pageSize: 15,
-    pageNum: 1,
-    total: 0
-  }
-  get formColumns () {
-    return [
-      {
-        label: '签名名称：',
-        prop: '签名名称',
-        span: 6,
-        el: 'input',
-        placeholder: '请输入'
-      },
-      {
-        label: '主题名称：',
-        prop: '主题名称',
-        span: 6,
-        el: 'input',
-        placeholder: '请输入'
-      },
-      {
-        label: '发送时间：',
-        prop: '发送时间',
-        el: 'date-picker',
-        type: 'dates',
-        span: 6
-      },
-      {
-        prop: 'btn',
-        span: 6,
-        render: () => {
-          return <div>
-            <el-button type="primary" icon="el-icon-search" style="margin-left: 34px;margin-right: 34px;" onClick={this.getList}>搜索</el-button>
-            <el-button icon="el-icon-edit" onClick={this.resetFun}>重置</el-button>
-          </div>
-        }
-      }
-    ]
-  }
+})
 
-  get tableColumns () {
-    return [
-      {
-        label: '发送时间',
-        prop: '发送时间'
-      },
-      {
-        label: '签名名称',
-        prop: '签名名称'
-      },
-      {
-        label: '主题名称',
-        prop: '主题名称'
-      },
-      {
-        label: '发送总数（条）',
-        prop: '发送总数（条）'
-      },
-      {
-        label: '发送成功（条）',
-        prop: '发送成功（条）'
-      },
-      {
-        label: '发送失败（条）',
-        prop: '发送失败（条）'
-      },
-      {
-        label: '操作',
-        prop: 'btn'
-      }
-    ]
+const tableColumns = [
+  {
+    label: '发送时间',
+    prop: '发送时间'
+  },
+  {
+    label: '签名名称',
+    prop: '签名名称'
+  },
+  {
+    label: '主题名称',
+    prop: '主题名称'
+  },
+  {
+    label: '发送总数（条）',
+    slot: 'sendTotal',
+    prop: 'sendTotal'
+  },
+  {
+    label: '发送成功（条）',
+    slot: 'sendSuccess',
+    prop: 'sendSuccess'
+  },
+  {
+    label: '发送失败（条）',
+    slot: 'sendFail',
+    prop: 'sendFail'
+  },
+  {
+    label: '操作',
+    prop: 'btn'
   }
+]
 
-  getList () {
-    // TODO
-  }
+function getList () {
+  // TODO
+}
 
-  resetFun () {
-    this.formData = {}
-  }
+function resetFun () {
+  formData.value = {}
+}
 
-  pageChange (pageInfo: PageInfo) {
-    this.pageInfo = pageInfo
-  }
+function pageChange (pageInfoData: PageInfo) {
+  pageInfo.value = pageInfoData
+}
 
-  recordsFun (item: any) {
-    this.$message.success('短信已发出，请稍后查看结果！')
-  }
+function recordsFun (item: any) {
+  ElMessage.success('短信已发出，请稍后查看结果！')
 }
 </script>
 

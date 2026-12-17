@@ -46,134 +46,141 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
-import SignOrTemRelateDialog from './signOrTemRelate/SignOrTemRelateDialog.vue'
+<script setup lang="ts">
+import { ref, computed, h } from 'vue'
+import { useRoute } from 'vue-router'
+import { ElButton } from 'element-plus'
 import { getList } from '@/api/ajax'
+import api from '@/api'
+import SignOrTemRelateDialog from './signOrTemRelate/SignOrTemRelateDialog.vue'
 
-@Component({
-  components: {
-    SignOrTemRelateDialog
-  }
+const route = useRoute()
+
+// 查询表单数据
+const formData = ref<any>({})
+
+const dialogShow = ref(false)
+const TemTitle = ref('关联更多模板')
+const temFormData = ref<any>({})
+
+const pageInfo = ref({
+  current: 1,
+  size: 16,
+  total: 0
 })
-export default class RelationTemplate extends Vue {
-  private formData = {} as any
-  private dialogShow = false
-  private TemTitle = '关联更多模板'
-  private temFormData = {}
-  private pageInfo = {
+const diaChoiceList = ref<any[]>([])
+const cardLiStData = ref<any[]>([])
+
+// 搜索表单列定义：模板编号 / 模板名称 / 按钮区
+const formColumns = computed(() => [
+  {
+    label: '模板编号：',
+    prop: 'code',
+    span: 6,
+    el: 'input',
+    placeholder: '请输入'
+  },
+  {
+    label: '模板名称：',
+    prop: 'name',
+    span: 6,
+    el: 'input',
+    placeholder: '请输入'
+  },
+  {
+    prop: 'btn',
+    render: () => {
+      return h('div', [
+        h(ElButton, {
+          type: 'primary',
+          onClick: getListFun,
+          style: 'margin-left: 34px;margin-right: 17px;'
+        }, () => '搜索'),
+        h(ElButton, {
+          onClick: resetFun
+        }, () => '重置')
+      ])
+    }
+  }
+])
+
+// 进入页面即拉取列表（对应 Vue2 的 created）
+getListFun()
+getTemplateList()
+
+// 模板自定义关联列表（当前通道下）
+function getListFun () {
+  // TODO
+  const { current, size } = pageInfo.value
+  const params = {
+    current,
+    size,
+    code: formData.value.code,
+    name: formData.value.name,
+    configId: route.query.id
+  }
+  api.getTemplateCustomPage(params).then((res: any) => {
+    if (res && res !== null) {
+      cardLiStData.value = [
+        ...res.records
+      ]
+    }
+  })
+}
+
+// 获取签名管理所有数据
+function getTemplateList () {
+  const params = {}
+  api.getTemplate(params).then((res: any) => {
+    if (res && res !== null) {
+      diaChoiceList.value = res.records.map((obj: any) => ({ label: obj.name, value: obj.id }))
+    }
+  })
+}
+
+function resetFun () {
+  formData.value = {}
+}
+
+function addRelTemplate (type: string, item?: any) {
+  // TODO
+  TemTitle.value = type === 'add' ? '关联更多模板': '修改其他配置'
+  dialogShow.value = true
+  const params = {
     current: 1,
-    size: 16,
-    total: 0
+    size: 16
   }
-  private diaChoiceList = []
-  private cardLiStData = [] as any
-
-  get formColumns () {
-    return [
-      {
-        label: '模板编号：',
-        prop: 'code',
-        span: 6,
-        el: 'input',
-        placeholder: '请输入'
-      },
-      {
-        label: '模板名称：',
-        prop: 'name',
-        span: 6,
-        el: 'input',
-        placeholder: '请输入'
-      },
-      {
-        prop: 'btn',
-        render: () => {
-          return <div>
-            <el-button type="primary" icon="el-icon-search" onClick={this.getList} style="margin-left: 34px;margin-right: 17px;">搜索</el-button>
-            <el-button icon="el-icon-edit" onClick={this.resetFun}>重置</el-button>
-          </div>
-        }
+  // 请求mSelect数据传递子组件
+  getList(`/config/${route.query.id}`, params).then((res: any) => {
+    if (res && res !== null) {
+      let newItem = {}
+      newItem = {
+        dataList: [ ...diaChoiceList.value ],
+        templateIds: res.templateIds,
+        ...item,
+        formPassWayIdTem: route.query.id,
+        title: '模板'
       }
-    ]
-  }
 
-  created () {
-    this.getList()
-    this.getTemplateList()
-  }
-  getList () {
-    // TODO
-    const { current, size } = this.pageInfo
-    const params = {
-      current,
-      size,
-      code: this.formData.code,
-      name: this.formData.name,
-      configId: this.$route.query.id
+      temFormData.value = {
+        ...(newItem || {})
+      }
     }
-    this.$api.getTemplateCustomPage(params).then(res => {
-      if (res && res !== null) {
-        this.cardLiStData = [
-          ...res.records
-        ]
-      }
-    })
-  }
+  })
+}
 
-  // 获取签名管理所有数据
-  getTemplateList () {
-    const params = {}
-    this.$api.getTemplate(params).then(res => {
-      if (res && res !== null) {
-        this.diaChoiceList = res.records.map((obj: any) => ({ label: obj.name, value: obj.id }))
-      }
-    })
-  }
+function handleSizeChange (val: any) {
+  pageInfo.value.size = val
+}
 
-  resetFun () {
-    this.formData = {}
-  }
+function handleCurrentChange (val: any) {
+  pageInfo.value.current = val
+  getListFun()
+}
 
-  addRelTemplate (type: string, item?: any) {
-    // TODO
-    this.TemTitle = type === 'add' ? '关联更多模板': '修改其他配置'
-    this.dialogShow = true
-    const params = {
-      current: 1,
-      size: 16
-    }
-    // 请求mSelect数据传递子组件
-    getList(`/config/${this.$route.query.id}`, params).then((res: any) => {
-      if (res && res !== null) {
-        let newItem = {}
-        newItem = {
-          dataList: [ ...this.diaChoiceList ],
-          templateIds: res.templateIds,
-          ...item,
-          formPassWayIdTem: this.$route.query.id,
-          title: '模板'
-        }
-        
-        this.temFormData = {
-          ...(newItem || {})
-        }
-      }
-    })
-  }
-
-  handleSizeChange(val: any) {
-    this.pageInfo.size = val
-  }
-
-  handleCurrentChange(val: any) {
-    this.pageInfo.current = val
-    this.getList()
-  }
-
-  closeDialog () {
-    this.dialogShow = false
-    this.getList()
-  }
+function closeDialog () {
+  dialogShow.value = false
+  getListFun()
 }
 </script>
 
@@ -193,8 +200,8 @@ export default class RelationTemplate extends Vue {
       .box-card {
         width: 24.3%;
         margin-top: 14px;
-        // min-width: 400px;
         border-radius: 10px;
+        // min-width: 400px;
         .card {
           width: 100%;
           // margin-top: 20px;
@@ -205,7 +212,7 @@ export default class RelationTemplate extends Vue {
           .checkbox-style {
             margin-top: 10px;
             margin-left: 10px;
-            /deep/ .el-checkbox__input.is-checked .el-checkbox__inner, .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+            :deep(.el-checkbox__input.is-checked .el-checkbox__inner), :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
               background-color: #0bb290;
               border-color: #0bb290;
             }
@@ -322,7 +329,7 @@ export default class RelationTemplate extends Vue {
         }
       }
     }
-    
+
     .paging {
       position: absolute;
       margin-top: 40px;
@@ -332,7 +339,7 @@ export default class RelationTemplate extends Vue {
       right: 20px;
     }
 
-    /deep/ .el-card__body {
+    :deep(.el-card__body) {
       padding: 0px;
     }
   }

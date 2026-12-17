@@ -47,133 +47,140 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
-import SignOrTemRelateDialog from './signOrTemRelate/SignOrTemRelateDialog.vue'
+<script setup lang="ts">
+import { ref, computed, h } from 'vue'
+import { useRoute } from 'vue-router'
+import { ElButton } from 'element-plus'
 import { getList } from '@/api/ajax'
+import api from '@/api'
+import SignOrTemRelateDialog from './signOrTemRelate/SignOrTemRelateDialog.vue'
 
-@Component({
-  components: {
-    SignOrTemRelateDialog
-  }
+const route = useRoute()
+
+// 查询表单数据
+const formData = ref<any>({})
+
+const dialogShow = ref(false)
+const SignTitle = ref('关联更多签名')
+const signFormData = ref<any>({})
+
+const pageInfo = ref({
+  current: 1,
+  size: 16,
+  total: 0
 })
-export default class RelationSign extends Vue {
-  private formData = {} as any
-  private dialogShow = false
-  private SignTitle = '关联更多签名'
-  private signFormData = {}
-  private pageInfo = {
+const diaChoiceList = ref<any[]>([])
+const cardLiStData = ref<any[]>([])
+
+// 搜索表单列定义：签名编号 / 签名名称 / 按钮区
+const formColumns = computed(() => [
+  {
+    label: '签名编号：',
+    prop: 'code',
+    el: 'input',
+    placeholder: '请输入',
+    span: 6
+  },
+  {
+    label: '签名名称：',
+    prop: 'name',
+    el: 'input',
+    placeholder: '请输入',
+    span: 6
+  },
+  {
+    prop: 'btn',
+    span: 6,
+    render: () => {
+      return h('div', [
+        h(ElButton, {
+          type: 'primary',
+          onClick: getListFun,
+          style: 'margin-left: 34px;margin-right: 17px;'
+        }, () => '搜索'),
+        h(ElButton, {
+          onClick: resetFun
+        }, () => '重置')
+      ])
+    }
+  }
+])
+
+// 进入页面即拉取列表（对应 Vue2 的 created）
+getListFun()
+getSignList()
+
+// 签名自定义关联列表（当前通道下）
+function getListFun () {
+  const { size, current } = pageInfo.value
+  const params = {
+    current,
+    size,
+    name: formData.value.name,
+    code: formData.value.code,
+    configId: route.query.id
+  }
+  api.getSignatureCustomPage(params).then((res: any) => {
+    if (res && res !== null) {
+      cardLiStData.value = [
+        ...res.records
+      ]
+      pageInfo.value.total = Number(res.total)
+    }
+  })
+}
+// 获取签名管理所有数据
+function getSignList () {
+  const params = {}
+  api.getSignaturePage(params).then((res: any) => {
+    if (res && res !== null) {
+      diaChoiceList.value = res.records.map((obj: any) => ({ label: obj.name, value: obj.id }))
+    }
+  })
+}
+
+function resetFun () {
+  formData.value = {}
+}
+
+function addRelSign (type: string, item?: any) {
+  // TODO
+  SignTitle.value = type === 'add' ? '关联更多签名' : '修改其他配置'
+  dialogShow.value = true
+  // 请求mSelect数据传递子组件
+  const params = {
     current: 1,
-    size: 16,
-    total: 0
+    size: 16
   }
-  private diaChoiceList = [] as any
-  private cardLiStData = [] as any
-
-  get formColumns () {
-    return [
-      {
-        label: '签名编号：',
-        prop: 'code',
-        el: 'input',
-        placeholder: '请输入',
-        span: 6
-      },
-      {
-        label: '签名名称：',
-        prop: 'name',
-        el: 'input',
-        placeholder: '请输入',
-        span: 6
-      },
-      {
-        prop: 'btn',
-        span: 6,
-        render: () => {
-          return <div>
-            <el-button type="primary" icon="el-icon-search" onClick={this.getList} style="margin-left: 34px;margin-right: 17px;">搜索</el-button>
-            <el-button icon="el-icon-edit" onClick={this.resetFun}>重置</el-button>
-          </div>
-        }
+  getList(`/config/${route.query.id}`, params).then((res: any) => {
+    if (res) {
+      let newItem = {}
+      newItem = {
+        dataList: [ ...diaChoiceList.value ],
+        signatureIds: res.signatureIds,
+        ...item,
+        formPassWayId: route.query.id,
+        title: '签名'
       }
-    ]
-  }
-
-  created () {
-    this.getList()
-    this.getSignList()
-  }
-  getList () {
-    const { size, current } = this.pageInfo
-    const params = {
-      current,
-      size,
-      name: this.formData.name,
-      code: this.formData.code,
-      configId: this.$route.query.id
+      signFormData.value = {
+        ...(newItem || {})
+      }
     }
-    this.$api.getSignatureCustomPage(params).then(res => {
-      if (res && res !== null) {
-        this.cardLiStData = [
-          ...res.records
-        ]
-        this.pageInfo.total = Number(res.total)
-      }
-    })
-  }
-  // 获取签名管理所有数据
-  getSignList () {
-    const params = {}
-    this.$api.getSignaturePage(params).then(res => {
-      if (res && res !== null) {
-        this.diaChoiceList = res.records.map((obj: any) => ({ label: obj.name, value: obj.id }))
-      }
-    })
-  }
+  })
+}
 
-  resetFun () {
-    this.formData = {}
-  }
+function handleSizeChange (val: any) {
+  pageInfo.value.size = val
+}
 
-  addRelSign (type: string, item?: any) {
-    // TODO
-    this.SignTitle = type === 'add' ? '关联更多签名' : '修改其他配置'
-    this.dialogShow = true
-    // 请求mSelect数据传递子组件
-    const params = {
-      current: 1,
-      size: 16
-    }
-    getList(`/config/${this.$route.query.id}`, params).then((res: any) => {
-      if (res) {
-        let newItem = {}
-        newItem = {
-          dataList: [ ...this.diaChoiceList ],
-          signatureIds: res.signatureIds,
-          ...item,
-          formPassWayId: this.$route.query.id,
-          title: '签名'
-        }
-        this.signFormData = {
-          ...(newItem || {})
-        }
-      }
-    })
-  }
+function handleCurrentChange (val: any) {
+  pageInfo.value.current = val
+  getListFun()
+}
 
-  handleSizeChange(val: any) {
-    this.pageInfo.size = val
-  }
-
-  handleCurrentChange(val: any) {
-    this.pageInfo.current = val
-    this.getList()
-  }
-
-  closeDialog () {
-    this.dialogShow = false
-    this.getList()
-  }
+function closeDialog () {
+  dialogShow.value = false
+  getListFun()
 }
 </script>
 
@@ -205,7 +212,7 @@ export default class RelationSign extends Vue {
           .checkbox-style {
             margin-top: 10px;
             margin-left: 10px;
-            /deep/ .el-checkbox__input.is-checked .el-checkbox__inner, .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+            :deep(.el-checkbox__input.is-checked .el-checkbox__inner), :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
               background-color: #0bb290;
               border-color: #0bb290;
             }
@@ -322,7 +329,7 @@ export default class RelationSign extends Vue {
         }
       }
     }
-    
+
     .paging {
       position: absolute;
       margin-top: 40px;
@@ -348,7 +355,7 @@ export default class RelationSign extends Vue {
     }
 
 
-    /deep/ .el-card__body {
+    :deep(.el-card__body) {
       padding: 0px;
     }
   }

@@ -5,25 +5,21 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop } from 'vue-property-decorator'
+<script setup lang="ts">
+import { computed } from 'vue'
 // 饼图
 import PieChart from './SuccessAndRateCom/PieChart.vue'
 // 柱状图
 import LineChart from './SuccessAndRateCom/LineChart.vue'
 
-@Component({
-  components: {
-    PieChart,
-    LineChart
-  }
-})
-export default class SuccessAndRate extends Vue {
-  static componentName = 'SuccessAndRate'
+// 原 class 组件的静态属性，迁移后保留以兼容外部引用
+const componentName = 'SuccessAndRate'
 
-  @Prop([Array]) mounthArr !: Function
-  
-}
+const props = defineProps<{
+  mounthArr?: Array<string>
+}>()
+
+const mounthArr = computed(() => props.mounthArr ?? [])
 </script>
 
 <style lang="scss" scoped>

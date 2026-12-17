@@ -2,92 +2,82 @@
 	<div class="user-info">
 		<div class="user-content">
 			<img :src="getSrc" alt="用户头像" />
-			<h3>{{ $store.state.userInfo.userName }}</h3>
+			<h3>{{ mainStore.userInfo.userName }}</h3>
 			<div class="modalDiaLog">
 				<!-- v-if="getLogout" -->
 				<Logout @sendLogout="getLogout" />
 			</div>
     </div>
-		<ChangePassword :dialogShow="dialogShow" :title="passTitle" @closeDialog="closeDialog" />
-		<!-- 退出动作 -->
-    <el-dialog :visible.sync="centerDialogVisible" width="322px" center :show-close="false" top="22vh" :modal-append-to-body="false" class="dia-logout">
+			<ChangePassword :dialogShow="dialogShow" :title="passTitle" @closeDialog="closeDialog" />
+			<!-- 退出动作 -->
+    <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" :modal-append-to-body="false" class="dia-logout">
       <span class="diaLog-span" style="text-align:center;">确认退出系统?</span>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="logoutDia" class="btn-sty">取 消</el-button>
-        <el-button type="primary" @click="clearToken" style="padding: 10px 20px;">确 定</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="logoutDia" class="btn-sty">取 消</el-button>
+          <el-button type="primary" @click="clearToken" style="padding: 10px 20px;">确 定</el-button>
+        </span>
+      </template>
     </el-dialog>
 	</div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRouter } from 'vue-router'
+import { useMainStore } from '@/store'
 import Logout from './Logout.vue'
 import ChangePassword from './ChangePassword.vue'
 
-@Component({
-	components: {
-		Logout,
-		ChangePassword
-	}
+const mainStore = useMainStore()
+const router = useRouter()
+
+// 头像路径与用户欢迎语均来自 store 的 userInfo
+const getSrc = computed(() => {
+  return mainStore.userInfo.avatar
 })
-export default class UserInfo extends Vue {
 
-	private toggleLogout = false
+const newContent = computed(() => {
+  return `${mainStore.userInfo.userName}，欢迎您登录短信平台系统`
+})
 
-	private dialogShow = false
-  private centerDialogVisible = false
-	private passTitle = '修改密码'
-	
-	get getSrc () {
-			return this.$store.state.userInfo.avatar 
-	}
+const toggleLogout = ref(false)
+const dialogShow = ref(false)
+const centerDialogVisible = ref(false)
+const passTitle = ref('修改密码')
 
-	get newContent () {
-		return `${this.$store.state.userInfo.userName}，欢迎您登录短信平台系统`
-	}
+onMounted(() => {
+  // 组件挂载时的初始化逻辑（原 mounted 为空）
+})
 
-	// get getLogout () {
-	// 	return this.$store.state.toggleLogout
-	// }
+onBeforeUnmount(() => {
+  // 组件卸载时的清理逻辑（原 beforeDestroy 为空）
+})
 
-	// changeAvatar () {
-	// 	// this.$store.commit('updateLogout', !this.getLogout)
-	// }
-	
-	mounted () {
-		// const UserInfo = document.getElementById('UserInfo')
-		// UserInfo.addEventListener('click', this.clickUpdate)
-
-		// this.$once('hook:beforeDestroy', () => {
-		// 	UserInfo.removeEventListener('click', this.clickUpdate)
-		// })
-	}
-
-	getLogout (data: any) {
-		// TODO
-		if (data === '修改密码') {
-			this.dialogShow = true
-		} else if (data === '退出登录') {
-			this.centerDialogVisible = true
-		}
-	}
-
-	closeDialog () {
-		// TODO
-		this.dialogShow = false
-	}
-
-	logoutDia () {
-    this.centerDialogVisible = false
-    this.$store.commit('updateToken', '')
-	}
-
-	clearToken () {
-    // TODO
-    this.$store.commit('updateLogout', false)
-    this.$router.push('/login')
+// Logout 下拉项回调：修改密码 / 退出登录
+function getLogout (data: any) {
+  // TODO
+  if (data === '修改密码') {
+    dialogShow.value = true
+  } else if (data === '退出登录') {
+    centerDialogVisible.value = true
   }
+}
+
+function closeDialog () {
+  // TODO
+  dialogShow.value = false
+}
+
+function logoutDia () {
+  centerDialogVisible.value = false
+  mainStore.setToken('')
+}
+
+function clearToken () {
+  // TODO
+  mainStore.setLogout(false)
+  router.push('/login')
 }
 </script>
 
@@ -120,10 +110,10 @@ export default class UserInfo extends Vue {
 		}
 	}
 
-	/deep/ .el-dialog {
+	:deep(.el-dialog) {
 		border-radius: 10px;
 	}
-	
+
 	.diaLog-span {
 		display: block;
 		width: 100%;
@@ -141,16 +131,16 @@ export default class UserInfo extends Vue {
 			padding: 10px 20px;
 		}
 	}
-		
+
 	.dia-logout {
 		// 弹框按钮样式迭代
 		// 朴素按钮样式迭代
 		// hover
-		/deep/ .el-button:first-child:hover {
+		:deep(.el-button:first-child:hover) {
 			color: rgba(11,178,144,1);
 			border-color: rgba(11,178,144,1);
 		}
-		/deep/ .el-button:first-child:focus {
+		:deep(.el-button:first-child:focus) {
 			color: rgba(11,178,144,1);
 			border-color: rgba(11,178,144,1);
 		}

@@ -1,20 +1,24 @@
 <template>
   <div class="layout-header">
-    <slot name="icon">
-      <i class="iconfont icon-zhedie" :class="$store.state.isCollapse ? 'rote90' : ''" @click="toggleClick" />
+    <slot name="icon" >
+      <i class="iconfont icon-zhedie" :class="mainStore.isCollapse ? 'rote90' : ''" @click="toggleClick" />
     </slot>
     <slot></slot>
   </div>
 </template>
 
-<script>
-  export default {
-    methods: {
-      toggleClick () {
-        this.$emit('toggleClick')
-      }
-    }
-  }
+<script setup lang="ts">
+import { useMainStore } from '@/store'
+
+const mainStore = useMainStore()
+
+const emit = defineEmits<{
+  (e: 'toggleClick'): void
+}>()
+
+function toggleClick () {
+  emit('toggleClick')
+}
 </script>
 
 <style lang="scss">

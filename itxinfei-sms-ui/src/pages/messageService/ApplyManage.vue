@@ -5,7 +5,7 @@
     </div>
     <div class="">
       <el-button type="primary" @click="addApply('add')" style="margin-left: 0px;">
-        <i class="el-icon-circle-plus-outline icon-sign"></i>
+        <el-icon class="icon-sign"><CirclePlus /></el-icon>
         添加应用
       </el-button>
     </div>
@@ -16,14 +16,14 @@
             <span>{{ item.name }}</span>
             <el-tooltip class="item" effect="dark" content="点击切换通道状态" placement="top">
               <!-- :disabled="item.needAuth === 1" -->
-              <el-switch style="margin-left:15px;width: 32px;height:16px;" v-model="item.isActive" active-color="rgba(11,178,144,1)" @change="getSwitchValue(item)"></el-switch>
+              <el-switch style="margin-left:15px;width: 32px;height:16px;" v-model="item.isActive" @change="getSwitchValue(item)"></el-switch>
             </el-tooltip>
             <el-tooltip class="item" effect="dark" content="点击修改应用" placement="top">
               <img class="img-edit" src="@/assets/messageService/edit.png" alt="" @click="addApply('edit', item)" />
             </el-tooltip>
             <el-tooltip class="item" effect="dark" content="点击删除当前签名模板" placement="top">
               <img class="img-del" src="@/assets/messageService/delete.png" alt="" @click="deleteApply(item)" />
-            </el-tooltip> 
+            </el-tooltip>
           </div>
           <div class="card-content">
             <p>
@@ -61,148 +61,146 @@
     <!-- 弹框部分 -->
     <ApplyDialog :title="applyTitle" :dialogShow="dialogShow" @closeDialog="closeDialog" :dialogData="sendApplyDiaData" />
     <!-- 删除动作 -->
-    <el-dialog :visible.sync="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-apply">
+    <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-apply">
       <span class="diaLog-span" style="text-align:center;">确认删除?</span>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-        <el-button type="primary" @click="deteleApplyDialog" style="padding: 10px 20px;">确 定</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
+          <el-button type="primary" @click="deteleApplyDialog" style="padding: 10px 20px;">确 定</el-button>
+        </span>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, computed, onMounted, h } from 'vue'
+import { ElButton, ElMessage } from 'element-plus'
+import { CirclePlus } from '@element-plus/icons-vue'
 import ApplyDialog from '@/components/messageService/ApplyDialog.vue'
+import api from '@/api'
 
-@Component({
-  components: {
-    ApplyDialog
-  }
+const formData = ref<any>({})
+const applyTitle = ref('添加应用')
+const dialogShow = ref(false)
+const sendApplyDiaData = ref<any>({})
+const centerDialogVisible = ref(false)
+const ids = ref<any[]>([])
+// private cardLiStData = []
+const pageInfo = ref({
+  current: 1,
+  size: 16,
+  total: 0
 })
-export default class ApplyManage extends Vue {
-  private formData = {} as any
-  private applyTitle = '添加应用'
-  private dialogShow = false
-  private sendApplyDiaData = {} as any
-  private centerDialogVisible = false
-  private ids = [] as any
-  // private cardLiStData = []
-  private pageInfo = {
-    current: 1,
-    size: 16,
-    total: 0
-  }
-  private cardLiStData = [] as any
+const cardLiStData = ref<any[]>([])
 
-  get formColumns () {
-    return [
-      {
-        label: '模板名称：',
-        prop: 'name',
-        span: 6,
-        el: 'input',
-        placeholder: '请输入'
-      },
-      {
-        prop: 'btn',
-        span: 6,
-        render: () => {
-          return <div>
-            <el-button type="primary" icon="el-icon-search" style="margin-left: 34px;margin-right: 17px;" onClick={this.getList}>搜索</el-button>
-            <el-button icon="el-icon-edit" onClick={this.resetFun}>重置</el-button>
-          </div>
-        }
-      }
-    ]
-  }
-
-  created () {
-    this.getList()
-  }
-
-  getList () {
-    const { current, size } = this.pageInfo
-    const params = {
-      current,
-      size,
-      name: this.formData.name
-    }
-    this.$api.getPlatformPage(params).then(res => {
-      if (res && res !== null) {
-        this.cardLiStData = res.records.map((obj: any) => ({ choseCheck: false, ...obj, isActive: obj.isActive === 0 ? false : true  }))
-        this.pageInfo.total = Number(res.total)
-      }
-    })
-  }
-
-  getSwitchValue (item: any) {
-    const { id, isActive } = item
-    const params = {
-      id,
-      isActive: isActive === true ? 1 : 0
-    }
-    this.$api.editPlatform(params).then(res => {
-      if (res === true || res !== null) {
-        const title = isActive === false ? '关闭应用成功' : '开启应用成功'
-        this.$message.success(title)
-        this.getList()
-      }
-    })
-  }
-  
-  resetFun () {
-    this.formData = {}
-  }
-
-  handleSizeChange(val: any) {
-    this.pageInfo.size = val
-  }
-
-  handleCurrentChange(val: any) {
-    this.pageInfo.current = val
-    this.getList()
-  }
-
-  addApply (type: string, item?: any) {
-    this.applyTitle = type === 'add' ? '添加应用' : '修改应用'
-    this.dialogShow = true
-    let newItem = {}
-    if (type === 'edit') {
-      newItem = {
-        ...item,
-        isActive: item.isActive === true ? 1 : 0
+const formColumns = computed(() => {
+  return [
+    {
+      label: '模板名称：',
+      prop: 'name',
+      span: 6,
+      el: 'input',
+      placeholder: '请输入'
+    },
+    {
+      prop: 'btn',
+      span: 6,
+      render: () => {
+        return h('div', [
+          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+          h(ElButton, { onClick: resetFun }, '重置')
+        ])
       }
     }
-    this.sendApplyDiaData = {
-      ...(newItem || {})
+  ]
+})
+
+onMounted(() => {
+  getList()
+})
+
+function getList () {
+  const { current, size } = pageInfo.value
+  const params = {
+    current,
+    size,
+    name: formData.value.name
+  }
+  api.getPlatformPage(params).then((res: any) => {
+    if (res && res !== null) {
+      cardLiStData.value = res.records.map((obj: any) => ({ choseCheck: false, ...obj, isActive: obj.isActive === 0 ? false : true }))
+      pageInfo.value.total = Number(res.total)
+    }
+  })
+}
+
+function getSwitchValue (item: any) {
+  const { id, isActive } = item
+  const params = {
+    id,
+    isActive: isActive === true ? 1 : 0
+  }
+  api.editPlatform(params).then((res: any) => {
+    if (res === true || res !== null) {
+      const title = isActive === false ? '关闭应用成功' : '开启应用成功'
+      ElMessage.success(title)
+      getList()
+    }
+  })
+}
+
+function resetFun () {
+  formData.value = {}
+}
+
+function handleSizeChange (val: any) {
+  pageInfo.value.size = val
+}
+
+function handleCurrentChange (val: any) {
+  pageInfo.value.current = val
+  getList()
+}
+
+function addApply (type: string, item?: any) {
+  applyTitle.value = type === 'add' ? '添加应用' : '修改应用'
+  dialogShow.value = true
+  let newItem = {}
+  if (type === 'edit') {
+    newItem = {
+      ...item,
+      isActive: item.isActive === true ? 1 : 0
     }
   }
-
-  deleteApply (item: any) {
-    this.ids = []
-    this.centerDialogVisible = true
-    this.ids.push(item.id)
+  sendApplyDiaData.value = {
+    ...(newItem || {})
   }
+}
 
-  closeDialog () {
-    this.dialogShow = false
-    this.getList()
-  }
+function deleteApply (item: any) {
+  ids.value = []
+  centerDialogVisible.value = true
+  ids.value.push(item.id)
+}
 
-  deteleApplyDialog () {
-    // TODO
-    const params = [
-      ...this.ids
-    ]
-    this.$api.deletePlatform(params).then(res => {
-      if (res === true || res !== null) {
-        this.$message.success('删除成功')
-        this.centerDialogVisible = false
-        this.getList()
-      }
-    })
-  }
+function closeDialog () {
+  dialogShow.value = false
+  getList()
+}
+
+function deteleApplyDialog () {
+  // TODO
+  const params = [
+    ...ids.value
+  ]
+  api.deletePlatform(params).then((res: any) => {
+    if (res === true || res !== null) {
+      ElMessage.success('删除成功')
+      centerDialogVisible.value = false
+      getList()
+    }
+  })
 }
 </script>
 
@@ -253,7 +251,7 @@ export default class ApplyManage extends Vue {
               height: 33px;
               vertical-align: middle;
               margin-left: 30px;
-              
+
             }
             .img-edit {
               cursor: pointer;
@@ -399,7 +397,7 @@ export default class ApplyManage extends Vue {
       right: 20px;
     }
 
-    /deep/ .el-dialog {
+    :deep(.el-dialog) {
       border-radius: 10px;
     }
 
@@ -407,11 +405,11 @@ export default class ApplyManage extends Vue {
       // 弹框按钮样式迭代
       // 朴素按钮样式迭代
       // hover
-      /deep/ .el-button:first-child:hover {
+      :deep(.el-button:first-child:hover) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
-      /deep/ .el-button:first-child:focus {
+      :deep(.el-button:first-child:focus) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
@@ -435,7 +433,7 @@ export default class ApplyManage extends Vue {
       }
     }
 
-    /deep/ .el-card__body {
+    :deep(.el-card__body) {
       padding: 0px;
     }
   }

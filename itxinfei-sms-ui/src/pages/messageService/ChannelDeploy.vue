@@ -10,22 +10,16 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref } from 'vue'
 import RelationSign from '@/components/messageService/RelationSign.vue'
 import RelationTemplate from '@/components/messageService/RelationTemplate.vue'
 
-@Component({
-  components: {
-    RelationSign,
-    RelationTemplate
-  }
-})
-export default class ChannelDeploy extends Vue {
-  private tabsIndex = 0
-  getToggleTabs (index: number) {
-    this.tabsIndex = index
-  }
+// Tabs 为全局注册组件（components/common/index.ts），无需局部注册
+const tabsIndex = ref(0)
+
+function getToggleTabs (index: number) {
+  tabsIndex.value = index
 }
 </script>
 

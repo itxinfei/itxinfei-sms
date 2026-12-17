@@ -5,11 +5,11 @@
     </div>
     <div class="list">
       <el-button type="primary" style="margin-left: 0px;margin-right: 26px;" @click="addTemplate('add')">
-        <i class="el-icon-circle-plus-outline icon-sign"></i>
+        <el-icon class="icon-sign"><CirclePlus /></el-icon>
         添加模板
       </el-button>
       <el-button :disabled="ids.length === 0" @click="deleteTemIds" class="delete">
-        <i class="el-icon-delete icon-sign"></i>
+        <el-icon class="icon-sign"><Delete /></el-icon>
         批量删除
       </el-button>
     </div>
@@ -27,7 +27,7 @@
             <span class="card-img juli" @click="deleteTemplate(item)">
               <el-tooltip class="item" effect="dark" content="点击删除当前签名模板" placement="top">
                 <img src="@/assets/messageService/delete.png" alt="" />
-              </el-tooltip>            
+              </el-tooltip>
             </span>
           </div>
           <div class="name-date">
@@ -62,165 +62,164 @@
     <!-- 修改弹框模块 -->
     <TemplateDialog :dialogShow="dialogShow" @closeDialog="closeDialog" :title="TemTitle" :diaFormData="templateFormData" />
     <!-- 删除动作 -->
-    <el-dialog :visible.sync="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-tem">
+    <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-tem">
       <span class="diaLog-span" style="text-align:center;">确认删除?</span>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-        <el-button type="primary" @click="deteleSignDialog" style="padding: 10px 20px;">确 定</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
+          <el-button type="primary" @click="deteleSignDialog" style="padding: 10px 20px;">确 定</el-button>
+        </span>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, computed, onMounted, h } from 'vue'
+import { ElButton, ElMessage } from 'element-plus'
+import { CirclePlus, Delete } from '@element-plus/icons-vue'
 import TemplateDialog from '@/components/messageService/TemplateDialog.vue'
+import api from '@/api'
 
-@Component({
-  components: {
-    TemplateDialog
-  }
+const formData = ref<any>({})
+const ids = ref<Array<number>>([])
+const currentPage = ref(0)
+const templateFormData = ref<any>({})
+const dialogShow = ref(false)
+const TemTitle = ref('添加模板')
+const centerDialogVisible = ref(false)
+const cardLiStData = ref<any[]>([])
+const pageInfo = ref({
+  current: 1,
+  size: 16,
+  total: 0
 })
-export default class TemplateManage extends Vue {
-  private formData = {} as any
-  private ids: Array<number> = []
-  private currentPage = 0
-  private templateFormData = {} as any
-  private dialogShow = false
-  private TemTitle = '添加模板'
-  private centerDialogVisible = false
-  private cardLiStData = [] as any
-  private pageInfo = {
-    current: 1,
-    size: 16,
-    total: 0
-  }
 
-  get formColumns () {
-    return [
-      {
-        label: '模板编号:',
-        prop: 'code',
-        placeholder: '请输入',
-        el: 'input',
-        span: 6
-      },
-      {
-        label: '模板名称:',
-        prop: 'name',
-        placeholder: '请输入',
-        el: 'input',
-        labelWidth: '120px',
-        span: 6
-      },
-      {
-        span: 6,
-        prop: 'btn',
-        render: () => {
-          return <div>
-            <el-button type="primary" icon="el-icon-search" onClick={this.getList} style="margin-left: 34px;margin-right: 17px;">搜索</el-button>
-            <el-button icon="el-icon-edit" onClick={this.resetFun}>重置</el-button>
-          </div>
-        }
+const formColumns = computed(() => {
+  return [
+    {
+      label: '模板编号:',
+      prop: 'code',
+      placeholder: '请输入',
+      el: 'input',
+      span: 6
+    },
+    {
+      label: '模板名称:',
+      prop: 'name',
+      placeholder: '请输入',
+      el: 'input',
+      labelWidth: '120px',
+      span: 6
+    },
+    {
+      span: 6,
+      prop: 'btn',
+      render: () => {
+        return h('div', [
+          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+          h(ElButton, { onClick: resetFun }, '重置')
+        ])
       }
-    ]
-  }
-
-  created () {
-    this.getList()
-  }
-  signNameType (type: number) {
-    switch (type) {
-      case 1: return '验证码'
-      case 2: return '通知'
-      case 3: return '推广'
     }
-  }
+  ]
+})
 
-  getList () {
-    const { current, size } = this.pageInfo
-    const params = {
-      current,
-      size,
-      code: this.formData.code,
-      name: this.formData.name
+onMounted(() => {
+  getList()
+})
+
+function signNameType (type: number) {
+  switch (type) {
+    case 1: return '验证码'
+    case 2: return '通知'
+    case 3: return '推广'
+  }
+}
+
+function getList () {
+  const { current, size } = pageInfo.value
+  const params = {
+    current,
+    size,
+    code: formData.value.code,
+    name: formData.value.name
+  }
+  api.getTemplate(params).then((res: any) => {
+    if (res && res.records) {
+      // TODO
+      cardLiStData.value = res.records.map((obj: any) => ({ choseCheck: false, ...obj }))
+      pageInfo.value.total = Number(res.total)
+      // this.resetFun()
     }
-    this.$api.getTemplate(params).then(res => {
-      if (res && res.records) {
-        // TODO
-        this.cardLiStData = res.records.map((obj: any) => ({ choseCheck: false, ...obj }))
-        this.pageInfo.total = Number(res.total)
-        // this.resetFun()
-      }
-    })
-  }
+  })
+}
 
-  resetFun () {
-    this.formData = {}
-  }
+function resetFun () {
+  formData.value = {}
+}
 
-  handleSizeChange(val: any) {
-    this.pageInfo.size = val
-  }
+function handleSizeChange (val: any) {
+  pageInfo.value.size = val
+}
 
-  handleCurrentChange(val: any) {
-    this.pageInfo.current = val
-    this.getList()
-  }
+function handleCurrentChange (val: any) {
+  pageInfo.value.current = val
+  getList()
+}
 
-  getTemplateIds (item: any) {
-    this.ids = this.cardLiStData.filter((obj: any) => {
-      return obj.choseCheck === true
-    }).map((item: any) => (item.id))
-  }
+function getTemplateIds (item: any, _event?: any) {
+  ids.value = cardLiStData.value.filter((obj: any) => {
+    return obj.choseCheck === true
+  }).map((item: any) => (item.id))
+}
 
-  addTemplate (type: string, item?: any) {
-    this.templateFormData = {}
-    this.TemTitle = type === 'add' ? '添加模板' : '修改模板'
-    this.dialogShow = true
-    this.templateFormData = {
-      ...(item || {})
-      // type: 1
-    }
+function addTemplate (type: string, item?: any) {
+  templateFormData.value = {}
+  TemTitle.value = type === 'add' ? '添加模板' : '修改模板'
+  dialogShow.value = true
+  templateFormData.value = {
+    ...(item || {})
+    // type: 1
   }
+}
 
-  deleteTemIds () {
-    if (this.ids.length === 0) {
-      this.$message.error('请勾选要删除的模板')
+function deleteTemIds () {
+  if (ids.value.length === 0) {
+    ElMessage.error('请勾选要删除的模板')
+  } else {
+    centerDialogVisible.value = true
+  }
+}
+
+function deleteTemplate (item: any) {
+  ids.value = []
+  centerDialogVisible.value = true
+  ids.value.push(item.id)
+}
+
+function closeDialog () {
+  dialogShow.value = false
+  getList()
+}
+
+function deteleSignDialog () {
+  // TODO
+  const params = [ ...ids.value ]
+  api.deleteTemplate(params).then((res: any) => {
+    if (res && res.length <= 0) {
+      centerDialogVisible.value = false
+      ElMessage.success('删除成功')
+      getList()
+      ids.value = []
     } else {
-      this.centerDialogVisible = true
+      centerDialogVisible.value = false
+      ElMessage.warning(`${res.join(',')}已使用，无法删除`)
+      getList()
+      ids.value = []
+
     }
-  }
-
-  deleteTemplate (item: any) {
-    this.ids = []
-    this.centerDialogVisible = true
-    this.ids.push(item.id)
-  }
-
-  closeDialog () {
-    this.dialogShow = false
-    this.getList()
-  }
-  
-  deteleSignDialog () {
-    // TODO
-    const params = [ ...this.ids ]
-    this.$api.deleteTemplate(params).then(res => {
-      if (res && res.length <= 0) {
-        this.centerDialogVisible = false
-        this.$message.success('删除成功')
-        this.getList()
-        this.ids = []
-      } else {
-        this.centerDialogVisible = false
-        this.$message.warning(`${res.join(',')}已使用，无法删除`)
-        this.getList()
-        this.ids = []
-      }
-      
-    })
-  }
+  })
 }
 </script>
 
@@ -232,7 +231,7 @@ export default class TemplateManage extends Vue {
     .list {
       .icon-sign {
         margin-right: 6px;
-        /deep/ .el-button--small, .el-button--small.is-round {
+        :deep(.el-button--small), :deep(.el-button--small.is-round) {
           padding: 8px 20px!important;
         }
       }
@@ -260,7 +259,7 @@ export default class TemplateManage extends Vue {
           .checkbox-style {
             margin-top: 10px;
             margin-left: 10px;
-            /deep/ .el-checkbox__input.is-checked .el-checkbox__inner, .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+            :deep(.el-checkbox__input.is-checked .el-checkbox__inner), :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
               background-color: #0bb290;
               border-color: #0bb290;
             }
@@ -400,7 +399,7 @@ export default class TemplateManage extends Vue {
       color: #333333;
       line-height: 28px;
     }
-    /deep/ .el-dialog {
+    :deep(.el-dialog) {
       border-radius: 10px;
     }
     .diaLog-span {
@@ -422,28 +421,28 @@ export default class TemplateManage extends Vue {
     }
 
     // 按钮样式修改
-    .el-button–primary {
+    .el-button-primary {
       color: rgba(11,178,144,1);
       background-color: #8B83D2;
       border-color: #8B83D2;
     }
-    .el-button–primary:hover {
+    .el-button-primary:hover {
       background-color: #0ABBF9;
       border-color: #0ABBF9;
     }
-    .el-button–primary:focus {
+    .el-button-primary:focus {
       background-color: #0ABBF9;
       border-color: #0ABBF9;
     }
     .delete {
-      /deep/ .el-button {
+      :deep(.el-button) {
         background: #FFF;
         border: 1px solid #DCDFE6;
         color: rgba(11,178,144,1);
       }
     }
 
-    /deep/ .el-checkbox__inner:hover {
+    :deep(.el-checkbox__inner:hover) {
       border-color: rgba(11,178,144,1);
     }
 
@@ -453,18 +452,18 @@ export default class TemplateManage extends Vue {
       // 弹框按钮样式迭代
       // 朴素按钮样式迭代
       // hover
-      /deep/ .el-button:first-child:hover {
+      :deep(.el-button:first-child:hover) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
-      /deep/ .el-button:first-child:focus {
+      :deep(.el-button:first-child:focus) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
     }
 
 
-    /deep/ .el-card__body {
+    :deep(.el-card__body) {
       padding: 0px;
     }
   }

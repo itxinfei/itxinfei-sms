@@ -11,152 +11,159 @@
         <span class="fail">{{dataInfo.fail}}</span>
       </p>
     </div>
-    <div id="smsTotalChart" style="height: 100%"></div>
+    <div id="smsTotalChart" ref="smsTotalChartRef" style="height: 100%"></div>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop, Watch } from 'vue-property-decorator'
-import echarts from 'echarts'
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import * as echarts from 'echarts'
+import api from '@/api'
 
-@Component
-export default class MarketSMSTotal extends Vue {
-  static componentName = 'MarketSMSTotal'
-  private dataInfo = {} as any
-  private dataObjList = {} as any
+// 原 class 组件的静态属性，迁移后保留以兼容外部引用
+const componentName = 'MarketSMSTotal'
 
-  @Prop([Array]) mounthArr !: Function
+const props = defineProps<{
+  mounthArr?: Array<string>
+}>()
 
-  get option () {
-    return {
-      color: ['#dae8ff', 'rgba(79,171,152,1)', 'rgba(255,94,32,1)'],
-      legend: {
-        data: ['总量', '成功', '失败'],
-        icon: "circle",
-        bottom: '34',
-        itemWidth: 6,
-        itemHeight: 6
-      },
-      tooltip: {},
-      grid: {
-        left: '3%',
-        width: '94%',
-        containLabel: true
-      },
-      xAxis: [
-        {
-          type: 'category',
-          data: this.dataObjList.date,
-          axisLabel: {
-            color: '#999999'
-          }
+const dataInfo = ref<any>({})
+const dataObjList = ref<any>({})
+
+const smsTotalChartRef = ref<HTMLElement | null>(null)
+
+const option = computed(() => {
+  return {
+    color: ['#dae8ff', 'rgba(79,171,152,1)', 'rgba(255,94,32,1)'],
+    legend: {
+      data: ['总量', '成功', '失败'],
+      icon: "circle",
+      bottom: '34',
+      itemWidth: 6,
+      itemHeight: 6
+    },
+    tooltip: {},
+    grid: {
+      left: '3%',
+      width: '94%',
+      containLabel: true
+    },
+    xAxis: [
+      {
+        type: 'category',
+        data: dataObjList.value.date,
+        axisLabel: {
+          color: '#999999'
         }
-      ],
-      yAxis: [
-        {
-          type: 'value',
-          axisTick: {
-            show: false
-          },
-          axisLine: {
-            show: false
-          },
-          // 网格线
-          splitLine: {
-            lineStyle: {
-              type: 'dashed'
-            },
-            show: true
-          },
-          axisLabel: {
-            color: '#999999'
-          }
-        }
-      ],
-      series: [
-        {
-          barWidth: 15,
-          name: '总量',
-          type: 'bar',
-          data: this.dataObjList.count
-        },
-        {
-          name: '成功',
-          type: 'line',
-          data: this.dataObjList.success,
-          symbol:'circle',
-          itemStyle: {
-            normal: {  
-              color: 'rgba(79,171,152,1)',
-              borderColor: 'rgba(79,171,152,1)',
-              lineStyle: {  
-                color: 'rgba(79,171,152,1)'  
-              }  
-            }
-          }
-        },
-        {
-          name: '失败',
-          type: 'line',
-          data: this.dataObjList.fail,
-          symbol:'circle',
-          itemStyle: {
-            normal: { 
-              color: 'rgba(255,94,32,1)',
-              borderColor: 'rgba(255,94,32,1)',
-              lineStyle: {
-                color: 'rgba(255,94,32,1)'
-              }
-            }
-          }
-        }
-      ]
-    }
-  }
-
-  @Watch('mounthArr')
-  getMounthArr () {
-    // 调用mounthArr更新图标数据
-    this.$nextTick(() => {
-      this.getMarketSMSTotalChart(this.mounthArr)
-    })
-  }
-
-  mounted () {
-    this.getMarketSMSTotalChart(this.mounthArr)
-  }
-
-  getMarketSMSTotalChart (arr?: any) {
-    const params = {
-      startCreateTime: arr ? arr[0] : null,
-      endCreateTime: arr ? arr[1] : null
-    }
-    this.$api.getStatisticsMarketingTrend(params).then(res => {
-      if (res && res !== null) {
-        this.dataObjList = {
-          date: res.date,
-          count: res.count,
-          fail: res.fail,
-          success: res.success
-        }
-        this.dataInfo = {
-          ...res.dataInfo
-        }
-        const dom = document.getElementById("smsTotalChart")
-        const myChart = echarts.init(dom)
-        myChart.setOption(this.option, true)
-        window.addEventListener('resize', () => {
-          myChart.resize()
-        })
-        this.$once('hook:beforeDestroy', () => {
-          window.removeEventListener('resize', () => {
-            myChart.resize()
-          })
-        })
       }
+    ],
+    yAxis: [
+      {
+        type: 'value',
+        axisTick: {
+          show: false
+        },
+        axisLine: {
+          show: false
+        },
+        // 网格线
+        splitLine: {
+          lineStyle: {
+            type: 'dashed'
+          },
+          show: true
+        },
+        axisLabel: {
+          color: '#999999'
+        }
+      }
+    ],
+    series: [
+      {
+        barWidth: 15,
+        name: '总量',
+        type: 'bar',
+        data: dataObjList.value.count
+      },
+      {
+        name: '成功',
+        type: 'line',
+        data: dataObjList.value.success,
+        symbol:'circle',
+        itemStyle: {
+          normal: {
+            color: 'rgba(79,171,152,1)',
+            borderColor: 'rgba(79,171,152,1)',
+            lineStyle: {
+              color: 'rgba(79,171,152,1)'
+            }
+          }
+        }
+      },
+      {
+        name: '失败',
+        type: 'line',
+        data: dataObjList.value.fail,
+        symbol:'circle',
+        itemStyle: {
+          normal: {
+            color: 'rgba(255,94,32,1)',
+            borderColor: 'rgba(255,94,32,1)',
+            lineStyle: {
+              color: 'rgba(255,94,32,1)'
+            }
+          }
+        }
+      }
+    ]
+  }
+})
+
+// 调用 mounthArr 更新图表数据
+const getMarketSMSTotalChart = (arr?: Array<string>) => {
+  const params = {
+    startCreateTime: arr ? arr[0] : null,
+    endCreateTime: arr ? arr[1] : null
+  }
+  api.getStatisticsMarketingTrend(params).then((res: any) => {
+    if (res && res !== null) {
+      dataObjList.value = {
+        date: res.date,
+        count: res.count,
+        fail: res.fail,
+        success: res.success
+      }
+      dataInfo.value = {
+        ...res.dataInfo
+      }
+      const dom = smsTotalChartRef.value
+      const myChart = echarts.init(dom)
+      myChart.setOption(option.value, true)
+      const onResize = () => {
+        myChart.resize()
+      }
+      window.addEventListener('resize', onResize)
+      // 组件销毁前移除监听，避免内存泄漏
+      onBeforeUnmount(() => {
+        window.removeEventListener('resize', onResize)
+        myChart.dispose()
+      })
+    }
+  })
+}
+
+watch(
+  () => props.mounthArr,
+  val => {
+    nextTick(() => {
+      getMarketSMSTotalChart(val)
     })
   }
-}
+)
+
+onMounted(() => {
+  getMarketSMSTotalChart(props.mounthArr)
+})
 </script>
 
 <style lang="scss" scoped>

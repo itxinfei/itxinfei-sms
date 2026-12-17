@@ -17,23 +17,20 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+const emit = defineEmits<{
+  (e: 'sendLogout', data: string): void
+}>()
 
-@Component
-export default class Logout extends Vue {
-  static componentName = 'Logout'
+// 修改密码、下拉项动作统一通过 sendLogout 事件上抛
+function changePassWord () {
+  // TODO
+  emit('sendLogout', '修改密码')
+}
 
-  changePassWord () {
-    // TODO
-    this.$emit('sendLogout', '修改密码')
-  }
-
-  goLogin () {
-    // TODO
-    this.$emit('sendLogout', '退出登录')
-  }
-
+function goLogin () {
+  // TODO
+  emit('sendLogout', '退出登录')
 }
 </script>
 
@@ -93,7 +90,7 @@ export default class Logout extends Vue {
       }
     }
 
-    /deep/ .el-dialog {
+    :deep(.el-dialog) {
       border-radius: 10px;
     }
     .diaLog-span {

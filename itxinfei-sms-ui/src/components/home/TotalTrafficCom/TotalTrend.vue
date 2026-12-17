@@ -36,118 +36,110 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop, Watch } from 'vue-property-decorator'
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-sms
+ * 描述：发送总量趋势三卡（无图表，纯数据展示）
+ */
+import { reactive, watch } from 'vue'
+import api from '@/api'
 
-@Component
-export default class TotalTrend extends Vue {
-  static componentName = 'TotalTrend'
+const props = defineProps<{
+  mounthArr: any
+}>()
 
-  private totalObj = {}
+const totalObj = reactive<Record<string, any>>({})
 
-  @Prop([Array]) mounthArr !: Function
-
-  @Watch('mounthArr')
-  getMounthArr () {
-    // 调用mounthArr更新图标数据
-    this.getTotalTrend(this.mounthArr)
+const getTotalTrend = (arr?: any) => {
+  const params = {
+    startCreateTime: arr ? arr[0] : null,
+    endCreateTime: arr ? arr[1] : null
   }
-
-  created () {
-    this.getTotalTrend(this.mounthArr)
-  }
-
-  getTotalTrend (arr: any) {
-    const params = {
-      startCreateTime: arr ? arr[0] : null,
-      endCreateTime: arr ? arr[1] : null
+  api.getStatisticsCount(params).then((res: any) => {
+    if (res && res !== null) {
+      Object.assign(totalObj, res)
     }
-    this.$api.getStatisticsCount(params).then(res => {
-      if (res && res !== null) {
-        this.totalObj = {
-          ...res
-        }
-      }
-    })
-  }
+  })
 }
+
+watch(() => props.mounthArr, (val) => {
+  getTotalTrend(val)
+}, { immediate: true })
 </script>
 
 <style lang="scss" scoped>
-  .TotalTrend {
-    width: 100%;
-    height: 136px;
-    margin-top: 50px;
-    padding-left: 30px;
+.TotalTrend {
+  width: 100%;
+  height: 136px;
+  margin-top: 50px;
+  padding-left: 30px;
+  box-sizing: border-box;
+  display: flex;
+  .TotalTrend-left, .TotalTrend-center, .TotalTrend-right {
+    flex: 1;
+    border-radius: 10px;
+  }
+  .TotalTrend-left, .TotalTrend-center, .TotalTrend-right {
+    margin-right: 27px;
+    background-color: #F9FCFA;
+    padding-top: 30px;
     box-sizing: border-box;
-    display: flex;
-    .TotalTrend-left, .TotalTrend-center, .TotalTrend-right {
-      flex: 1;
-      border-radius: 10px;
-    }
-    .TotalTrend-left, .TotalTrend-center, .TotalTrend-right {
-      margin-right: 27px;
-      background-color: #F9FCFA;
-      padding-top: 30px;
-      box-sizing: border-box;
-      .left {
-        width: 100%;
-        display: flex;
-        // cursor: pointer;
-        .left-word {
-          flex: 1;
-          margin-left: 60px;
-          h3 {
-            margin: 0;
-            font-size: 30px;
-            font-family: PingFangSC, PingFangSC-Regular;
-            font-weight: 400;
-            text-align: left;
-            color: #5771de;
-            line-height: 42px;
-            text-shadow: 2px 2px 4px 0px rgba(31,66,159,0.39);
-          }
-          p {
-            margin: 0;
-          }
+    .left {
+      width: 100%;
+      display: flex;
+      .left-word {
+        flex: 1;
+        margin-left: 60px;
+        h3 {
+          margin: 0;
+          font-size: 30px;
+          font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+          font-weight: 400;
+          text-align: left;
+          color: #5771de;
+          line-height: 42px;
+          text-shadow: 2px 2px 4px 0px rgba(31,66,159,0.39);
         }
-        .left-img {
-          width: 80px;
-          margin-right: 40px;
-          img {
-            margin-top: 10px;
-            display: inline-block;
-            width: 57px;
-            height: 56px;
-            vertical-align: middle;
-          }
+        p {
+          margin: 0;
         }
       }
-    }
-    // .TotalTrend-left:hover, .TotalTrend-center:hover, .TotalTrend-right:hover {
-    //   background-color: rgba(246,250,254,1);
-    // }
-    .TotalTrend-center {
-      margin-right: 27px;
-      background-color: #F9FCFA;
-      .left {
-        .left-word {
-          h3 {
-            color: rgba(31,159,133,1);
-          }
-        }
-      }
-    }
-    .TotalTrend-right {
-      margin-right: 30px;
-      background-color: #F9FCFA;
-      .left {
-        .left-word {
-          h3 {
-            color: rgba(255,94,32,1);
-          }
+      .left-img {
+        width: 80px;
+        margin-right: 40px;
+        img {
+          margin-top: 10px;
+          display: inline-block;
+          width: 57px;
+          height: 56px;
+          vertical-align: middle;
         }
       }
     }
   }
+  .TotalTrend-center {
+    margin-right: 27px;
+    background-color: #F9FCFA;
+    .left {
+      .left-word {
+        h3 {
+          color: rgba(31,159,133,1);
+        }
+      }
+    }
+  }
+  .TotalTrend-right {
+    margin-right: 30px;
+    background-color: #F9FCFA;
+    .left {
+      .left-word {
+        h3 {
+          color: rgba(255,94,32,1);
+        }
+      }
+    }
+  }
+}
 </style>

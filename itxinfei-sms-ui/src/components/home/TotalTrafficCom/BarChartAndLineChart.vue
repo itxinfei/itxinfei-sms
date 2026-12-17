@@ -1,155 +1,156 @@
 <template>
   <div class="barAndLine">
-    <div id="container" style="height: 100%"></div>
+    <div ref="container" style="height: 100%"></div>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop, Watch } from 'vue-property-decorator'
-import echarts from 'echarts'
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-sms
+ * 描述：发送量趋势图（echarts 4 → 6：init/setOption 兼容层不变，
+ *       this.$api → 全局注入的 api；resize 监听修正为同一函数引用）
+ */
+import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { init } from 'echarts'
+import api from '@/api'
 
-@Component
-export default class BarChartAndLineChart extends Vue {
-static componentName = 'BarChartAndLineChart'
+const props = defineProps<{
+  mounthArr: any
+}>()
 
-  private dataObjList = {} as any
+const container = ref<HTMLElement | null>(null)
+const dataObjList = ref<any>({})
 
-  @Prop([Array]) mounthArr !: Function
-
-  get option () {
-    return {
-      color: ['#dae8ff', 'rgba(79,171,152,1)', 'rgba(255,94,32,1)'],
-      legend: {
-        data: ['总量', '成功', '失败'],
-        icon: "circle",
-        bottom: '15',
-        itemWidth: 6,
-        itemHeight: 6
-      },
-      tooltip: {
-        // formatter: (value: any) => {
-        //   return '总量：' + value[0].value + '<br/>' + '成功：' + value[1].value + '<br/>' + '失败：' + value[1].value
-        // }
-      },
-      grid: {
-        left: '3%',
-        width: '94%',
-        containLabel: true
-      },
-      xAxis: [
-        {
-          type: 'category',
-          data: this.dataObjList.date,
-          axisLabel: {
-            color: '#999999'
-          }
-        }
-      ],
-      yAxis: [
-        {
-          type: 'value',
-          axisTick: {
-            show: false
-          },
-          axisLine: {
-            show: false
-          },
-          // 网格线
-          splitLine: {
-            lineStyle: {
-              type: 'dashed'
-            },
-            show: true
-          },
-          axisLabel: {
-            color: '#999999'
-          }
-        }
-      ],
-      series: [
-        {
-          barWidth: 15,
-          name: '总量',
-          type: 'bar',
-          data: this.dataObjList.count
-        },
-        {
-          name: '成功',
-          type: 'line',
-          data: this.dataObjList.success,
-          symbol:'circle',
-          itemStyle: {
-            normal: {  
-              color: 'rgba(79,171,152,1)',
-              borderColor: 'rgba(79,171,152,1)',
-              lineStyle: {  
-                color: 'rgba(79,171,152,1)'  
-              }  
-            }
-          }
-        },
-        {
-          name: '失败',
-          type: 'line',
-          data: this.dataObjList.fail,
-          symbol:'circle',
-          itemStyle: {
-            normal: { 
-              color: 'rgba(255,94,32,1)',
-              borderColor: 'rgba(255,94,32,1)',
-              lineStyle: {
-                color: 'rgba(255,94,32,1)'
-              }
-            }
-          }
-        }
-      ]
-    }
-  }
-
-  @Watch('mounthArr')
-  getMounthArr () {
-    // 调用mounthArr更新图标数据
-    this.$nextTick(() => {
-      this.getBarAndLineChart(this.mounthArr)
-    })
-  }
-  mounted () {
-    this.getBarAndLineChart(this.mounthArr)
-  }
-  getBarAndLineChart (arr?: any) {
-    const params = {
-      startCreateTime: arr ? arr[0] : null,
-      endCreateTime: arr ? arr[1] : null
-    }
-    this.$api.getStatisticsTrend(params).then(res => {
-      if (res && res !== null) {
-        this.dataObjList = {
-          date: res.date,
-          count: res.count,
-          fail: res.fail,
-          success: res.success
-        }
-        const dom = document.getElementById("container")
-        const myChart = echarts.init(dom)
-        myChart.setOption(this.option, true)
-        window.addEventListener('resize', () => {
-          myChart.resize()
-        })
-        this.$once('hook:beforeDestroy', () => {
-          window.removeEventListener('resize', () => {
-            myChart.resize()
-          })
-        })
+const option = () => ({
+  color: ['#dae8ff', 'rgba(79,171,152,1)', 'rgba(255,94,32,1)'],
+  legend: {
+    data: ['总量', '成功', '失败'],
+    icon: 'circle',
+    bottom: '15',
+    itemWidth: 6,
+    itemHeight: 6
+  },
+  tooltip: {},
+  grid: {
+    left: '3%',
+    width: '94%',
+    containLabel: true
+  },
+  xAxis: [
+    {
+      type: 'category',
+      data: dataObjList.value.date,
+      axisLabel: {
+        color: '#999999'
       }
-    })
+    }
+  ],
+  yAxis: [
+    {
+      type: 'value',
+      axisTick: {
+        show: false
+      },
+      axisLine: {
+        show: false
+      },
+      // 网格线
+      splitLine: {
+        lineStyle: {
+          type: 'dashed'
+        },
+        show: true
+      },
+      axisLabel: {
+        color: '#999999'
+      }
+    }
+  ],
+  series: [
+    {
+      barWidth: 15,
+      name: '总量',
+      type: 'bar',
+      data: dataObjList.value.count
+    },
+    {
+      name: '成功',
+      type: 'line',
+      data: dataObjList.value.success,
+      symbol: 'circle',
+      itemStyle: {
+        color: 'rgba(79,171,152,1)',
+        borderColor: 'rgba(79,171,152,1)',
+        lineStyle: {
+          color: 'rgba(79,171,152,1)'
+        }
+      }
+    },
+    {
+      name: '失败',
+      type: 'line',
+      data: dataObjList.value.fail,
+      symbol: 'circle',
+      itemStyle: {
+        color: 'rgba(255,94,32,1)',
+        borderColor: 'rgba(255,94,32,1)',
+        lineStyle: {
+          color: 'rgba(255,94,32,1)'
+        }
+      }
+    }
+  ]
+})
+
+let myChart: any = null
+const resize = () => myChart && myChart.resize()
+
+const getBarAndLineChart = (arr?: any) => {
+  const params = {
+    startCreateTime: arr ? arr[0] : null,
+    endCreateTime: arr ? arr[1] : null
   }
+  api.getStatisticsTrend(params).then((res: any) => {
+    if (res && res !== null) {
+      dataObjList.value = {
+        date: res.date,
+        count: res.count,
+        fail: res.fail,
+        success: res.success
+      }
+      if (container.value) {
+        myChart = init(container.value)
+        myChart.setOption(option(), true)
+        window.addEventListener('resize', resize)
+      }
+    }
+  })
 }
+
+watch(() => props.mounthArr, (val) => {
+  nextTick(() => {
+    getBarAndLineChart(val)
+  })
+})
+
+onMounted(() => {
+  getBarAndLineChart(props.mounthArr)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', resize)
+  if (myChart) {
+    myChart.dispose()
+    myChart = null
+  }
+})
 </script>
 
 <style lang="scss" scoped>
-  .barAndLine {
-    width: 100%;
-    height: 380px;
-  }
+.barAndLine {
+  width: 100%;
+  height: 380px;
+}
 </style>

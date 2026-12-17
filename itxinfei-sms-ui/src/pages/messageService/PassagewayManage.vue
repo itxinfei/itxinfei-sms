@@ -5,7 +5,7 @@
     </div>
     <div class="">
       <el-button type="primary" @click="addPassageWay('add')" style="margin-left:0px;">
-        <i class="el-icon-circle-plus-outline icon-sign"></i>
+        <el-icon class="icon-sign"><CirclePlus /></el-icon>
         添加通道
       </el-button>
     </div>
@@ -17,7 +17,7 @@
             <div class="card-title">
               <span>{{ item.name }}</span>
               <el-tooltip class="item" effect="dark" content="点击切换通道状态" placement="top"> <!-- isActive isEnable -->
-                <el-switch style="margin-left:15px;width: 32px;height:16px;" v-model="item.isActive" active-color="rgba(11,178,144,1)" :disabled="item.isActive === 0" @change="getSwitchValue(item)"></el-switch>
+                <el-switch style="margin-left:15px;width: 32px;height:16px;" v-model="item.isActive" :disabled="item.isActive === 0" @change="getSwitchValue(item)"></el-switch>
               </el-tooltip>
               <el-tooltip class="item" effect="dark" content="点击修改通道" placement="top">
                 <img class="img-edit" src="@/assets/messageService/edit.png" alt="" @click="addPassageWay('edit', item)" />
@@ -70,175 +70,180 @@
     <!-- 弹框部分 -->
     <PassageWayDialog :dialogShow="dialogShow" :title="passTitle" @closeDialog="closeDialog" :diaFormData="sendPassDialogData" />
     <!-- 删除动作 -->
-    <el-dialog :visible.sync="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-pass">
+    <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-pass">
       <span class="diaLog-span" style="text-align:center;">确认删除?</span>
-      <span slot="footer" class="dialog-footer">
-        <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-        <el-button type="primary" @click="detelePassDialog" style="padding: 10px 20px;">确 定</el-button>
-      </span>
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
+          <el-button type="primary" @click="detelePassDialog" style="padding: 10px 20px;">确 定</el-button>
+        </span>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, computed, onMounted, h } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElButton, ElMessage } from 'element-plus'
+import { CirclePlus } from '@element-plus/icons-vue'
 import PassageWayDialog from '@/components/messageService/PassageWayDialog.vue'
+// vuedraggable 已升到 v4（Vue3 版），用法与 v2 基本一致
 import draggable from 'vuedraggable'
+import api from '@/api'
+// 图片资源：Vite 原生支持别名 import，替代原 require('@/assets/...')
+import aliImg from '@/assets/messageService/ali.png'
+import lexinImg from '@/assets/messageService/lexin.png'
+import mengwangImg from '@/assets/messageService/mengwang.png'
 
 interface Item {
-  id: string;
+  id: string
 }
 
-@Component({
-  components: {
-    PassageWayDialog,
-    draggable
-  }
+const router = useRouter()
+
+const formData = ref<any>({})
+const passTitle = ref('添加通道')
+const sendPassDialogData = ref<any>({})
+const dialogShow = ref(false)
+const currentPage = ref(0)
+const value = ref(false)
+const centerDialogVisible = ref(false)
+const ids = ref<any[]>([])
+const cardLiStData = ref<any[]>([])
+const myList = ref<any[]>([])
+const leftOverList = ref<any[]>([])
+
+const formColumns = computed(() => {
+  return [
+    {
+      label: '通道名称：',
+      prop: 'name',
+      placeholder: '请输入',
+      el: 'input',
+      span: 6
+    },
+    {
+      span: 6,
+      prop: 'btn',
+      render: () => {
+        return h('div', [
+          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+          h(ElButton, { onClick: resetFun }, '重置')
+        ])
+      }
+    }
+  ]
 })
-export default class PassagewayManage extends Vue {
-  private formData = {} as any
-  private passTitle = '添加通道'
-  private sendPassDialogData = {} as any
-  private dialogShow = false
-  private currentPage = 0
-  private value = false
-  private centerDialogVisible = false
-  private ids = [] as any
-  private cardLiStData = [] as any
-  private myList = [] as any
-  private leftOverList = [] as any
 
-  get formColumns () {
-    return [
-      {
-        label: '通道名称：',
-        prop: 'name',
-        placeholder: '请输入',
-        el: 'input',
-        span: 6
-      },
-      {
-        span: 6,
-        prop: 'btn',
-        render: () => {
-          return <div>
-            <el-button type="primary" icon="el-icon-search" style="margin-left: 34px;margin-right: 17px;" onClick={this.getList}>搜索</el-button>
-            <el-button icon="el-icon-edit" onClick={this.resetFun}>重置</el-button>
-          </div>
-        }
-      }
-    ]
+function getImgType (name: any) {
+  switch (name) {
+    case 0:
+      return aliImg
+    case 1:
+      return lexinImg
+    case 2:
+      return mengwangImg
+    default:
+      return ''
   }
+}
 
-  getImgType (name: any) {
-    switch (name) {
-      case 0:
-        return require('@/assets/messageService/ali.png')
-      case 1:
-        return require('@/assets/messageService/lexin.png')
-      case 2:
-        return require('@/assets/messageService/mengwang.png')
-      default:
-        return ''
+onMounted(() => {
+  getList()
+})
+
+function checkMove () {
+  // TODO
+}
+
+// 触发传递后台数据
+function getNewCardList () {
+  let idsList = []
+  idsList = cardLiStData.value.map((obj: any) => (obj.id))
+  api.postConfigLevel([ ...idsList ]).then((res: any) => {
+    if (res === true || res !== null) {
+      getList()
+    }
+  })
+}
+
+function getList () {
+  // const { current, size } = this.pageInfo
+  const params = {
+    name: formData.value.name
+  }
+  api.getConfigPage(params).then((res: any) => {
+    if (res && res.records) {
+      cardLiStData.value = res.records.map((obj: any) => ({ choseCheck: false, ...obj, isActive: obj.isActive === 0 ? false : true, canEdit: obj.isEnable === 1 ? true : false }))
+    }
+  })
+}
+
+function getSwitchValue (item: any) {
+  const { id, isActive } = item
+  const params = {
+    id,
+    isActive: isActive === true ? 1 : 0
+  }
+  api.editConfig(params).then((res: any) => {
+    if (res === true || res !== null) {
+      const title = isActive === false ? '关闭通道成功' : '开启通道成功'
+      ElMessage.success(title)
+      getList()
+    }
+  })
+}
+
+function resetFun () {
+  formData.value = {}
+}
+
+function goChannel (item: any) {
+  router.push({ path: '/messageService/ChannelDeploy', query: { id: item.id } })
+}
+
+function deletePassWay (item: any) {
+  // TODO
+  ids.value = []
+  centerDialogVisible.value = true
+  ids.value.push(item.id)
+}
+
+function detelePassDialog () {
+  // TODO
+  const params = [
+    ...ids.value
+  ]
+  api.deleteConfig(params).then((res: any) => {
+    if (res === true || res !== null) {
+      centerDialogVisible.value = false
+      ElMessage.success('删除成功')
+      getList()
+      ids.value = []
+    }
+  })
+}
+
+// 添加通道或修改通道
+function addPassageWay (type: string, item?: any) {
+  passTitle.value = type === 'add' ? '添加通道' : '修改通道'
+  dialogShow.value = true
+  let newItem = {}
+  if (type === 'edit') {
+    newItem = {
+      ...item,
+      isActive: item.isActive === true ? 1 : 0
     }
   }
-
-  created() {
-    this.getList()
+  sendPassDialogData.value = {
+    ...(newItem || {})
   }
+}
 
-  checkMove () {
-    // TODO
-  }
-
-  // 触发传递后台数据
-  getNewCardList () {
-    let ids = []
-    ids = this.cardLiStData.map((obj: any) => (obj.id))
-    this.$api.postConfigLevel([ ...ids ]).then(res => {
-      if (res === true || res !== null) {
-        this.getList()
-      }
-    })
-  }
-
-  getList () {
-    // const { current, size } = this.pageInfo
-    const params = {
-      name: this.formData.name
-    }
-    this.$api.getConfigPage(params).then(res => {
-      if (res && res.records) {
-        this.cardLiStData = res.records.map((obj: any) => ({ choseCheck: false, ...obj, isActive: obj.isActive === 0 ? false : true, canEdit: obj.isEnable === 1 ? true : false}))
-      }
-    })
-  }
-
-  getSwitchValue (item: any) {
-    const { id, isActive } = item
-    const params = {
-      id,
-      isActive: isActive === true ? 1 : 0
-    }
-    this.$api.editConfig(params).then(res => {
-      if (res === true || res !== null) {
-        const title = isActive === false ? '关闭通道成功' : '开启通道成功'
-        this.$message.success(title)
-        this.getList()
-      }
-    })
-  }
-
-  resetFun () {
-    this.formData = {}
-  }
-
-  goChannel (item: any) {
-    this.$router.push({ path: '/messageService/ChannelDeploy', query: { id: item.id } })
-  }
-
-  deletePassWay (item: any) {
-    // TODO
-    this.ids = []
-    this.centerDialogVisible = true
-    this.ids.push(item.id)
-  }
-
-  detelePassDialog () {
-    // TODO
-    const params = [
-      ...this.ids
-    ]
-    this.$api.deleteConfig(params).then(res => {
-      if (res === true || res !== null) {
-        this.centerDialogVisible = false
-        this.$message.success('删除成功')
-        this.getList()
-        this.ids = []
-      }
-    })
-  }
-
-  // 添加通道或修改通道
-  addPassageWay (type: string, item?: any) {
-    this.passTitle = type === 'add' ? '添加通道' : '修改通道'
-    this.dialogShow = true
-    let newItem = {}
-    if (type === 'edit') {
-      newItem = {
-        ...item,
-        isActive: item.isActive === true ? 1 : 0
-      }
-    }
-    this.sendPassDialogData = {
-      ...(newItem || {})
-    }
-  }
-
-  closeDialog () {
-    this.dialogShow = false
-    this.getList()
-  }
+function closeDialog () {
+  dialogShow.value = false
+  getList()
 }
 </script>
 
@@ -297,7 +302,7 @@ export default class PassagewayManage extends Vue {
               height: 33px;
               vertical-align: middle;
               margin-left: 20px;
-              
+
             }
             .img-edit {
               cursor: pointer;
@@ -416,13 +421,13 @@ export default class PassagewayManage extends Vue {
           padding: 10px;
         }
       }
-      
+
       .draggable-list:after{
         content: '';
         width: 24.3%;
       }
       .no-move {
-        
+
       }
       .pick {
         width: 24.3%;
@@ -467,8 +472,7 @@ export default class PassagewayManage extends Vue {
       }
     }
 
-    
-    /deep/ .el-dialog {
+    :deep(.el-dialog) {
       border-radius: 10px;
     }
     .diaLog-span {
@@ -492,17 +496,17 @@ export default class PassagewayManage extends Vue {
       // 弹框按钮样式迭代
       // 朴素按钮样式迭代
       // hover
-      /deep/ .el-button:first-child:hover {
+      :deep(.el-button:first-child:hover) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
-      /deep/ .el-button:first-child:focus {
+      :deep(.el-button:first-child:focus) {
         color: rgba(11,178,144,1);
         border-color: rgba(11,178,144,1);
       }
     }
 
-    /deep/ .el-card__body {
+    :deep(.el-card__body) {
       padding: 14px;
     }
   }

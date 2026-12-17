@@ -4,32 +4,21 @@
   </div>
 </template>
 
-<script>
-export default {
-  created () {
-    this.$store.dispatch('menuListForMessage')
-  }
-}
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-sms
+ * 描述：根组件（原 Vue2 created 里拉动态菜单，改为 onMounted）
+ */
+import { onMounted } from 'vue'
+import { useMainStore } from '@/store'
+
+const mainStore = useMainStore()
+
+onMounted(() => {
+  mainStore.menuListForMessage()
+})
 </script>
-<style lang="scss" src="./styles/index.scss">
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
 
-#nav {
-  padding: 30px;
-}
-
-#nav a {
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-#nav a.router-link-exact-active {
-  color: #42b983;
-}
-</style>
+<style lang="scss" src="./styles/index.scss"></style>

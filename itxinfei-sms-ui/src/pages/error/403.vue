@@ -11,17 +11,17 @@
   </div>
 </template>
 
-<script>
-export default {
-  methods: {
-    goBack () {
-      this.$router.back()
-    }
-  }
+<script setup lang="ts">
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+function goBack () {
+  router.back()
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 	.error-page{
 		display: flex;
 		justify-content: center;

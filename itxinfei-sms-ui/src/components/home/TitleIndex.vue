@@ -9,7 +9,7 @@
       </ul>
     </div>
     <div class="date-picker">
-      <el-date-picker v-model="value" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期" @change="getArrDate" format="yyyy-MM-dd" value-format="yyyy-MM-dd HH:MM:SS"></el-date-picker>
+      <el-date-picker v-model="value" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期" @change="getArrDate" format="YYYY-MM-DD" value-format="YYYY-MM-DD HH:mm:ss"></el-date-picker>
     </div>
     <div class="get-time">
       <p>数据获取时间：{{ newDate }}</p>
@@ -17,37 +17,40 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Watch } from 'vue-property-decorator'
-import { formatDate } from '@/utils/formValidate'
-import { get1stAndToday } from '@/utils/formValidate'
+<script setup lang="ts">
+import { ref, computed, watch } from 'vue'
+import { formatDate, get1stAndToday } from '@/utils/formValidate'
 
-@Component
-export default class TitleIndex extends Vue {
-  nowIndex = 0
-  value = []
-  tabsParam = [ '本月', '上月' ]
+const emit = defineEmits<{
+  (e: 'sendTitleInd', index: number | Array<string>): void
+}>()
 
-  get newDate () {
-    return formatDate()
-  }
+// 本月、上月、自定义
+const nowIndex = ref<number>(0)
+// daterange 双向绑定：el-date-picker 的 model 类型含 Date，统一收口为 any[]
+const value = ref<any[]>([])
+const tabsParam = ['本月', '上月']
 
-  @Watch('nowIndex', { immediate: true })
-  getNowIndex () {
-    this.newDate
-  }
+const newDate = computed(() => formatDate())
 
-  toggleTabs (index: number) {
-    this.nowIndex = index
-    this.value = []
-    this.$emit('sendTitleInd', index)
-  }
+watch(
+  nowIndex,
+  () => {
+    newDate
+  },
+  { immediate: true }
+)
 
-  getArrDate () {
-    this.nowIndex = 2
-    this.$emit('sendTitleInd', this.value ? this.value : [ ...get1stAndToday() ])
-  }
+const toggleTabs = (index: number) => {
+  nowIndex.value = index
+  value.value = []
+  emit('sendTitleInd', index)
+}
 
+const getArrDate = () => {
+  nowIndex.value = 2
+  const arr = (value.value || []) as string[]
+  emit('sendTitleInd', (arr.length ? arr : [ ...get1stAndToday() ]) as any)
 }
 </script>
 
@@ -107,20 +110,20 @@ export default class TitleIndex extends Vue {
     .date-picker {
       flex: 1;
       line-height: 48px;
-      /deep/ .el-date-editor--daterange.el-input, .el-date-editor--daterange.el-input__inner, .el-date-editor--timerange.el-input, .el-date-editor--timerange.el-input__inner {
+      :deep(.el-date-editor--daterange.el-input, .el-date-editor--daterange.el-input__inner, .el-date-editor--timerange.el-input, .el-date-editor--timerange.el-input__inner) {
         width: 350px;
         border-radius: 40px;
       }
-      /deep/ .el-input__inner {
+      :deep(.el-input__inner) {
         border: 1px solid #afd0bd;
       }
-      /deep/ .el-input__inner:hover {
+      :deep(.el-input__inner:hover) {
         border: 1px solid rgba(11,178,144,1);
       }
-      /deep/ .el-date-editor--daterange:focus {
+      :deep(.el-date-editor--daterange:focus) {
         border: 1px solid rgba(11,178,144,1);
       }
-      /deep/ .el-date-editor .el-range__icon {
+      :deep(.el-date-editor .el-range__icon) {
         color: #afd0bd;
       }
     }

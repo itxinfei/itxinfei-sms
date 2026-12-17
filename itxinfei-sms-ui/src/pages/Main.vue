@@ -1,7 +1,7 @@
 <template>
   <div class="layout">
-		<SiderBar :menuList="menuList" :isCollapse="isCollapse">
-			<template slot="logo">
+		<SiderBar :menuList="mainStore.menuList" :isCollapse="mainStore.isCollapse">
+			<template #logo>
 				<!-- <img :src="isCollapse ? require() : require()" alt="" /> -->
 			</template>
 		</SiderBar>
@@ -12,14 +12,14 @@
 						<span class="el-dropdown-link">
 							欢迎您，{{ sysInfoName }} <i class="el-icon-arrow-down el-icon--right"></i>
 						</span>
-						<el-dropdown-menu slot="dropdown" class="dropdown">
-							<el-dropdown-item @click.native="logout">退出</el-dropdown-item>
-							<el-dropdown-item @click.native="showModifyPass">修改密码</el-dropdown-item>
+						<el-dropdown-menu #dropdown class="dropdown">
+							<el-dropdown-item @click="logout">退出</el-dropdown-item>
+							<el-dropdown-item @click="showModifyPass">修改密码</el-dropdown-item>
 						</el-dropdown-menu>
 					</el-dropdown>
 				</div>
 			</HeaderBar> -->
-			<div class="main-router" :style="routeStyle" v-loading.fullscreen="$store.state.loading" element-loading-spinner="el-icon-loading" element-loading-text="拼命加载中" element-loading-background="rgba(255, 255, 255, 0.7)">
+			<div class="main-router" :style="routeStyle" v-loading="mainStore.loading" element-loading-spinner="el-icon-loading" element-loading-text="拼命加载中" element-loading-background="rgba(255, 255, 255, 0.7)">
 				<!-- <BreadcrumBar :breadcrumbList='breadcrumbList' /> -->
 				<transition name="fade-transform" mode="out-in">
 					<router-view class="router"></router-view>
@@ -29,55 +29,31 @@
 	</div>
 </template>
 
-<script>
-// import HeaderBar from '@/components/layout/HeaderBar.vue'
-// import BreadcrumBar from '@/components/layout/BreadcrumBar.vue'
+<script setup lang="ts">
+import { computed } from 'vue'
 import SiderBar from '@/components/layout/SiderBar.vue'
+import { useMainStore } from '@/store'
 
-export default {
-	components: {
-		// HeaderBar,
-		// BreadcrumBar,
-		SiderBar
-	},
-	data () {
-		return {
-			name: '张三'
-		}
-	},
-	computed: {
-		menuList () {
-			return this.$store.state.menuList
-		},
-		isCollapse () {
-			return this.$store.state.isCollapse
-		},
-		routeStyle () {
-			const { height, width } = this.$store.state.windowSize || {}
-			return {
-				height: height ? height - 56 + 'px' : '100%',
-				width: width ? (this.isCollapse ? width - 54 + 'px' : width - 200 + 'px') : '100%'
-			}
-		},
-		breadcrumbList () {
-			return this.$store.getters.breadcrumbList
-		}
-	},
-	methods: {
-		toggleClick () {
-			this.$store.commit('updateIsCollapse', !this.$store.state.isCollapse)
-		},
-		// eslint-disable-next-line @typescript-eslint/no-empty-function
-		logout () {},
-		// eslint-disable-next-line @typescript-eslint/no-empty-function
-		showModifyPass () {}
-	}
+const mainStore = useMainStore()
 
+// 侧栏宽度随 windowSize 自适应（原 computed routeStyle）
+const routeStyle = computed(() => {
+  const { height, width } = mainStore.windowSize || {}
+  return {
+    height: height ? height - 56 + 'px' : '100%',
+    width: width ? (mainStore.isCollapse ? width - 54 + 'px' : width - 200 + 'px') : '100%'
+  }
+})
 
-	
-
-	
+// 原 methods.toggleClick：侧栏折叠开关（HeaderBar 注释掉了，保留逻辑备用）
+function toggleClick () {
+  mainStore.setIsCollapse(!mainStore.isCollapse)
 }
+
+// eslint-disable-next-line @typescript-eslint/no-empty-function
+function logout () {}
+// eslint-disable-next-line @typescript-eslint/no-empty-function
+function showModifyPass () {}
 </script>
 
 <style lang="scss" scoped>

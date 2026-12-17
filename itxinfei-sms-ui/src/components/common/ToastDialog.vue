@@ -1,39 +1,50 @@
 <template>
-  <el-dialog :title="title" :visible.sync="dialogShow" :before-close="closeDialog" :show-close="false" width="315px" top="40vh" append-to-body>
+  <el-dialog :title="title" v-model="modelValue" :before-close="closeDialog" :show-close="false" width="315px" top="40vh" append-to-body>
     <slot></slot>
   </el-dialog>
 </template>
 
-<script lang="tsx">
-import { Component, Vue, Prop } from 'vue-property-decorator'
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-sms
+ * 描述：通用确认对话框（el-dialog :visible.sync → v-model）
+ */
+import { computed } from 'vue'
 
-@Component
-export default class ToastDialog extends Vue {
-  static componentName = 'ToastDialog'
+const props = defineProps<{
+  title: string
+  modelValue: boolean
+}>()
 
-  @Prop([String]) title !: string
-  @Prop([Boolean]) dialogShow!: boolean
+const emit = defineEmits<{
+  (e: 'update:modelValue', v: boolean): void
+  (e: 'closeDialog'): void
+}>()
 
-  closeDialog () {
-    this.$emit('closeDialog')
-  }
-}
+// v-model 桥：el-dialog 的 modelValue 变化回传父组件
+const modelValue = computed({
+  get: () => props.modelValue,
+  set: (v: boolean) => emit('update:modelValue', v)
+})
+
+const closeDialog = () => emit('closeDialog')
 </script>
 
 <style lang="scss" scoped>
-  /deep/ .el-dialog__header {
-    padding: 0;
-  }
-  /deep/ .el-dialog {
-    border-radius: 10px;
-  }
-  /deep/ .el-dialog__body {
-    height: 28px;
-    font-size: 18px;
-    font-family: PingFangSC, PingFangSC-Regular;
-    // font-weight: 500;
-    text-align: center;
-    color: #333333;
-    line-height: 28px;
-  }
+:deep(.el-dialog__header) {
+  padding: 0;
+}
+:deep(.el-dialog) {
+  border-radius: 10px;
+}
+:deep(.el-dialog__body) {
+  height: 28px;
+  font-size: 18px;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-align: center;
+  color: #333333;
+  line-height: 28px;
+}
 </style>

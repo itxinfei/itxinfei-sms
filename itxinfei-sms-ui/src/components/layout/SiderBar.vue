@@ -1,37 +1,45 @@
 <template>
   <div class="sider-bar" :class="[ !isCollapse ? 'scole-bar': 'bar' ]">
-    <el-menu :default-active="String($route.meta.id)" :collapse="isCollapse" unique-opened>
+    <el-menu :default-active="String(route.meta.id)" :collapse="isCollapse" unique-opened>
       <div class="logoTitle">
         <img src="@/assets/title_logo.png" alt="" @click='goto()' />
       </div>
-      <template v-for="obj in menuList">
-        <el-submenu :index="String(obj.id)" v-if='obj.children&&obj.children.length' :key="String(obj.id)">
-            <div  slot="title" @click="goto(obj)">
-              <i class='menuicon iconfont' :class="obj.icon||'el-icon-menu'"> &nbsp;</i>
-              <span >{{obj.title}}</span>
-            </div>
+      <template v-for="obj in menuList" :key="String(obj.id)">
+        <el-submenu :index="String(obj.id)" v-if='obj.children&&obj.children.length'>
+            <template #title>
+              <div @click="goto(obj)">
+                <i class='menuicon iconfont' :class="obj.icon||'el-icon-menu'"> &nbsp;</i>
+                <span >{{obj.title}}</span>
+              </div>
+            </template>
           <el-menu-item-group>
-            <template v-for='item in obj.children'>
-              <el-submenu :index="String(item.id)" :key='String(item.id)' v-if='item.children&&item.children.length'>
-                  <div  slot="title" @click="goto(obj)">
-                    <i class='menuicon iconfont' :class="item.icon" v-if="item.icon">&nbsp;</i>
-                    <span >{{obj.title}}</span>
-                  </div>
-                <el-menu-item  @click.native="goto(child)" :index="String(child.id)" v-for="child in item.children" :key='String(child.id)'>
+            <template v-for='item in obj.children' :key='String(item.id)'>
+              <el-submenu :index="String(item.id)" v-if='item.children&&item.children.length'>
+                  <template #title>
+                    <div @click="goto(obj)">
+                      <i class='menuicon iconfont' :class="item.icon" v-if="item.icon">&nbsp;</i>
+                      <span >{{obj.title}}</span>
+                    </div>
+                  </template>
+                <el-menu-item  @click="goto(child)" :index="String(child.id)" v-for="child in item.children" :key='String(child.id)'>
                   <i class='menuicon iconfont' :class="child.icon" v-if="child.icon">&nbsp;</i>
                   <span>{{child.title}}</span>
                 </el-menu-item>
               </el-submenu>
-              <el-menu-item   @click.native="goto(item)"  :index="String(item.id)" :key='String(item.id)' v-else>
-                <i class='menuicon iconfont' :class="item.icon" v-if="item.icon">&nbsp;</i>
-                <span slot="title">{{item.title}}</span>
+              <el-menu-item   @click="goto(item)"  :index="String(item.id)" :key='String(item.id)' v-else>
+                <template #title>
+                  <i class='menuicon iconfont' :class="item.icon" v-if="item.icon">&nbsp;</i>
+                  <span>{{item.title}}</span>
+                </template>
               </el-menu-item>
           </template>
         </el-menu-item-group>
       </el-submenu>
-      <el-menu-item @click.native="goto(obj)"   :index="String(obj.id)" v-else :key="String(obj.id)">
-        <i class='menuicon iconfont' :class="obj.icon||'el-icon-menu'">&nbsp;</i>
-        <span slot="title">{{obj.title}}</span>
+      <el-menu-item @click="goto(obj)"   :index="String(obj.id)" v-else :key="String(obj.id)">
+        <template #title>
+          <i class='menuicon iconfont' :class="obj.icon||'el-icon-menu'">&nbsp;</i>
+          <span>{{obj.title}}</span>
+        </template>
       </el-menu-item>
     </template>
     <!-- <el-menu-item class="go-auth" index="权限系统">
@@ -44,40 +52,38 @@
   <div class="user-info">
     <UserInfo />
   </div>
-  
+
   <!-- 月牙部分 -->
   <div class="menu-space"></div>
 </div>
 </template>
 
-<script>
+<script setup lang="ts">
+import { useRoute, useRouter } from 'vue-router'
 import UserInfo from './UserInfo.vue'
-export default {
-  props: {
-    isCollapse: Boolean,
-    menuList: {
-      type: Array,
-      required: true
-    }
-  },
-  components: {
-    UserInfo
-  },
-  methods: {
-    goto (route) {
-      if (!route) {
-        this.$router.push('/')
-        return
-      }
-      if (route.component) {
-        if (!route.path.startsWith('/')) route.path = '/' + route.path
-        this.$router.push(route.path)
-      }
-    },
-    getClick () {
-      // TODO
-    }
+
+defineProps<{
+  isCollapse: boolean
+  menuList: any[]
+}>()
+
+const route = useRoute()
+const router = useRouter()
+
+// 菜单点击跳转：无参数回到首页，component 存在时拼上 / 前缀路由
+function goto (routeItem?: any) {
+  if (!routeItem) {
+    router.push('/')
+    return
   }
+  if (routeItem.component) {
+    if (!routeItem.path.startsWith('/')) routeItem.path = '/' + routeItem.path
+    router.push(routeItem.path)
+  }
+}
+
+function getClick () {
+  // TODO
 }
 </script>
 
@@ -85,7 +91,7 @@ export default {
   .sider-bar {
     position: relative;
     min-height: 900px;
-  }
+	}
 	.scole-bar {
 		transition: all 1s ease-in;
     min-width: 200px;
@@ -95,7 +101,7 @@ export default {
     // background-size: contain;
     // height: 100%;
   // z-index: 9;
-  }
+	}
   .logoTitle {
     margin-top:27px;
     margin-bottom:34px;
@@ -109,7 +115,7 @@ export default {
   }
 	.bar {
 		transition: all 1s ease-in;
-  }
+	}
   .user-info {
     position: absolute;
     bottom: 30px;

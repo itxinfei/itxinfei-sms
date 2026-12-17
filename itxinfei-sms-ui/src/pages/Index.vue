@@ -29,53 +29,42 @@
 	</div>
 </template>
 
-<script>
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref } from 'vue'
 // 头部
-import TitleIndex from '@/components/home/TitleIndex'
+import TitleIndex from '@/components/home/TitleIndex.vue'
 // 中间左侧部分
-import TotalTraffic from '@/components/home/TotalTraffic'
+import TotalTraffic from '@/components/home/TotalTraffic.vue'
 // 中间右侧部分
-import SuccessAndRate from '@/components/home/SuccessAndRate'
+import SuccessAndRate from '@/components/home/SuccessAndRate.vue'
 // 底部-左边部分
-import ApplicateNum from '@/components/home/ApplicateNum'
+import ApplicateNum from '@/components/home/ApplicateNum.vue'
 // 底部-右边部分
-import MarketSMSTotal from '@/components/home/MarketSMSTotal'
+import MarketSMSTotal from '@/components/home/MarketSMSTotal.vue'
 import { get1stAndToday, getLastMonthStartDateAndEndDate } from '@/utils/formValidate'
 
-@Component({
-	components: {
-		TitleIndex,
-		TotalTraffic,
-		SuccessAndRate,
-		ApplicateNum,
-		MarketSMSTotal
-	}
-})
-export default class Index extends Vue {
-	// 本月、上月、自定义月份
-	thisOrLastOrcertainMonth = [ ...get1stAndToday() ]
+// 本月、上月、自定义月份
+const thisOrLastOrcertainMonth = ref<any[]>([ ...get1stAndToday() ])
 
-	getTitleNum (data) {
-		this.thisOrLastOrcertainMonth = []
-		if (typeof data === 'object' && data !== null) {
-			// 自定义
-			this.thisOrLastOrcertainMonth = [ ...data ]
-		} else {
-			switch (data) {
-				case 0:
-					// 本月
-					this.thisOrLastOrcertainMonth = [ ...get1stAndToday() ]
-					break;
-				case 1:
-					// 上月
-					this.thisOrLastOrcertainMonth = [ ...getLastMonthStartDateAndEndDate() ]
-					break;
-				default:
-					this.thisOrLastOrcertainMonth = []
-			}
-		}
-	}
+const getTitleNum = (data: number | Array<string> | Array<Date>) => {
+  thisOrLastOrcertainMonth.value = []
+  if (typeof data === 'object' && data !== null) {
+    // 自定义
+    thisOrLastOrcertainMonth.value = [ ...data ]
+  } else {
+    switch (data as number) {
+      case 0:
+        // 本月
+        thisOrLastOrcertainMonth.value = [ ...get1stAndToday() ]
+        break;
+      case 1:
+        // 上月
+        thisOrLastOrcertainMonth.value = [ ...getLastMonthStartDateAndEndDate() ]
+        break;
+      default:
+        thisOrLastOrcertainMonth.value = []
+    }
+  }
 }
 </script>
 

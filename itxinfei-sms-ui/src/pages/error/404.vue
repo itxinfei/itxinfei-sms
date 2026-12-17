@@ -13,13 +13,14 @@
   </div>
 </template>
 
-<script>
-export default {
-  methods: {
-    goBack () {
-      this.$router.back()
-    }
-  }
+<script setup lang="ts">
+// 无方法依赖（原 goBack 未在模板使用），保留 useRouter 以备扩展
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+function goBack () {
+  router.back()
 }
 </script>
 
@@ -53,11 +54,11 @@ export default {
 		// 弹框按钮样式迭代
 		// 朴素按钮样式迭代
 		// hover
-		/deep/ .el-button:first-child:hover {
+		:deep(.el-button:first-child:hover) {
 			color: rgba(11,178,144,1);
 			border-color: rgba(11,178,144,1);
 		}
-		/deep/ .el-button:first-child:focus {
+		:deep(.el-button:first-child:focus) {
 			color: rgba(11,178,144,1);
 			border-color: rgba(11,178,144,1);
 		}

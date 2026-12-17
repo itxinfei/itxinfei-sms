@@ -53,11 +53,11 @@
 // .search {
 //   // 朴素按钮样式迭代
 //   // hover
-//   /deep/ .el-button:last-child:hover {
+//   ::v-deep .el-button:last-child:hover {
 //     color: rgba(11,178,144,1);
 //     // border-color: rgba(11,178,144,1);
 //   }
-//   /deep/ .el-button:last-child:focus {
+//   ::v-deep .el-button:last-child:focus {
 //     color: rgba(11,178,144,1);
 //     // border-color: rgba(11,178,144,1);
 //   }
@@ -69,22 +69,22 @@
     border-radius: 4px;
     color: rgba(31,159,133,1);
   }
-  /deep/ .el-button:last-child:hover {
+  ::v-deep .el-button:last-child:hover {
     color: rgba(11,178,144,1);
     border-color: rgba(11,178,144,1);
   }
-  /deep/ .el-button:last-child:focus {
+  ::v-deep .el-button:last-child:focus {
     color: rgba(11,178,144,1);
     border-color: rgba(11,178,144,1);
   }
 }
 
 .upload-btn {
-  /deep/ .el-button:last-child:hover {
+  ::v-deep .el-button:last-child:hover {
     color: #fff!important;
     border-color: rgba(11,178,144,1);
   }
-  /deep/ .el-button:last-child:focus {
+  ::v-deep .el-button:last-child:focus {
     color: #fff!important;
     // border-color: rgba(11,178,144,1);
   }

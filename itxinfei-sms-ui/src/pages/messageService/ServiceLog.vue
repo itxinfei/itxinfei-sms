@@ -7,23 +7,16 @@
   </div>
 </template>
 
-<script lang="tsx">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref } from 'vue'
 import ReceiveLog from '@/components/messageService/ReceiveLog.vue'
 import SendOutLog from '@/components/messageService/SendOutLog.vue'
 
-@Component({
-  components: {
-    ReceiveLog,
-    SendOutLog
-  }
-})
-export default class ServiceLog extends Vue {
-  private tabsIndex = 0
-  
-  getToggleTabs (index: number) {
-    this.tabsIndex = index
-  }
+// Tabs 为全局注册组件（components/common/index.ts），无需局部注册
+const tabsIndex = ref(0)
+
+function getToggleTabs (index: number) {
+  tabsIndex.value = index
 }
 </script>
 

@@ -11,40 +11,31 @@
   </el-breadcrumb>
 </template>
 
-<script>
-export default {
-  props: {
-    breadcrumbList: {
-      type: Array,
-      required: true
-    }
-  },
-  data () {
-    return {
-      main: {
-        path: '/',
-        title: '首页',
-        access: 1,
-        icon: "icon-zhuye-copy"
-      }
-    }
-  },
-  // watch: {
-  //   $roue(to, from) {
-  //   }
-  // },
-  methods: {
-    getRoute (route) {
-      if (Number(route.isRoute) === 1) return route
-      return null
-    }
-  }
+<script setup lang="ts">
+import { ref } from 'vue'
+
+// 面包屑：首页固定项 + 动态菜单链
+defineProps<{
+  breadcrumbList: any[]
+}>()
+
+const main = ref({
+  path: '/',
+  title: '首页',
+  access: 1,
+  icon: 'icon-zhuye-copy'
+})
+
+// isRoute 为 1 的菜单项才是真实路由
+function getRoute (route: any) {
+  if (Number(route.isRoute) === 1) return route
+  return null
 }
 </script>
 
 <style lang="scss" scoped>
   .i-icon {
-	width: 16px!important;
-	height: 16px!important;
+    width: 16px!important;
+    height: 16px!important;
   }
 </style>

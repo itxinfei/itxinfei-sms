@@ -1,29 +1,37 @@
-import Vue from 'vue'
-import ElementUi from 'element-ui'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-sms
+ * 描述：应用入口（Vue3：createApp + pinia + element-plus 全量注册）
+ */
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+// Element Plus 品牌 token 桥（--el-* 变量 → 项目 token）
+import './theme/lib-bridge.css'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
-import { sync } from 'vuex-router-sync'
-import mcommon from '@hanyk/mcommon'
 import App from './App.vue'
-import './registerServiceWorker'
 import router from './router'
-import store from './store'
-import Vcomp from '@/components/common/index'
+import Vcomp from '@/components/common'
 import api from '@/api'
-import Toast from '@/components/common/toast/index.js'
 import Cookies from 'js-cookie'
 
-Vue.config.productionTip = false
-Vue.prototype.$api = api
+const app = createApp(App)
+const pinia = createPinia()
 
-Vue.use(ElementUi, { size: 'small', zIndex: 3000 })
-Vue.use(mcommon)
-Vue.use(Vcomp)
-sync(store, router)
-Vue.prototype.$Toast = Toast
+app.use(pinia)
+app.use(ElementPlus)
+// 原 Vue.use(mcommon)：mcommon 仅 Vue2 兼容，m-form 由项目内 MForm 组件替代
+app.use(Vcomp)
 
+// 保留 $api 注入方式：46 个页面大量使用 this.$api，原样兼容最小化改动
+app.config.globalProperties.$api = api
 
-router.beforeEach((to, from, next) => {
+app.use(router)
+
+router.beforeEach((to, _from, next) => {
   NProgress.start()
   if (Cookies.get('sessionToken')) {
     next()
@@ -36,8 +44,4 @@ router.afterEach(() => {
   NProgress.done()
 })
 
-new Vue({
-  router,
-  store,
-  render: h => h(App)
-}).$mount('#app')
+app.mount('#app')

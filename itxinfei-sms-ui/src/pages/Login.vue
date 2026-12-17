@@ -8,11 +8,10 @@
 					<div class="ms-title">
 						<img src="@/assets/Login/title.png" alt="" />
 					</div>
-					<m-form :formData="ruleForm" :columns="formColumns" ref="ruleForm" @keyup.enter.native="submitForm" size="medium" />
+					<m-form :formData="ruleForm" :columns="formColumns" ref="ruleFormRef" @keyup.enter="submitForm" size="default" />
 					<el-button
-            slot="btn"
             class="login-btn"
-            size="medium"
+            size="default"
             type="danger"
             @click="submitForm"
 						:disabled="ruleForm.loginName !== '' && ruleForm.password !== '' ? false : true"
@@ -23,80 +22,81 @@
 	</div>
 </template>
 
-<script lang='tsx'>
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { ref, reactive, computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { useMainStore } from '@/store'
 
-@Component
-export default class Login extends Vue {
-	private ruleForm = {
-		loginName: '13800000000',
-    password: '123456'
-	}
+const mainStore = useMainStore()
+const router = useRouter()
 
-	$refs!: {
-		ruleForm: any;
-	}
-	get formColumns () {
-		return [
-			{
-				prop: 'loginName',
-				el: 'input',
-				labelWidth: '0px',
-				span: 22,
-				offset: 1,
-				placeholder: '请输入手机号',
-				prefixIcon: 'iconfont icon-shouji',
-				rules: {
-					required: true,
-					trigger: 'blur',
-					validator: (rule: any, value: string, callback: Function) => {
-						if (value === '') {
-							callback(new Error('请输入手机号'))
-						} else {
-							const reg = /^[1][3,4,5,7,8][0-9]{9}$/
-							if (!reg.test(value)) {
-								callback(new Error('手机号格式数据有误'))
-							} else {
-								callback()
-							}
-						}
-					}
-				}
-			},
-			{
-				prop: 'password',
-				el: 'input',
-				type: 'password',
-				labelWidth: '0px',
-				span: 22,
-				offset: 1,
-				placeholder: '请输入密码',
-				prefixIcon: 'iconfont icon-suo',
-				showPassword: true,
-				rules: {
-					required: true,
-					message: '请输入密码',
-					trigger: 'blur'
-				}
-			},
-			{
-				prop: 'btn',
-				labelWidth: '0px',
-				span: 24
-			}
-		]
-	}
+const ruleFormRef = ref<any>(null)
 
-	submitForm () {
-		this.$refs.ruleForm.validate().then((res: any) => {
-			// this.$store.dispatch('login', this.ruleForm)
-			if (this.ruleForm.loginName === '13800000000' && this.ruleForm.password === '123456') {
-				this.$store.dispatch('login', this.ruleForm)
-				// this.$store.dispatch('menuListForMessage')
-				this.$router.push('/')
-			}
-		})
-	}
+const ruleForm = reactive({
+	loginName: '13800000000',
+  password: '123456'
+})
+
+const formColumns = computed(() => {
+  return [
+    {
+      prop: 'loginName',
+      el: 'input',
+      labelWidth: '0px',
+      span: 22,
+      offset: 1,
+      placeholder: '请输入手机号',
+      prefixIcon: 'iconfont icon-shouji',
+      rules: {
+        required: true,
+        trigger: 'blur',
+        validator: (rule: any, value: string, callback: Function) => {
+          if (value === '') {
+            callback(new Error('请输入手机号'))
+          } else {
+            const reg = /^[1][3,4,5,7,8][0-9]{9}$/
+            if (!reg.test(value)) {
+              callback(new Error('手机号格式数据有误'))
+            } else {
+              callback()
+            }
+          }
+        }
+      }
+    },
+    {
+      prop: 'password',
+      el: 'input',
+      type: 'password',
+      labelWidth: '0px',
+      span: 22,
+      offset: 1,
+      placeholder: '请输入密码',
+      prefixIcon: 'iconfont icon-suo',
+      showPassword: true,
+      rules: {
+        required: true,
+        message: '请输入密码',
+        trigger: 'blur'
+      }
+    },
+    {
+      prop: 'btn',
+      labelWidth: '0px',
+      span: 24
+    }
+  ]
+})
+
+function submitForm () {
+  ruleFormRef.value?.validate().then((res: any) => {
+    // this.$store.dispatch('login', this.ruleForm)
+    if (ruleForm.loginName === '13800000000' && ruleForm.password === '123456') {
+      mainStore.login()
+      // this.$store.dispatch('menuListForMessage')
+      router.push('/')
+    }
+  })
 }
 </script>
 
@@ -106,7 +106,7 @@ export default class Login extends Vue {
 		width: 100%;
 		height: 100%;
 		display: flex;
-		background: url(~@/assets/Login/background.png);
+		background: url(@/assets/Login/background.png);
 		background-size: cover;
 		justify-content: center;
 		align-items: center;
@@ -120,7 +120,7 @@ export default class Login extends Vue {
 			.ms-logo {
 				width: 952px;
 				height: 773px;
-				background: url(~@/assets/Login/person.jpg);
+				background: url(@/assets/Login/person.jpg);
 				background-size: cover;
 				justify-content: center;
 			}
@@ -148,11 +148,11 @@ export default class Login extends Vue {
 			}
 		}
 
-		/deep/ .el-input--medium .el-input__inner {
+		:deep(.el-input--medium .el-input__inner) {
 			height: 50px;
 			line-height: 50px;
 		}
-		/deep/ .el-button  {
+		:deep(.el-button) {
 			width: 90%;
 			border-radius: 12px;
 			padding: 20px 20px;
@@ -162,7 +162,7 @@ export default class Login extends Vue {
 			border-color: #0BB290;
 		}
 
-		/deep/ .el-input--medium .el-input__icon {
+		:deep(.el-input--medium .el-input__icon) {
 			line-height: 50px;
 		}
 	}
