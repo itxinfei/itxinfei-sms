@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/banner.png" alt="心飞短信 · ITXINFEI SMS" width="100%"/></p>
+
 <!-- 项目标题与徽章 -->
 
 <a href="https://gitee.com/itxinfei/itxinfei-sms/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-sms/badge/star.svg?theme=gvp" alt="star"></a>
@@ -5,8 +7,8 @@
 > 官网：<https://itxinfei-sms.pages.dev/> ｜ 演示：<https://itxinfei-sms.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-sms> · <https://github.com/itxinfei/itxinfei-sms>
 <div align="center">
 
-  # 💬 心飞短信短信平台  
-  **企业级短信统一管理解决方案**  
+  # 💬 心飞短信平台
+  **企业级短信统一管理解决方案**
   *实现短信服务高效对接、智能通道管理、多业务场景适配*
 
   <!-- 技术栈滚动徽章 -->
@@ -16,14 +18,34 @@
     <img alt="中间件" src="https://img.shields.io/badge/中间件-RabbitMQ%20+%20Nacos-yellowgreen">
     <img alt="部署环境" src="https://img.shields.io/badge/部署-Docker%20+%20Sentinel-lightgrey">
   </div>
+
+  <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+  <p align="center"><sub>演示站为静态 mock 数据，不对接真实短信通道；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），运营后台 / 业务方控制台 / 发送监控大屏三端演示账号均为 <code>admin / 123456</code> 已预填，登录页直接点「登录」即可。完整后端需按「本地启动」部署。GitHub Pages 为备用镜像。</sub></p>
 </div>
+
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-sms/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-sms/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-sms/demo/console/"><b>📊 业务方控制台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-sms/demo/screen/"><b>📺 监控大屏演示</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-sms.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-sms.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-sms.pages.dev/demo/console/"><b>📊 业务方控制台演示</b></a> ·
+  <a href="https://itxinfei-sms.pages.dev/demo/screen/"><b>📺 监控大屏演示</b></a>
+</p>
 
 ---
 
-## 🌐 在线体验  
+## 🌐 在线体验
 👉 推荐使用Chrome浏览器访问，测试账号：`admin/123456`
 
-![输入图片说明](assets/%E5%8A%9F%E8%83%BD%E7%BB%93%E6%9E%84%E5%9B%BE-1605840544382.png)
+![功能结构图](assets/功能结构图-1605840544382.png)
 
 ---
 
@@ -36,7 +58,7 @@
 - **统计困难**：缺乏集中式发送数据统计分析
 
 ### 1.2 解决方案  
-心飞短信短信平台通过三大核心能力解决企业痛点：
+心飞短信平台通过三大核心能力解决企业痛点：
 
 ✅ **统一接入**：提供标准化SDK/API  
 ✅ **智能路由**：支持动态通道选举机制  
