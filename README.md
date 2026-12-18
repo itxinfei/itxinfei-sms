@@ -149,3 +149,10 @@
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
 - 微信公众号：心飞为你飞
 - Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+
+## 商业交付方案
+
+本仓源码以 Apache-2.0 协议开源，可自由修改与商用，不收授权费。若需要在此基础上部署上线、按你的业务改造，或由我方承担交付，请先看方案：
+
+- [在线查看方案](docs/paid/商业交付方案-sms.md)　|　[下载 Word 版](docs/paid/商业交付方案-sms.docx)
+- 咨询与报价：itxinfei@gmail.com
