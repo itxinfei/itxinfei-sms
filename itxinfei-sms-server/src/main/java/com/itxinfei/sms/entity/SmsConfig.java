@@ -16,7 +16,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 /**
  * 短信配置信息
  *
- * @author
+ * @author itxinfei
  */
 @Data
 @Schema(description = "短信配置信息")

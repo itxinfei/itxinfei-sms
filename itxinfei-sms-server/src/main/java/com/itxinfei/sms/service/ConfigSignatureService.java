@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.ConfigSignatureEntity;
 /**
  * 配置—签名表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface ConfigSignatureService extends IService<ConfigSignatureEntity> {

@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.SendLogEntity;
 /**
  * 日志表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface SendLogService extends IService<SendLogEntity> {

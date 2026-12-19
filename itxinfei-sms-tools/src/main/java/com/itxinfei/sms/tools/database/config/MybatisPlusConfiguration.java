@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 /**
  * MyBatis-Plus 基础装配：Mapper 扫描 + 分页插件。
  *
- * <p>替代原 pd-tools-databases 中的 BaseDatabaseConfiguration / BaseMybatisConfiguration。
+ * <p>心飞短信自研的数据库 / MyBatis 装配。
  * 单数据源场景直接复用 mybatis-plus-spring-boot4-starter 与 druid-spring-boot-4-starter 的自动装配。</p>
  */
 @Configuration

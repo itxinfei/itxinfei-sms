@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.Operation;
 /**
  * 配置表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @RestController
@@ -38,7 +38,7 @@ public class PlatformController extends BaseController {
      * [查询] 分页查询
      *
      * @return
-     * @author 传智播客
+     * @author itxinfei
      *
      */
     @GetMapping("page")

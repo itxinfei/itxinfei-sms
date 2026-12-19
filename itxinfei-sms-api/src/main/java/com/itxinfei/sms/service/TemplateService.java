@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.TemplateEntity;
 /**
  * 模板表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface TemplateService extends IService<TemplateEntity> {

@@ -14,7 +14,7 @@ import java.util.Map;
  *
  * 不同渠道的服务都需要继承此抽象类
  *
- * @author
+ * @author itxinfei
  */
 public abstract class AbstractSmsService {
     /**

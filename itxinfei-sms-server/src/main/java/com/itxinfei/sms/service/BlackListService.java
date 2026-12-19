@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.BlackListEntity;
 /**
  * 黑名单
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface BlackListService extends IService<BlackListEntity> {

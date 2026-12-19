@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * 接收日志表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface ReceiveLogService extends IService<ReceiveLogEntity> {

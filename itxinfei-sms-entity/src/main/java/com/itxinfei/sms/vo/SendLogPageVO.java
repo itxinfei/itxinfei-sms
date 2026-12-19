@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 @Data
 @Schema(description = "发送记录")

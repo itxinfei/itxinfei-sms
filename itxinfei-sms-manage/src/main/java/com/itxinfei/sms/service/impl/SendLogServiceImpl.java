@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 /**
  * 日志表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @Service

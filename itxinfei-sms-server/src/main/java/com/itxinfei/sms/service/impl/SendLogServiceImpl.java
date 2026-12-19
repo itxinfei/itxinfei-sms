@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 /**
  * 日志表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @Service

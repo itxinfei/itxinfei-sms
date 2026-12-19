@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * 模板表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @Service

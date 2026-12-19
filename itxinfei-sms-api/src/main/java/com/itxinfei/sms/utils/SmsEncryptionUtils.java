@@ -4,7 +4,7 @@ import org.apache.commons.codec.digest.DigestUtils;
 import java.nio.charset.StandardCharsets;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 public class SmsEncryptionUtils {
     /**

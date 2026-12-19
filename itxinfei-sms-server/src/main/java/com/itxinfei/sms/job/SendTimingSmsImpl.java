@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * 定时短信业务处理器
  *
- * @author Administrator
+ * @author itxinfei
  */
 @Component
 @Slf4j

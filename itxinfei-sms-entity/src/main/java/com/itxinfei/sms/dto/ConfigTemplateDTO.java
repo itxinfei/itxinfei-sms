@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 /**
  * 配置—模板表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @Data

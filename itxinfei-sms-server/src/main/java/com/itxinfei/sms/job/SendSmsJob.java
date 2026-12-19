@@ -13,7 +13,7 @@ import java.util.Date;
 /**
  * 定时任务，用于发送定时短信
  *
- * @author Administrator
+ * @author itxinfei
  */
 @Component
 @Slf4j

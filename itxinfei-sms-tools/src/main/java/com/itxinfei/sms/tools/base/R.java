@@ -10,9 +10,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 统一响应体。
+ * 统一响应体
  *
- * <p>心飞短信自研实现，替代原 pd-tools-core 中的 R。code=0 表示成功。</p>
+ * <p>心飞短信自研实现。code=0 表示成功。</p>
  *
  * @param <T> 业务数据类型
  */
@@ -81,7 +81,7 @@ public class R<T> implements Serializable {
     }
 
     /**
-     * 追加附加数据，返回自身便于链式调用。
+     * 追加附加数据，返回自身便于链式调用
      */
     public R<T> put(String key, Object value) {
         if (this.extra == null) {

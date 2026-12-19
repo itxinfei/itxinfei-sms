@@ -14,7 +14,7 @@ import java.util.Map;
 /**
  * 日志表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface SendLogService extends IService<SendLogEntity> {

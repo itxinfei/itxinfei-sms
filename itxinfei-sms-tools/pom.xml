@@ -12,7 +12,7 @@
 
     <artifactId>itxinfei-sms-tools</artifactId>
     <name>${project.artifactId}</name>
-    <description>心飞短信自研基础工具（替代原 pd-tools 系列）</description>
+    <description>心飞短信自研基础工具</description>
 
     <dependencies>
         <dependency>

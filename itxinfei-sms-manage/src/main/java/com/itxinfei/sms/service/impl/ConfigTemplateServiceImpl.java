@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 /**
  * 配置—模板表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @Service

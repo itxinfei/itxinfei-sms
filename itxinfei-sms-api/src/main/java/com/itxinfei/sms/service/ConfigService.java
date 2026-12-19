@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 配置表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface ConfigService extends IService<ConfigEntity> {

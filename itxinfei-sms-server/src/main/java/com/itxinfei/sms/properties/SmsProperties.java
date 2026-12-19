@@ -6,7 +6,7 @@ import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 @Data
 @Component

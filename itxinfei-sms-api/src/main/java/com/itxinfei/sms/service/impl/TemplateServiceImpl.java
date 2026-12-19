@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * 短信模板
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @Service

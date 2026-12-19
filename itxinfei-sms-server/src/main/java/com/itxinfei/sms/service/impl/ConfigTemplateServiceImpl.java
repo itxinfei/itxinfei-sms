@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 /**
  * 配置—模板表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @Service

@@ -24,7 +24,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
  * header 中存放鉴权信息、平台信息
  * body 中只有短信内容
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 @RestController

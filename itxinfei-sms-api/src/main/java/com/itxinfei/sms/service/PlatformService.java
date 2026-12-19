@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.PlatformEntity;
 /**
  * 平台表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface PlatformService extends IService<PlatformEntity> {

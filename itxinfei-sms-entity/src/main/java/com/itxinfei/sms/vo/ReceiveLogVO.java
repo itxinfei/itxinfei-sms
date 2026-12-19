@@ -5,7 +5,7 @@ import lombok.Data;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 @Data
 @Schema(description = "接收日志表")

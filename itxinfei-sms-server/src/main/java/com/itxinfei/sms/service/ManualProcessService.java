@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.ManualProcessEntity;
 /**
  * 人工处理任务表
  *
- * @author 传智播客
+ * @author itxinfei
  *
  */
 public interface ManualProcessService extends IService<ManualProcessEntity> {
