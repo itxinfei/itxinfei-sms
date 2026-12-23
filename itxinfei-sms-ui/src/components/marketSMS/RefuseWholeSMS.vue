@@ -319,7 +319,7 @@ function getRecords () {
       display: block;
       width: 100%;
       font-size: 20px;
-      font-family: PingFangSC, PingFangSC-Semibold;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
       font-weight: 600;
       text-align: center;
       color: #333333;
@@ -330,7 +330,7 @@ function getRecords () {
       width: 240px;
       height: 56px;
       font-size: 16px;
-      font-family: PingFangSC, PingFangSC-Light;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
       font-weight: 400;
       text-align: center;
       color: #333333;

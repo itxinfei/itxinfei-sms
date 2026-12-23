@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
     margin: 0;
     height: 22px;
     font-size: 16px;
-    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     font-weight: 700;
     text-align: left;
     color: #333333;

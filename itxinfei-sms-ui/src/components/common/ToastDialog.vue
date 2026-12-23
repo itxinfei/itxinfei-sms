@@ -42,7 +42,7 @@ const closeDialog = () => emit('closeDialog')
 :deep(.el-dialog__body) {
   height: 28px;
   font-size: 18px;
-  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   text-align: center;
   color: #333333;
   line-height: 28px;

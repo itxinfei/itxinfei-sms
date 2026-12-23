@@ -235,7 +235,7 @@ function deteleApplyDialog () {
             span {
               margin-left: 20px;
               font-size: 18px;
-              font-family: PingFangSC, PingFangSC-Medium;
+              font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
               font-weight: 700;
               text-align: left;
               color: #20232a;
@@ -288,7 +288,7 @@ function deteleApplyDialog () {
                 display: inline-block;
                 width: 80px;
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Light;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
                 font-weight: 300;
                 text-align: left;
                 color: #777777;
@@ -296,7 +296,7 @@ function deteleApplyDialog () {
               }
               .name-label-span {
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Light;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
                 font-weight: 300;
                 text-align: left;
                 color: #20232a;
@@ -304,7 +304,7 @@ function deteleApplyDialog () {
               }
               .name-date {
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Light;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
                 font-weight: 300;
                 text-align: left;
                 color: #a2a5ac;
@@ -418,7 +418,7 @@ function deteleApplyDialog () {
         display: block;
         width: 100%;
         font-size: 20px;
-        font-family: PingFangSC, PingFangSC-Semibold;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
         font-weight: 600;
         text-align: center;
         color: #333333;

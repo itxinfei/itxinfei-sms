@@ -40,7 +40,7 @@ function onModelChange (value: boolean) {
   :deep(.el-dialog__body) {
     padding-top: 45px;
     // font-size: 18px;
-    font-family: PingFangSC, PingFangSC-Regular;
+    font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
     // font-weight: 500;
     text-align: center;
     color: #333333;

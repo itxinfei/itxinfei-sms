@@ -443,7 +443,7 @@ function detailsUpdateFiles (index: number) {
     }
     :deep(.el-dialog__title) {
       font-size: 16px;
-      font-family: PingFangSC, PingFangSC-Semibold;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
       font-weight: 600;
       text-align: left;
       color: #333333;
@@ -488,7 +488,7 @@ function detailsUpdateFiles (index: number) {
     // 设置短信模板样式
     .wordText {
       font-size: 14px;
-      font-family: PingFangSC, PingFangSC-Regular;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
       font-weight: 400;
       text-align: left;
       color: #bac0cd;
@@ -505,7 +505,7 @@ function detailsUpdateFiles (index: number) {
       display: inline-block;
       .btn-style {
         font-size: 14px;
-        font-family: PingFangSC, PingFangSC-Regular;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
         font-weight: 400;
         text-align: left;
         color: #0bb290;
@@ -513,7 +513,7 @@ function detailsUpdateFiles (index: number) {
       }
       span {
         font-size: 14px;
-        font-family: PingFangSC, PingFangSC-Regular;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
         font-weight: 400;
         text-align: left;
         color: #bac0cd;

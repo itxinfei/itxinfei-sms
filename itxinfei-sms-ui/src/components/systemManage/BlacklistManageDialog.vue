@@ -182,7 +182,7 @@ function importExcel () {
       display: inline-block;
       .btn-style {
         font-size: 14px;
-        font-family: PingFangSC, PingFangSC-Regular;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
         font-weight: 400;
         text-align: left;
         color: #0bb290;
@@ -190,7 +190,7 @@ function importExcel () {
       }
       span {
         font-size: 14px;
-        font-family: PingFangSC, PingFangSC-Regular;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
         font-weight: 400;
         text-align: left;
         color: #bac0cd;
@@ -241,7 +241,7 @@ function importExcel () {
 
     :deep(.el-dialog__title) {
       font-size: 16px;
-      font-family: PingFangSC, PingFangSC-Semibold;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
       font-weight: 600;
       text-align: left;
       color: #333333;

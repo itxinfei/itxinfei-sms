@@ -44,7 +44,7 @@ watch(
       margin: 0;
       height: 22px;
       font-size: 16px;
-      font-family: PingFangSC, PingFangSC-Medium;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
       font-weight: 700;
       text-align: left;
       color: #333333;

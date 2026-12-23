@@ -225,7 +225,7 @@ function closeDialog () {
             position: relative;
             .word-text {
               font-size: 18px;
-              font-family: PingFangSC, PingFangSC-Medium;
+              font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
               font-weight: 700;
               text-align: left;
               color: #20232a;
@@ -256,7 +256,7 @@ function closeDialog () {
               margin-top: 6px;
               .name-label {
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Light;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
                 font-weight: 300;
                 text-align: left;
                 color: #777777;

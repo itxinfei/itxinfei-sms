@@ -74,7 +74,7 @@ function goLogin () {
           display: inline-block;
           margin-left: 8px;
           font-size: 12px;
-          font-family: PingFangSC, PingFangSC-Regular;
+          font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
           font-weight: 400;
           color: #666666;
         }
@@ -97,7 +97,7 @@ function goLogin () {
       display: block;
       width: 100%;
       font-size: 20px;
-      font-family: PingFangSC, PingFangSC-Semibold;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
       font-weight: 600;
       text-align: center;
       color: #333333;

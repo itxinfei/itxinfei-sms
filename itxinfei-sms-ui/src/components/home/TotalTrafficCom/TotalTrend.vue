@@ -95,7 +95,7 @@ watch(() => props.mounthArr, (val) => {
         h3 {
           margin: 0;
           font-size: 30px;
-          font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+          font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
           font-weight: 400;
           text-align: left;
           color: #5771de;

@@ -136,7 +136,7 @@ const getArrDate = () => {
         text-align: right;
         margin-right: 16px;
         font-size: 14px;
-        font-family: PingFangSC, PingFangSC-Regular;
+        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
         font-weight: 400;
         color: #9eaec5;
       }

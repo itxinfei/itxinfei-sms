@@ -255,7 +255,7 @@ function closeDialog () {
             position: relative;
             .word-text {
               font-size: 18px;
-              font-family: PingFangSC, PingFangSC-Medium;
+              font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
               font-weight: 700;
               text-align: left;
               color: #20232a;
@@ -291,7 +291,7 @@ function closeDialog () {
               margin-top: 6px;
               .name-label {
                 font-size: 14px;
-                font-family: PingFangSC, PingFangSC-Light;
+                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
                 font-weight: 300;
                 text-align: left;
                 color: #777777;
@@ -379,7 +379,7 @@ function closeDialog () {
       width: 100px;
       height: 28px;
       font-size: 20px;
-      font-family: PingFangSC, PingFangSC-Semibold;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
       font-weight: 600;
       text-align: left;
       color: #333333;
@@ -392,7 +392,7 @@ function closeDialog () {
       display: block;
       width: 100%;
       font-size: 20px;
-      font-family: PingFangSC, PingFangSC-Semibold;
+      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
       font-weight: 600;
       text-align: center;
       color: #333333;
