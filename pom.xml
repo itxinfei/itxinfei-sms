@@ -80,7 +80,7 @@
         <spring-cloud-alibaba-dependencies.version>2025.1.0.0</spring-cloud-alibaba-dependencies.version>
         <maven.plugin.version>3.8.1</maven.plugin.version>
         <maven.compiler.plugin.version>3.14.1</maven.compiler.plugin.version>
-        <mybatisplus.version>3.5.18.1</mybatisplus.version>
+        <mybatisplus.version>3.5.19</mybatisplus.version>
         <druid.version>1.2.28</druid.version>
         <easy-captcha.version>1.6.2</easy-captcha.version>
         <tobato-fastdfs-client.version>1.26.6</tobato-fastdfs-client.version>
