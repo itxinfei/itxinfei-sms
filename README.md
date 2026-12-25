@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-sms/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-sms/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-sms/demo/console/"><b>📊 业务方控制台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-sms/demo/screen/"><b>📺 监控大屏演示</b></a>
+  <a href="https://itxinfei-sms.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-sms.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-sms.pages.dev/demo/console/"><b>📊 业务方控制台演示</b></a> ·
+  <a href="https://itxinfei-sms.pages.dev/demo/screen/"><b>📺 监控大屏演示</b></a>
 </p>
 
 <p align="center">
