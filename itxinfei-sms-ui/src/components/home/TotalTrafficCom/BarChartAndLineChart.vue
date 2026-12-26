@@ -1,6 +1,6 @@
 <template>
   <div class="barAndLine">
-    <div ref="container" style="height: 100%"></div>
+    <div ref="container" class="chart-container"></div>
   </div>
 </template>
 
@@ -149,8 +149,12 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-.barAndLine {
-  width: 100%;
-  height: 380px;
-}
+  .barAndLine {
+    width: 100%;
+    height: 380px;
+  }
+
+  .chart-container {
+    height: 100%;
+  }
 </style>

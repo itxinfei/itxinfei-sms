@@ -26,10 +26,7 @@ const mounthArr = computed(() => props.mounthArr ?? [])
   .SuccessAndRate {
     width: 100%;
     height: 100%;
-    border-radius: 10px;
-    box-shadow: 0px 2px 23px 0px rgba(159,195,177,0.12);
-    h1 {
-      margin: 0;
-    }
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
   }
 </style>

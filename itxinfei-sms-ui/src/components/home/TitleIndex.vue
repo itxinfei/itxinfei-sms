@@ -58,18 +58,13 @@ const getArrDate = () => {
   .title-index {
     width: 100%;
     height: 48px;
-    background-color: #fff;
-    border-radius: 10px;
+    background-color: var(--surface-card);
+    border-radius: var(--radius-sm);
     display: flex;
     .month {
       width: 200px;
-      padding-left: 29px;
+      padding-left: var(--space-6);
       box-sizing: border-box;
-      // .active {
-      //   border-bottom: 2px solid rgba(11,178,144,1);
-      //   color: #333333;
-      //   border-radius: 1px;
-      // }
       ul {
         height: 18px;
         line-height: 48px;
@@ -80,19 +75,18 @@ const getArrDate = () => {
         margin: 0;
         li {
           position: relative;
-          font-size: 16px;
+          font-size: var(--font-lg);
           cursor: pointer;
           display:inline-block;
           text-align: center;
-          color: #999999;
+          color: var(--text-caption);
           margin-bottom: -20px;
         }
         li:last-child {
-          margin-left: 40px;
+          margin-left: var(--space-6);
         }
         .active {
-          color: #333333;
-          border-radius: 1px;
+          color: var(--text-title);
           span {
             position: absolute;
             left: 50%;
@@ -101,7 +95,7 @@ const getArrDate = () => {
             display: block;
             width: 20px;
             height: 2px;
-            background-color: rgba(11,178,144,1);
+            background-color: var(--brand);
             text-align: center;
           }
         }
@@ -115,16 +109,10 @@ const getArrDate = () => {
         border-radius: 40px;
       }
       :deep(.el-input__inner) {
-        border: 1px solid #afd0bd;
-      }
-      :deep(.el-input__inner:hover) {
-        border: 1px solid rgba(11,178,144,1);
-      }
-      :deep(.el-date-editor--daterange:focus) {
-        border: 1px solid rgba(11,178,144,1);
+        border: 1px solid var(--line-strong);
       }
       :deep(.el-date-editor .el-range__icon) {
-        color: #afd0bd;
+        color: var(--line-strong);
       }
     }
     .get-time {
@@ -134,11 +122,11 @@ const getArrDate = () => {
         line-height: 48px;
         margin: 0;
         text-align: right;
-        margin-right: 16px;
-        font-size: 14px;
-        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
+        margin-right: var(--space-4);
+        font-size: var(--font-base);
+        font-family: var(--font-sans);
         font-weight: 400;
-        color: #9eaec5;
+        color: var(--text-caption);
       }
     }
   }

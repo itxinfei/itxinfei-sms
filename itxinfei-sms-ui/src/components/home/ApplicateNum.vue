@@ -3,15 +3,13 @@
     <h1>应用发送数量Top10(单位：个）</h1>
     <div class="num-message">
       <p>
-        <!-- <span class="total">总量：&nbsp;</span> -->
-        <!-- <span class="total tetails">{{dataInfo.count}}</span> -->
         <span class="success">成功：&nbsp;</span>
         <span class="success tetails">{{dataInfo.success}}</span>
         <span class="fail">失败：&nbsp;</span>
         <span class="fail">{{dataInfo.fail}}</span>
       </p>
     </div>
-    <div id="erectBarChart" ref="erectBarChartRef" style="height: 100%"></div>
+    <div id="erectBarChart" ref="erectBarChartRef" class="chart-container"></div>
   </div>
 </template>
 
@@ -74,7 +72,6 @@ const option = computed(() => {
         color: '#999999'
       }
     },
-    // series: dataApplicList.services
     series: [
       {
         name: '失败',
@@ -96,16 +93,6 @@ const option = computed(() => {
         },
         data: dataApplicList.value.success.reverse()
       }
-      // {
-      //   name: '总量',
-      //   type: 'bar',
-      //   stack: '总量',
-      //   label: {
-      //     show: false,
-      //     position: 'insideRight'
-      //   },
-      //   data: dataApplicList.value.count.reverse()
-      // }
     ]
   }
 })
@@ -163,38 +150,41 @@ onMounted(() => {
     h1 {
       margin: 0;
       height: 22px;
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
       font-weight: 700;
       text-align: left;
-      color: #333333;
+      color: var(--text-title);
       line-height: 22px;
-      padding: 30px 0 0 30px;
+      padding: var(--space-6) 0 0 var(--space-6);
       box-sizing: border-box;
     }
     .num-message {
       position: absolute;
-      right: 20px;
-      top: 20px;
+      right: var(--space-5);
+      top: var(--space-5);
       p {
-        font-size: 12px;
+        font-size: var(--font-xs);
         .total {
-          color: rgba(87,113,222,1);
+          color: var(--text-title);
         }
         .tetails {
-          margin-right: 20px;
+          margin-right: var(--space-5);
         }
         .success {
-          color: rgba(79,171,152,1);
+          color: var(--brand);
         }
         .fail {
-          color: rgba(255,94,32,1);
+          color: var(--state-danger);
         }
       }
     }
     #erectBarChart {
       width: 100%;
       height: 340px;
+    }
+    .chart-container {
+      height: 100%;
     }
   }
 </style>

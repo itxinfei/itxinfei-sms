@@ -11,7 +11,7 @@
         <span class="fail">{{dataInfo.fail}}</span>
       </p>
     </div>
-    <div id="smsTotalChart" ref="smsTotalChartRef" style="height: 100%"></div>
+    <div id="smsTotalChart" ref="smsTotalChartRef" class="chart-container"></div>
   </div>
 </template>
 
@@ -174,38 +174,41 @@ onMounted(() => {
     h1 {
       margin: 0;
       height: 22px;
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
       font-weight: 700;
       text-align: left;
-      color: #333333;
+      color: var(--text-title);
       line-height: 22px;
-      padding: 30px 0 0 30px;
+      padding: var(--space-6) 0 0 var(--space-6);
       box-sizing: border-box;
     }
     .num-message {
       position: absolute;
-      right: 20px;
-      top: 20px;
+      right: var(--space-5);
+      top: var(--space-5);
       p {
-        font-size: 12px;
+        font-size: var(--font-xs);
         .total {
-          color: rgba(87,113,222,1);
+          color: var(--text-title);
         }
         .tetails {
-          margin-right: 20px;
+          margin-right: var(--space-5);
         }
         .success {
-          color: rgba(79,171,152,1);
+          color: var(--brand);
         }
         .fail {
-          color: rgba(255,94,32,1);
+          color: var(--state-danger);
         }
       }
     }
     #smsTotalChart {
       width: 100%;
       height: 380px;
+    }
+    .chart-container {
+      height: 100%;
     }
   }
 </style>

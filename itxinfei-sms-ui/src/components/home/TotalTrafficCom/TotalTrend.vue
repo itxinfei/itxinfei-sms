@@ -70,76 +70,66 @@ watch(() => props.mounthArr, (val) => {
 </script>
 
 <style lang="scss" scoped>
-.TotalTrend {
-  width: 100%;
-  height: 136px;
-  margin-top: 50px;
-  padding-left: 30px;
-  box-sizing: border-box;
-  display: flex;
-  .TotalTrend-left, .TotalTrend-center, .TotalTrend-right {
-    flex: 1;
-    border-radius: 10px;
-  }
-  .TotalTrend-left, .TotalTrend-center, .TotalTrend-right {
-    margin-right: 27px;
-    background-color: #F9FCFA;
-    padding-top: 30px;
+  .TotalTrend {
+    width: 100%;
+    height: 136px;
+    margin-top: 50px;
+    padding-left: var(--space-6);
     box-sizing: border-box;
-    .left {
-      width: 100%;
-      display: flex;
-      .left-word {
-        flex: 1;
-        margin-left: 60px;
-        h3 {
-          margin: 0;
-          font-size: 30px;
-          font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-          font-weight: 400;
-          text-align: left;
-          color: #5771de;
-          line-height: 42px;
-          text-shadow: 2px 2px 4px 0px rgba(31,66,159,0.39);
+    display: flex;
+
+    .TotalTrend-left, .TotalTrend-center, .TotalTrend-right {
+      flex: 1;
+      margin-right: var(--space-5);
+      background-color: var(--surface-page);
+      border-radius: var(--radius-sm);
+      padding-top: var(--space-6);
+      box-sizing: border-box;
+
+      .left {
+        width: 100%;
+        display: flex;
+        .left-word {
+          flex: 1;
+          margin-left: 60px;
+          h3 {
+            margin: 0;
+            font-size: var(--font-2xl);
+            font-family: var(--font-sans);
+            font-weight: 400;
+            text-align: left;
+            color: var(--text-title);
+            line-height: 42px;
+            text-shadow: 2px 2px 4px 0px rgba(16, 24, 40, 0.18);
+          }
+          p {
+            margin: 0;
+          }
         }
-        p {
-          margin: 0;
-        }
-      }
-      .left-img {
-        width: 80px;
-        margin-right: 40px;
-        img {
-          margin-top: 10px;
-          display: inline-block;
-          width: 57px;
-          height: 56px;
-          vertical-align: middle;
-        }
-      }
-    }
-  }
-  .TotalTrend-center {
-    margin-right: 27px;
-    background-color: #F9FCFA;
-    .left {
-      .left-word {
-        h3 {
-          color: rgba(31,159,133,1);
-        }
-      }
-    }
-  }
-  .TotalTrend-right {
-    margin-right: 30px;
-    background-color: #F9FCFA;
-    .left {
-      .left-word {
-        h3 {
-          color: rgba(255,94,32,1);
+        .left-img {
+          width: 80px;
+          margin-right: var(--space-6);
+          img {
+            margin-top: var(--space-3);
+            display: inline-block;
+            width: 57px;
+            height: 56px;
+            vertical-align: middle;
+          }
         }
       }
     }
+
+    .TotalTrend-center .left-word h3 {
+      color: var(--brand);
+    }
+
+    .TotalTrend-right {
+      margin-right: var(--space-6);
+
+      .left-word h3 {
+        color: var(--state-danger);
+      }
+    }
   }
-}
 </style>

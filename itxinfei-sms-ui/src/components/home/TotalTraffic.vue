@@ -37,20 +37,20 @@ watch(
   .total-traffic {
     width: 100%;
     height: 100%;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0px 2px 23px 0px rgba(159,195,177,0.12);
+    background-color: var(--surface-card);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
     h1 {
       margin: 0;
       height: 22px;
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
       font-weight: 700;
       text-align: left;
-      color: #333333;
+      color: var(--text-title);
       line-height: 22px;
-      padding-top: 27px;
-      padding-left: 30px;
+      padding-top: var(--space-6);
+      padding-left: var(--space-6);
       box-sizing: border-box;
     }
   }

@@ -48,6 +48,8 @@
   --font-base: 14px;
   --font-lg: 16px;
   --font-xl: 20px;
+  --font-2xl: 28px;
+  --font-3xl: 32px;
 
   /* 字体 */
   --font-sans: 'Noto Sans SC', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',

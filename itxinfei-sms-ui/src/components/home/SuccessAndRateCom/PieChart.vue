@@ -1,7 +1,7 @@
 <template>
   <div class="PieChart">
     <h1>各通道成功量（条）</h1>
-    <div ref="pieChart" style="height: 100%"></div>
+    <div ref="pieChart" class="chart-container"></div>
   </div>
 </template>
 
@@ -88,26 +88,29 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-.PieChart {
-  h1 {
-    margin: 0;
-    height: 22px;
-    font-size: 16px;
-    font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    font-weight: 700;
-    text-align: left;
-    color: #333333;
-    line-height: 22px;
-    padding: 30px 0 0 30px;
-    box-sizing: border-box;
+  .PieChart {
+    h1 {
+      margin: 0;
+      height: 22px;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-align: left;
+      color: var(--text-title);
+      line-height: 22px;
+      padding: var(--space-6) 0 0 var(--space-6);
+      box-sizing: border-box;
+    }
+    width: 100%;
+    height: 290px;
+    background-color: var(--surface-card);
+    border-radius: var(--radius-sm);
+    #pieChart {
+      width: 400px;
+      height: 200px;
+    }
+    .chart-container {
+      height: 100%;
+    }
   }
-  width: 100%;
-  height: 290px;
-  background-color: #fff;
-  border-radius: 10px;
-  #pieChart {
-    width: 400px;
-    height: 200px;
-  }
-}
 </style>

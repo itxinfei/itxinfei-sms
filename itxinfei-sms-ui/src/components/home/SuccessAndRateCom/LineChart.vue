@@ -1,7 +1,7 @@
 <template>
   <div class="LineChart">
     <h1>各通道送达率（%）</h1>
-    <div ref="lineChart" style="height: 100%"></div>
+    <div ref="lineChart" class="chart-container"></div>
   </div>
 </template>
 
@@ -123,27 +123,30 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-.LineChart {
-  width: 100%;
-  margin-top: 20px;
-  background-color: #fff;
-  border-radius: 10px;
-  height: 290px;
-  h1 {
-    margin: 0;
-    height: 22px;
-    font-size: 16px;
-    font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    font-weight: 700;
-    text-align: left;
-    color: #333333;
-    line-height: 22px;
-    padding: 30px 0 0 30px;
-    box-sizing: border-box;
+  .LineChart {
+    width: 100%;
+    margin-top: var(--space-5);
+    background-color: var(--surface-card);
+    border-radius: var(--radius-sm);
+    height: 290px;
+    h1 {
+      margin: 0;
+      height: 22px;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-align: left;
+      color: var(--text-title);
+      line-height: 22px;
+      padding: var(--space-6) 0 0 var(--space-6);
+      box-sizing: border-box;
+    }
+    #lineChart {
+      width: 400px;
+      height: 200px;
+    }
+    .chart-container {
+      height: 100%;
+    }
   }
-  #lineChart {
-    width: 400px;
-    height: 200px;
-  }
-}
 </style>
