@@ -3,8 +3,8 @@
     <div class="search">
       <m-form :formData="formData" :columns="formColumns"></m-form>
     </div>
-    <div class="">
-      <el-button type="primary" @click="addRelTemplate('add')" style="margin-right: 26px;">关联更多模板</el-button>
+    <div class="page-actions">
+      <el-button type="primary" @click="addRelTemplate('add')">关联更多模板</el-button>
     </div>
     <div class="data-list" v-if="cardLiStData.length > 0">
       <el-card class="box-card" v-for="(item, index) of cardLiStData" :key="index">
@@ -90,11 +90,10 @@ const formColumns = computed(() => [
   {
     prop: 'btn',
     render: () => {
-      return h('div', [
+      return h('div', { class: 'search-actions' }, [
         h(ElButton, {
           type: 'primary',
-          onClick: getListFun,
-          style: 'margin-left: 34px;margin-right: 17px;'
+          onClick: getListFun
         }, () => '搜索'),
         h(ElButton, {
           onClick: resetFun
@@ -189,48 +188,55 @@ function closeDialog () {
     width: 100%;
     height: 100%;
     position: relative;
+
+    .search-actions {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .page-actions {
+      margin-top: var(--space-4);
+    }
+
     .data-list {
       // width: 100%;
       // height: 100%;
-      margin-top: 20px;
+      margin-top: var(--space-5);
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
       justify-content: space-between;
       .box-card {
         width: 24.3%;
-        margin-top: 14px;
-        border-radius: 10px;
-        // min-width: 400px;
+        margin-top: var(--space-4);
+        border-radius: var(--radius-md);
+        // 卡片内边距交给外层统一控制，不再穿透 el-card__body
+        --el-card-padding: 0;
         .card {
           width: 100%;
           // margin-top: 20px;
           height: 128px;
-          background-color: #fff;
-          border-radius: 10px;
+          background-color: var(--surface-card);
+          border-radius: var(--radius-md);
           overflow: hidden;
-          .checkbox-style {
-            margin-top: 10px;
-            margin-left: 10px;
-            :deep(.el-checkbox__input.is-checked .el-checkbox__inner), :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
-              background-color: #0bb290;
-              border-color: #0bb290;
-            }
-          }
           .card-word {
-            margin-left: 20px;
-            margin-top: 20px;
+            margin-left: var(--space-5);
+            margin-top: var(--space-5);
             // text-align: center;
             overflow: hidden;
             position: relative;
             .word-text {
-              font-size: 18px;
-              font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
+              display: block;
+              max-width: calc(100% - 96px);
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+              font-size: var(--font-lg);
+              font-family: var(--font-sans);
               font-weight: 700;
               text-align: left;
-              color: #20232a;
+              color: var(--text-title);
               line-height: 25px;
-              margin-right: 80px;
             }
             .card-img {
               cursor: pointer;
@@ -245,21 +251,21 @@ function closeDialog () {
             .juli {
               // margin-left: 15px;
               position: absolute;
-              right: 16px;
+              right: var(--space-4);
             }
           }
           .name-date {
-            margin-left: 20px;
-            margin-top: 18px;
+            margin-left: var(--space-5);
+            margin-top: var(--space-4);
             p {
               margin: 0;
-              margin-top: 6px;
+              margin-top: var(--space-1);
               .name-label {
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #777777;
+                color: var(--text-body);
                 line-height: 20px;
               }
             }
@@ -271,7 +277,7 @@ function closeDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
@@ -280,7 +286,7 @@ function closeDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
@@ -289,7 +295,7 @@ function closeDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
@@ -304,7 +310,7 @@ function closeDialog () {
     }
     // no-data
     .no-data {
-      margin-top: 100px;
+      margin-top: var(--space-6);
       width: 100%;
       height: 100%;
       display: flex;
@@ -315,16 +321,16 @@ function closeDialog () {
           display: block;
           width: 200px;
           height: 168px;
-          border: 1px dashed #ccc;
+          border: 1px dashed var(--line-strong);
         }
         p {
           margin: 0;
-          margin-top: 32px;
-          font-size: 16px;
+          margin-top: var(--space-6);
+          font-size: var(--font-lg);
           font-family: SourceHanSansCN, SourceHanSansCN-Normal;
           font-weight: Normal;
           text-align: center;
-          color: #20232a;
+          color: var(--text-title);
           line-height: 24px;
         }
       }
@@ -332,15 +338,11 @@ function closeDialog () {
 
     .paging {
       position: absolute;
-      margin-top: 40px;
-      margin-bottom: 50px;
+      margin-top: var(--space-6);
+      margin-bottom: var(--space-6);
       text-align: right;
       bottom: -10px;
       right: 20px;
-    }
-
-    :deep(.el-card__body) {
-      padding: 0px;
     }
   }
 </style>
