@@ -10,7 +10,7 @@
         <span>退出登录</span>
       </li>
       <li>
-        <i class="iconfont icon-quanxianguanli" style="color: rgba(11,178,144,1);"></i>
+        <i class="iconfont icon-quanxianguanli perm-icon"></i>
         <el-link href="http://68.79.7.219:8080/#/login" target="_blank" class="link-a" :underline="false">权限系统</el-link>
       </li>
     </ul>
@@ -41,20 +41,16 @@ function goLogin () {
     top: -80px;
     z-index: 100;
     width: 104px;
-    // height: 84px;
     height: 115px;
-    background-color: #fff;
-    border-radius: 10px;
+    background-color: var(--surface-card);
+    border-radius: var(--radius-sm);
     .logout-ul {
       margin: 0;
       padding: 0;
       list-style: none;
       height: 60px;
-      margin-top: 12px;
-      // box-sizing: border-box;
-      // padding-left: 12px;
+      margin-top: var(--space-3);
       li {
-        // padding-left: 6px;
         box-sizing: border-box;
         line-height: 30px;
         cursor: pointer;
@@ -72,44 +68,25 @@ function goLogin () {
           height: 30px;
           line-height: 30px;
           display: inline-block;
-          margin-left: 8px;
-          font-size: 12px;
-          font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
+          margin-left: var(--space-2);
+          font-size: var(--font-xs);
+          font-family: var(--font-sans);
           font-weight: 400;
-          color: #666666;
+          color: var(--text-body);
+        }
+        .perm-icon {
+          color: var(--brand);
         }
         .link-a {
-          color: #666666;
-          font-size: 12px;
-          margin-left: 8px;
+          color: var(--text-body);
+          font-size: var(--font-xs);
+          margin-left: var(--space-2);
         }
       }
       li:hover {
-        background: #e3f5e9;
+        background: var(--brand-tint);
         border-radius: 20px;
       }
     }
-
-    :deep(.el-dialog) {
-      border-radius: 10px;
-    }
-    .diaLog-span {
-      display: block;
-      width: 100%;
-      font-size: 20px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
-      font-weight: 600;
-      text-align: center;
-      color: #333333;
-      line-height: 28px;
-    }
-    .dialog-footer {
-      .btn-sty {
-        margin-right: 30px;
-        margin-bottom: 30px;
-        padding: 10px 20px;
-      }
-    }
-
   }
 </style>

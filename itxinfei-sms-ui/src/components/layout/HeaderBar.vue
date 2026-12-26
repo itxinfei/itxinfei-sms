@@ -25,19 +25,18 @@ function toggleClick () {
   .layout-header {
     min-height: 57px;
     width: 100%;
-    background: #355ebe;
-    // background-color: #fff;
+    background: var(--brand);
     display: flex;
     align-items: center;
-    padding: 0 20px;
+    padding: 0 var(--space-5);
     justify-content: space-between;
     box-sizing: border-box;
-    box-shadow: 0 3px 12px 0 rgba(0,0,0,.3);
-    color: #fff;
+    box-shadow: var(--shadow-float);
+    color: var(--text-inverse);
     .icon-zhedie {
       cursor: pointer;
       transition: all 1s ease;
-      font-size: 14px !important;
+      font-size: var(--font-base);
     }
     .rote90 {
       transition: all 1s ease;

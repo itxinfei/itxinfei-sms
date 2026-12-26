@@ -42,12 +42,6 @@
         </template>
       </el-menu-item>
     </template>
-    <!-- <el-menu-item class="go-auth" index="权限系统">
-      <i class="el-icon-s-promotion" style="color: #fff;"></i>
-      <el-tooltip content="点击前往权限系统" placement="top" effect="light">
-        <el-link href="http://68.79.7.219:8080/#/login" target="_blank" class="link-a" :underline="false">权限系统</el-link>
-      </el-tooltip>
-    </el-menu-item> -->
   </el-menu>
   <div class="user-info">
     <UserInfo />
@@ -81,10 +75,6 @@ function goto (routeItem?: any) {
     router.push(routeItem.path)
   }
 }
-
-function getClick () {
-  // TODO
-}
 </script>
 
 <style lang="scss" scoped>
@@ -96,20 +86,16 @@ function getClick () {
 		transition: all 1s ease-in;
     min-width: 200px;
     width: 200px;
-    // position: relative;
-    // background: url(../../assets/2.png) no-repeat;
-    // background-size: contain;
-    // height: 100%;
-  // z-index: 9;
 	}
   .logoTitle {
-    margin-top:27px;
-    margin-bottom:34px;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-6);
     img {
-      width:61px;
-      height:73px;
-      text-align:center;
-      margin-left:50px;
+      display: block;
+      width: 61px;
+      height: 73px;
+      text-align: center;
+      margin: 0 auto;
       cursor: pointer;
     }
   }
@@ -125,7 +111,7 @@ function getClick () {
   .menu-space {
     width: 30px;
     height: 100%;
-    background-color: #f5f5f5;
+    background-color: var(--fill-hover);
     position: absolute;
     right: 0;
     top: 0;
@@ -141,18 +127,5 @@ function getClick () {
     box-sizing: border-box;
     white-space: nowrap;
     list-style: none;
-  }
-
-
-  .go-auth {
-    width: 100%;
-    position: absolute;
-    bottom: -10%;
-    left: -7px;
-    margin-left: 6px;
-    .link-a {
-      color: #fff;
-      margin-right: 60px;
-    }
   }
 </style>
