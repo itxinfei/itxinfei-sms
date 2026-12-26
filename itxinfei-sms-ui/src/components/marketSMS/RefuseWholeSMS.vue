@@ -3,13 +3,13 @@
     <div class="search">
       <m-form :formData="formData" :columns="formColumns"></m-form>
     </div>
-    <div class="add list">
-      <el-button type="primary" style="margin-right: 26px;" @click="addWholeSMS('add')">
+    <div class="page-actions">
+      <el-button type="primary" @click="addWholeSMS('add')">
         <el-icon class="icon-sign"><CirclePlus /></el-icon>
         新建短信
       </el-button>
       <el-button @click="getRecords" class="delete">
-        <i class="menuicon iconfont icon-lishi" style="vertical-align: top;"></i>
+        <i class="menuicon iconfont icon-lishi record-icon"></i>
         历史记录
       </el-button>
     </div>
@@ -35,22 +35,22 @@
     <WholeSMSDialog :dialogShow="dialogShow" :title="wholeTitle" @closeDialog="closeDialog" :dialogData="sendWholeDiaData" />
     <!-- 弹框动作 -->
     <el-dialog v-model="centerDialogVisible" :width="diaTypeInfo === '确认通过?' ? '371px' : '322px'" center :show-close="false" top="22vh" class="dia-whole">
-      <span class="diaLog-span" style="text-align:center;">{{diaTypeInfo}}</span>
+      <span class="diaLog-span">{{diaTypeInfo}}</span>
       <p v-if="diaTypeInfo === '确认通过?'">确认后该信息将直接发送，并且不 可撤回，确认通过吗？</p>
       <template #footer>
-        <span class="dialog-footer">
+        <div class="footer-btn">
           <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-          <el-button type="primary" @click="deteleWholeDialog" style="padding: 10px 20px;">确 定</el-button>
-        </span>
+          <el-button type="primary" @click="deteleWholeDialog" class="btn-sty">确 定</el-button>
+        </div>
       </template>
     </el-dialog>
     <!-- 短信详情 -->
     <el-dialog title="短信详情" v-model="dialogVisible" width="660px" top="22vh">
       <m-form :formData="formInfoData" :columns="formInfoColums" />
       <template #footer>
-        <span>
-          <el-button type="primary" @click="dialogVisible = false" style="text-align:center;">确 定</el-button>
-        </span>
+        <div class="footer-btn">
+          <el-button type="primary" @click="dialogVisible = false" class="btn-sty">确 定</el-button>
+        </div>
       </template>
     </el-dialog>
   </div>
@@ -119,8 +119,8 @@ const formColumns = computed(() => {
       span: 6,
       align: 'left',
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -294,78 +294,71 @@ function getRecords () {
 
 <style lang="scss" scoped>
   .whole-SMS {
-    .add {
-      margin-bottom: 20px;
+
+    .search-actions {
+      display: flex;
+      gap: var(--space-4);
     }
-    .active {
-      color: #0bb290;
-      font-weight: 600;
+
+    .page-actions {
+      display: flex;
+      gap: var(--space-5);
+      margin-bottom: var(--space-5);
     }
-    .activeFile {
-      color: #ff5a5a;
-      font-weight: 600;
+
+    .record-icon {
+      vertical-align: top;
     }
+
     .btn-img {
       img {
         width: 18px;
         height: 18px;
-        margin-right: 10px;
+        margin-right: var(--space-3);
       }
     }
     :deep(.el-dialog) {
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
     .diaLog-span {
       display: block;
       width: 100%;
-      font-size: 20px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+      font-size: var(--font-xl);
+      font-family: var(--font-sans);
       font-weight: 600;
       text-align: center;
-      color: #333333;
+      color: var(--text-title);
       line-height: 28px;
     }
     p {
-      margin-left: 40px;
+      margin-left: var(--space-6);
       width: 240px;
       height: 56px;
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
       font-weight: 400;
       text-align: center;
-      color: #333333;
+      color: var(--text-title);
       line-height: 28px;
     }
-    .dialog-footer {
+
+    .footer-btn {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-5);
+
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
+
       .btn-sty {
-        margin-right: 30px;
-        margin-bottom: 30px;
-        padding: 10px 20px;
+        padding: var(--space-3) var(--space-5);
       }
     }
     :deep(.el-dialog__footer) {
       text-align: center;
-    }
-
-
-    .dia-whole {
-      // 弹框按钮样式迭代
-      // 朴素按钮样式迭代
-      // hover
-      :deep(.el-button:first-child:hover) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-      :deep(.el-button:first-child:focus) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-    }
-
-
-    // 日期框颜色覆盖
-    :deep(.el-range-editor.is-active), :deep(.el-range-editor.is-active:hover) {
-      border-color: rgba(11,178,144,1);
     }
   }
 </style>
