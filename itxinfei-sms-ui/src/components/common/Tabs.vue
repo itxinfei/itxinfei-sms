@@ -41,39 +41,36 @@ const toggleTabs = (index: number) => {
 .Tabs {
   width: 100%;
   height: 48px;
-  line-height: 48px;
-  background-color: #fff;
-  margin-bottom: 20px;
-  border-radius: 10px;
+  background-color: var(--surface-card);
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-sm);
   box-sizing: border-box;
+
   ul {
-    height: 18px;
-    line-height: 48px;
-    padding: 0;
     display: flex;
-    text-align: center;
+    align-items: center;
+    height: 48px;
     margin: 0;
-    margin-left: 28px;
+    margin-left: var(--space-6);
+    padding: 0;
+    list-style: none;
+
     li {
       position: relative;
-      font-size: 16px;
+      margin-left: var(--space-6);
+      font-size: var(--font-lg);
+      color: var(--text-caption);
       cursor: pointer;
-      display: inline-block;
-      text-align: center;
-      color: #999999;
-      margin-bottom: -20px;
-      margin-left: 40px;
-    }
-    li:first-child {
-      margin-left: 0;
-    }
-    li:last-child {
-      margin-left: 40px;
+
+      &:first-child {
+        margin-left: 0;
+      }
     }
   }
+
   .active {
-    color: #333333;
-    border-radius: 1px;
+    color: var(--text-title);
+
     span {
       position: absolute;
       left: 50%;
@@ -82,7 +79,7 @@ const toggleTabs = (index: number) => {
       display: block;
       width: 20px;
       height: 2px;
-      background-color: rgba(11,178,144,1);
+      background-color: var(--brand);
       text-align: center;
     }
   }

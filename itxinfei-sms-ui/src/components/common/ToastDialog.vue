@@ -37,14 +37,14 @@ const closeDialog = () => emit('closeDialog')
   padding: 0;
 }
 :deep(.el-dialog) {
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 :deep(.el-dialog__body) {
   height: 28px;
-  font-size: 18px;
-  font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: var(--font-lg);
+  font-family: var(--font-sans);
   text-align: center;
-  color: #333333;
+  color: var(--text-title);
   line-height: 28px;
 }
 </style>

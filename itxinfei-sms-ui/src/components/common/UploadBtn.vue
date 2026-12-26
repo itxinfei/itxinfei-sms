@@ -137,6 +137,7 @@ const disabled = computed(() => {
 </script>
 
 <style lang="scss" scoped>
+/* 上传进度浮层：只服务 el-progress，其余为几何定位，不在 token 追踪范围 */
 .progress-fixed {
   position: fixed;
   width: 600px;
@@ -144,32 +145,5 @@ const disabled = computed(() => {
   transform: translateX(-50%);
   z-index: 9999999;
   top: 40%;
-
-  :deep(.el-button:first-child:hover),
-  :deep(.el-button:first-child:focus) {
-    color: rgba(11,178,144,1);
-    border-color: rgba(11,178,144,1);
-  }
-
-  :deep(.el-message-box) {
-    width: 315px;
-    height: 62px;
-    background: #ffffff;
-    border-radius: 10px;
-  }
-  :deep(.el-message-box__message) {
-    text-align: center;
-    .support {
-      width: 100%;
-      .not-support {
-        height: 28px;
-        font-size: 18px;
-        font-family: 'Noto Sans SC', "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-        text-align: center;
-        color: #333333;
-        line-height: 28px;
-      }
-    }
-  }
 }
 </style>
