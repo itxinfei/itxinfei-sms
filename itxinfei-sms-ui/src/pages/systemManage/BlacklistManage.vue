@@ -4,11 +4,11 @@
       <m-form :formData="formData" :columns="formColumns"></m-form>
     </div>
     <div class="list">
-      <el-button type="primary" style="margin-left: 0px;margin-right: 26px;" @click="importDialog" class="delete">
+      <el-button type="primary" @click="importDialog">
         <i class="iconfont icon-xiazai"></i>
         导入
       </el-button>
-      <el-button @click="cancelNums" class="delete" style="padding: 10px 16px;" :disabled="ids.length === 0">
+      <el-button @click="cancelNums" class="btn-cancel" :disabled="ids.length === 0">
         <el-icon class="icon-sign"><Delete /></el-icon>
         取消拉黑
       </el-button>
@@ -26,11 +26,11 @@
     <BlacklistManageDialog :dialogShow="dialogShow" title="导入黑名单" @closeDialog="closeDialog" />
     <!-- 取消拉黑动作 -->
     <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-black">
-      <span class="diaLog-span" style="text-align:center;">确认取消拉黑?</span>
+      <span class="diaLog-span">确认取消拉黑?</span>
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-          <el-button type="primary" @click="cancelDialog" style="padding: 10px 20px;">确 定</el-button>
+          <el-button type="primary" @click="cancelDialog" class="btn-sty">确 定</el-button>
         </span>
       </template>
     </el-dialog>
@@ -72,8 +72,8 @@ const formColumns = computed(() => {
       span: 6,
       labelWidth: '0',
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -180,67 +180,61 @@ function closeDialog () {
 
 <style lang="scss" scoped>
   .blacklistManage {
-    .list-block {
-      margin-bottom: 20px;
+    .list {
+      display: flex;
+      gap: var(--space-5);
+      margin-bottom: var(--space-3);
+
       .icon-sign {
-        margin-right: 6px;
-        :deep(.el-button--small), :deep(.el-button--small.is-round) {
-          padding: 8px 20px!important;
-        }
+        margin-right: var(--space-2);
       }
     }
-    .list {
-      margin-bottom: 10px;
+
+    .btn-cancel {
+      padding: var(--space-3) var(--space-4);
     }
+
     .btn-img {
       img {
         width: 18px;
         height: 18px;
-        margin-right: 10px;
+        margin-right: var(--space-3);
       }
     }
 
-    :deep(.el-dialog) {
-      border-radius: 10px;
+    .search-actions {
+      display: flex;
+      gap: var(--space-4);
     }
+
     .diaLog-span {
       display: block;
       width: 100%;
-      font-size: 20px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+      font-size: var(--font-xl);
+      font-family: var(--font-sans);
       font-weight: 600;
       text-align: center;
-      color: #333333;
+      color: var(--text-title);
       line-height: 28px;
     }
+
     .dialog-footer {
       .btn-sty {
-        margin-right: 30px;
-        margin-bottom: 30px;
-        padding: 10px 20px;
+        margin-right: var(--space-6);
+        margin-bottom: var(--space-6);
+        padding: var(--space-3) var(--space-5);
       }
-    }
-
-    :deep(.el-checkbox__input.is-checked .el-checkbox__inner), :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
-      background-color: rgba(11,178,144,1);
-      border-color:rgba(11,178,144,1);
-    }
-
-    :deep(.el-checkbox__inner:hover) {
-      border-color: rgba(11,178,144,1);
     }
 
     .dia-black {
-      // 弹框按钮样式迭代
-      // 朴素按钮样式迭代
-      // hover
-      :deep(.el-button:first-child:hover) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-      :deep(.el-button:first-child:focus) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量，不写 :deep
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
+
+      :deep(.el-dialog) {
+        border-radius: var(--radius-sm);
       }
     }
   }

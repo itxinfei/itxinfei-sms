@@ -6,10 +6,10 @@
   /* 主色阶：Element Plus 用 light-3/5/7/8/9 派生 hover 与浅底 */
   --el-color-primary: var(--brand);
   --el-color-primary-light-3: var(--brand-hover);
-  --el-color-primary-light-5: #ff9e9f;
-  --el-color-primary-light-7: #ffbfc0;
+  --el-color-primary-light-5: rgba(31, 159, 133, 0.45);
+  --el-color-primary-light-7: rgba(31, 159, 133, 0.25);
   --el-color-primary-light-8: var(--brand-tint);
-  --el-color-primary-light-9: #fff6f5;
+  --el-color-primary-light-9: var(--brand-tint);
   --el-color-primary-dark-2: var(--brand-active);
 
   --el-color-success: var(--state-success);

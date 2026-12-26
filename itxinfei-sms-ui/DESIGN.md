@@ -4,31 +4,28 @@
 
 ## 技术前提
 
-Vue 2.6 + TypeScript + vue-cli + Element-UI 2.13，**未做 SCSS 主题定制**，`element-variables.scss` 不存在，颜色靠 `src/styles/element-ui.scss` 覆盖组件类实现。
+Vue 3.5 + TypeScript + Vite + Pinia + Element Plus 2.14。`src/theme/lib-bridge.css`（在 `main.ts` 引入）把项目 token 映射到 Element Plus 的 `--el-*` 变量，组件优先用组件自身的 `type` / CSS 变量，不再逐页写覆盖类。`src/styles/element-ui.scss`、`common.scss` 是 Vue2 时代遗留的覆盖层，只维护不新增。
 
-## 令牌真源与现状（重要）
+## 令牌真源（重要）
 
-目前没有集中令牌层，颜色分散在两处，且**主色不一致**，必须先收敛：
+token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 顶部 `@import` 生效；`theme/lib-bridge.css` 用同一批 token 驱动 `--el-*`。页面只准引用 `var(--*)`，禁止裸色值、裸间距、裸字号。
 
-| 位置 | 现状值 | 说明 |
+| token | 值 | 用途 |
 |---|---|---|
-| `src/styles/common.scss` `$menu-background-color` | `#1F9F85` | 侧栏底色，本仓事实上的品牌色 |
-| `src/styles/common.scss` `$menu-active-text` | `#1890ff` | 侧栏激活文字，与品牌色冲突 |
-| `src/styles/element-ui.scss` `.button` | `#0bb290` | 主按钮实心色，与侧栏不同值 |
-| Element-UI 默认主色 | `#409EFF` | 未覆盖的部分仍是蓝色 |
+| `--brand` | `#1F9F85` | 主按钮、选中态、侧栏底（定档品牌色） |
+| `--brand-hover` / `--brand-active` | `#17836D` | hover / active，主色加深约 12% |
+| `--brand-tint` | `rgba(31,159,133,.12)` | 浅底、light-8/9 |
+| `--state-success` / `--state-warning` / `--state-danger` | `#67C23A` / `#E6A23C` / `#F56C6C` | 发送成功、余额不足、发送失败/驳回 |
+| `--text-title` / `--text-body` / `--text-caption` | `#303133` / `#606266` / `#909399` | 标题、表格正文、说明与时间戳 |
+| `--surface-page` / `--surface-card` | `#f9f9f9` / `#ffffff` | 页面底、卡片底 |
+| `--line` / `--line-strong` / `--fill-hover` | `#EBEEF5` / `#DCDFE6` / `#F5F7FA` | 表格行线、卡片描边、悬浮底 |
+| `--space-1..--space-6` | `4 / 8 / 12 / 16 / 24 / 32` | 全部间距 |
+| `--radius-xs` / `--radius-sm` / `--radius-md` | `2px / 4px / 6px` | 标签 / 输入框与弹窗 / 按钮 |
+| `--font-xs` / `--font-sm` / `--font-base` / `--font-lg` / `--font-xl` | `12 / 13 / 14 / 16 / 20` | 辅助 / 紧凑 / 正文 / 区块标题 / 汇总数值 |
+| `--font-sans` | Noto Sans SC 字族 | 全栈字体 |
+| `--shadow-card` / `--shadow-float` | 中性灰两层 | 常驻卡片 or 浮层，二选一 |
 
-**规范定档**：品牌主色统一取 `#1F9F85`，`#0bb290` 与 `#1890ff` 为待收敛历史值，`#409EFF` 只允许出现在尚未改造的旧组件上。
-
-| 语义 | 定档值 | 用途 |
-|---|---|---|
-| 品牌主色 | `#1F9F85` | 主按钮、选中态、侧栏底 |
-| 主色悬停 | `#17836D`（**本次新增，源码暂无**） | hover / active，由主色加深约 12% 得出 |
-| 成功 | `#67C23A` | 发送成功、审核通过 |
-| 警告 | `#E6A23C` | 余额不足、频控触发 |
-| 危险 | `#F56C6C` | 发送失败、签名驳回 |
-| 正文 | `#303133`（Element-UI 默认，源码未显式声明） | 表格与表单正文 |
-| 次要文字 | `#909399` | 说明、时间戳 |
-| 分割线 | `#EBEEF5` | 表格行线、卡片描边 |
+历史值 `#0bb290`、`#1890ff`、`#409EFF` 均为待收敛值，新代码不得再出现。
 
 ## 间距 / 圆角 / 字号
 
@@ -56,8 +53,12 @@ Vue 2.6 + TypeScript + vue-cli + Element-UI 2.13，**未做 SCSS 主题定制**�
 - 卡片不同时用 `box-shadow` 与 `1px` 描边。
 - 不用渐变文字、毛玻璃、emoji 图标、左侧彩色竖条。
 
+## 清理进度
+
+- **批 sms-ui-1（2026-12-26）**：token 层激活——`tokens.css` 从 `src/tokens.css` 迁入 `src/styles/` 并由 `index.scss` 引入，品牌值按本文件定档；`lib-bridge.css` 的主色阶改为由 `--brand` 派生。同批清 `systemManage/BlacklistManage.vue` + `components/systemManage/BlacklistManageDialog.vue` 一屏（内联 style 改 class、裸值改 var()、删 !important、删 Element Plus 已能用变量表达的 `:deep()`）。存量其余页面按「一次一屏」继续。
+
 ## 待收敛项（改动时顺手做，不单独立项）
 
 1. `.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；
-2. 主色三处不一致（`#1F9F85` / `#0bb290` / `#1890ff`），收敛到 `#1F9F85`；
-3. 无 28 / 32 字号与阴影变量，统计页大数字目前靠内联样式。
+2. 主色三处不一致（`#1F9F85` / `#0bb290` / `#1890ff`）：token 层已定档 `#1F9F85`，剩余历史值随各屏清理逐处替换；
+3. 无 28 / 32 字号与阴影变量，统计页大数字目前靠内联样式（清理该屏时一并收）。
