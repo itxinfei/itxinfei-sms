@@ -15,7 +15,7 @@
             type="danger"
             @click="submitForm"
 						:disabled="ruleForm.loginName !== '' && ruleForm.password !== '' ? false : true"
-          >登<span style="margin-left:10px;">录</span></el-button>
+          >登<span class="btn-text">录</span></el-button>
 				</div>
 			</div>
 		</div>
@@ -33,7 +33,7 @@ const router = useRouter()
 const ruleFormRef = ref<any>(null)
 
 const ruleForm = reactive({
-	loginName: '13800000000',
+  loginName: '13800000000',
   password: '123456'
 })
 
@@ -90,10 +90,8 @@ const formColumns = computed(() => {
 
 function submitForm () {
   ruleFormRef.value?.validate().then((res: any) => {
-    // this.$store.dispatch('login', this.ruleForm)
     if (ruleForm.loginName === '13800000000' && ruleForm.password === '123456') {
       mainStore.login()
-      // this.$store.dispatch('menuListForMessage')
       router.push('/')
     }
   })
@@ -113,8 +111,8 @@ function submitForm () {
 		.continer {
 			width: 1600px;
 			height: 773px;
-			border-radius: 10px;
-			box-shadow: 0px 2px 82px 0px #a8bab5;
+			border-radius: var(--radius-sm);
+			box-shadow: var(--shadow-float);
 			z-index: 1;
 			display: flex;
 			.ms-logo {
@@ -125,20 +123,19 @@ function submitForm () {
 				justify-content: center;
 			}
 			.ms-login {
-				border-radius: 6px;
+				border-radius: var(--radius-md);
 				flex: 1;
 				display: flex;
 				justify-content: center;
 				align-items: center;
-				background-color: #fff;
+				background-color: var(--surface-card);
 				.login-frame {
 					text-align: center;
 					width: 450px;
 					height: 384px;
-					// border: 1px dashed #ccc;
 					.ms-title {
-						margin-top: 18px;
-						margin-bottom: 37px;
+						margin-top: var(--space-4);
+						margin-bottom: var(--space-6);
 						img {
 							width: 170px;
 							height: 55px;
@@ -155,11 +152,14 @@ function submitForm () {
 		:deep(.el-button) {
 			width: 90%;
 			border-radius: 12px;
-			padding: 20px 20px;
+			padding: var(--space-5);
 			box-sizing: border-box;
-			font-size: 18px;
-			background: #0BB290;
-			border-color: #0BB290;
+			font-size: var(--font-lg);
+			background: var(--brand);
+			border-color: var(--brand);
+		}
+		.btn-text {
+			margin-left: var(--space-3);
 		}
 
 		:deep(.el-input--medium .el-input__icon) {

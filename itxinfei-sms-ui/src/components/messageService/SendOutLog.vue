@@ -5,7 +5,7 @@
     </div>
     <m-table :tableData="tableData" :columns="tableColumns" @pageChange="pageChange" :page="pageInfo" :stripe="false" layout="total, prev, pager, next, jumper">
       <template #btn="{ row }">
-        <div style="height: 40px;line-height: 40px;">
+        <div class="status-cell">
           <span v-if="row.status === 1" :class="{ 'active': row.status === 1 }">成功</span>
           <span v-else :class="{ 'activeFile': row.status === 0 }">失败</span>
         </div>
@@ -81,46 +81,15 @@ const formColumns = computed(() => [
       }
     },
     'prefix-icon': ''
-    // rules: {
-    //   required: true,
-    //   trigger: 'blur',
-    //   validator: (rule: any, value: any, callback: Function) => {
-    //     if (!value) {
-    //       callback(new Error('创建时间不能为空'))
-    //     } else {
-    //       // 判断时间是不是在一个月之内
-    //       const time1 = new Date(formData.value.dateArr[0]).getTime()
-    //       const time2 = new Date(formData.value.dateArr[1]).getTime()
-    //       const time3 = time2 - time1
-    //       const time4 = 1000 * 3600 * 24 * 30
-    //       if (time3 > time4) {
-    //         // TODO
-    //         callback(new Error('时间查询跨度不能超过30天'))
-    //       } else {
-    //         callback()
-    //       }
-    //     }
-    //   }
-    // },
-    // pickerOptions: {
-    //   disabledDate(time: any) {
-    //     return time.getTime() > Date.now() - 8.64e6
-    //   }
-    // }
   },
   {
     prop: 'btn',
     span: 7,
     render: () => {
-      return h('div', [
-        h(ElButton, {
-          type: 'primary',
-          style: 'margin-left: 34px;margin-right: 17px;',
-          onClick: getList
-        }, () => '搜索'),
-        h(ElButton, {
-          onClick: resetFun
-        }, () => '重置')
+      // m-form 的 render 结果由子组件渲染，容器类需父组件用 :deep() 才能命中
+      return h('div', { class: 'search-actions' }, [
+        h(ElButton, { type: 'primary', onClick: getList }, () => '搜索'),
+        h(ElButton, { onClick: resetFun }, () => '重置')
       ])
     }
   }
@@ -170,7 +139,6 @@ function getList () {
   const params = {
     current: pageNum,
     size: pageSize,
-    // ...formData,
     mobile: formData.value.mobile,
     signatureName: formData.value.signatureName,
     templateName: formData.value.templateName,
@@ -189,7 +157,6 @@ function getList () {
 }
 
 function resetFun () {
-  // TODO
   formData.value = {}
 }
 
@@ -201,29 +168,27 @@ function pageChange (page: PageInfo) {
 
 <style lang="scss" scoped>
   .SendOutLog {
+    .status-cell {
+      height: 40px;
+      line-height: 40px;
+    }
     .active {
-      color: #0bb290;
+      color: var(--brand);
       font-weight: 700;
     }
     .activeFile {
-      color: #ff5a5a;
+      color: var(--state-danger);
       font-weight: 700;
     }
     :deep(.el-table--border), :deep(.el-table--group) {
-      border: 1px solid #EBEEF5;
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
     }
 
-    :deep(.el-date-table td.selected span) {
-      background-color:  #0bb290!important;
-    }
-    :deep(.el-date-table td.today span) {
-      color: #409EFF;
-    }
-
-    // 日期框颜色样式覆盖
-    :deep(.el-range-editor.is-active), :deep(.el-range-editor.is-active:hover) {
-      border-color: rgba(11,178,144,1);
+    // 搜索按钮区在 m-form 内渲染，必须穿透
+    :deep(.search-actions) {
+      display: flex;
+      gap: var(--space-4);
     }
   }
 </style>

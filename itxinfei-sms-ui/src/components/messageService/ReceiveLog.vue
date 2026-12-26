@@ -5,7 +5,7 @@
     </div>
     <m-table :tableData="tableData" :columns="tableColumns" @pageChange="pageChange" :page="pageInfo" :stripe="true" layout="total, prev, pager, next, jumper">
       <template #btn="{ row }">
-        <div style="height: 40px;line-height: 40px;">
+        <div class="status-cell">
           <span v-if="row.status === 1" :class="{ 'active': row.status === 1 }">成功</span>
           <span v-else :class="{ 'activeFile': row.status === 0 }">失败</span>
         </div>
@@ -78,15 +78,10 @@ const formColumns = computed(() => [
     prop: 'btn',
     span: 7,
     render: () => {
-      return h('div', [
-        h(ElButton, {
-          type: 'primary',
-          style: 'margin-left: 34px;margin-right: 17px;',
-          onClick: getList
-        }, () => '搜索'),
-        h(ElButton, {
-          onClick: resetFun
-        }, () => '重置')
+      // m-form 的 render 结果由子组件渲染，容器类需父组件用 :deep() 才能命中
+      return h('div', { class: 'search-actions' }, [
+        h(ElButton, { type: 'primary', onClick: getList }, () => '搜索'),
+        h(ElButton, { onClick: resetFun }, () => '重置')
       ])
     }
   }
@@ -161,22 +156,23 @@ function pageChange (page: PageInfo) {
 <style lang="scss" scoped>
   .ReceiveLog {
     width: 100%;
+    .status-cell {
+      height: 40px;
+      line-height: 40px;
+    }
     .active {
-      color: #0bb290;
+      color: var(--brand);
       font-weight: 700;
     }
     .activeFile {
-      color: #ff5a5a;
+      color: var(--state-danger);
       font-weight: 700;
     }
 
-    :deep(.el-date-table td.selected span) {
-      background-color:  #0bb290;
-    }
-
-    // 日期框颜色样式覆盖
-    :deep(.el-range-editor.is-active), :deep(.el-range-editor.is-active:hover) {
-      border-color: rgba(11,178,144,1);
+    // 搜索按钮区在 m-form 内渲染，必须穿透
+    :deep(.search-actions) {
+      display: flex;
+      gap: var(--space-4);
     }
   }
 </style>
