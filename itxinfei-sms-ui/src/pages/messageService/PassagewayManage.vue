@@ -3,21 +3,21 @@
     <div class="search">
       <m-form :formData="formData" :columns="formColumns" />
     </div>
-    <div class="">
-      <el-button type="primary" @click="addPassageWay('add')" style="margin-left:0px;">
+    <div class="page-actions">
+      <el-button type="primary" @click="addPassageWay('add')">
         <el-icon class="icon-sign"><CirclePlus /></el-icon>
         添加通道
       </el-button>
     </div>
     <div class="data-list" v-if="cardLiStData.length > 0">
       <!-- 数据可拖动部分 -->
-      <draggable v-model="cardLiStData" style="width: 100%; cursor: move;" class="draggable-list" filter=".undraggable" :move="checkMove" @end="getNewCardList">
+      <draggable v-model="cardLiStData" class="draggable-list" filter=".undraggable" :move="checkMove" @end="getNewCardList">
         <el-card class="box-card" v-for="(item, index) of cardLiStData" :key="index" :class="[ item.canEdit ? 'draggable' : 'undraggable', item.isEnable === 0 ? 'active' : '' ]">
           <div class="card">
             <div class="card-title">
               <span>{{ item.name }}</span>
               <el-tooltip class="item" effect="dark" content="点击切换通道状态" placement="top"> <!-- isActive isEnable -->
-                <el-switch style="margin-left:15px;width: 32px;height:16px;" v-model="item.isActive" :disabled="item.isActive === 0" @change="getSwitchValue(item)"></el-switch>
+                <el-switch class="switch-status" v-model="item.isActive" :disabled="item.isActive === 0" @change="getSwitchValue(item)"></el-switch>
               </el-tooltip>
               <el-tooltip class="item" effect="dark" content="点击修改通道" placement="top">
                 <img class="img-edit" src="@/assets/messageService/edit.png" alt="" @click="addPassageWay('edit', item)" />
@@ -71,12 +71,12 @@
     <PassageWayDialog :dialogShow="dialogShow" :title="passTitle" @closeDialog="closeDialog" :diaFormData="sendPassDialogData" />
     <!-- 删除动作 -->
     <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-pass">
-      <span class="diaLog-span" style="text-align:center;">确认删除?</span>
+      <span class="diaLog-span">确认删除?</span>
       <template #footer>
-        <span class="dialog-footer">
+        <div class="footer-btn">
           <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-          <el-button type="primary" @click="detelePassDialog" style="padding: 10px 20px;">确 定</el-button>
-        </span>
+          <el-button type="primary" @click="detelePassDialog" class="btn-sty">确 定</el-button>
+        </div>
       </template>
     </el-dialog>
   </div>
@@ -97,7 +97,7 @@ import lexinImg from '@/assets/messageService/lexin.png'
 import mengwangImg from '@/assets/messageService/mengwang.png'
 
 interface Item {
-  id: string
+  id: string;
 }
 
 const router = useRouter()
@@ -127,8 +127,8 @@ const formColumns = computed(() => {
       span: 6,
       prop: 'btn',
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -252,18 +252,29 @@ function closeDialog () {
     width: 100%;
     height: 100%;
     // position: relative;
+
+    .search-actions {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .page-actions {
+      margin-top: var(--space-4);
+    }
+
     .data-list {
       // width: 100%;
       // height: 100%;
       // margin-top: 20px;
-      // margin-top: 6px;
-      margin-bottom: 50px;
+      margin-bottom: var(--space-6);
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
       justify-content: space-between;
       .draggable-list {
-        margin-top: 6px;
+        width: 100%;
+        cursor: move;
+        margin-top: var(--space-1);
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -272,37 +283,37 @@ function closeDialog () {
       .box-card {
         width: 24.3%;
         // width: 414px;
-        margin-top: 14px;
-        border-radius: 10px;
+        margin-top: var(--space-4);
+        border-radius: var(--radius-md);
+        // 卡片内边距交给外层统一控制，不再穿透 el-card__body
+        --el-card-padding: 0;
         // 新增逻辑
         position: relative;
         .card {
           width: 100%;
           // margin-top: 20px;
           height: 172px;
-          background-color: #fff;
-          border-radius: 10px;
+          background-color: var(--surface-card);
+          border-radius: var(--radius-md);
           .card-title {
             position: relative;
             width: 100%;
             height: 40px;
             line-height: 40px;
-            margin-top: 10px;
+            margin-top: var(--space-3);
             span {
               // margin-left: 20px;
-              font-size: 18px;
-              font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
+              font-size: var(--font-lg);
+              font-family: var(--font-sans);
               font-weight: 700;
               text-align: left;
-              color: #20232a;
+              color: var(--text-title);
               line-height: 25px;
             }
-            .title-logo {
-              width: 70px;
-              height: 33px;
-              vertical-align: middle;
-              margin-left: 20px;
-
+            .switch-status {
+              margin-left: var(--space-4);
+              width: 32px;
+              height: 16px;
             }
             .img-edit {
               cursor: pointer;
@@ -340,34 +351,34 @@ function closeDialog () {
             width: 100%;
             // margin-left: 70px;
             // margin-left: 20px;
-            margin-top: 12px;
+            margin-top: var(--space-3);
             p {
               margin: 0;
-              margin-top: 6px;
+              margin-top: var(--space-1);
               .name-label {
                 display: inline-block;
                 width: 80px;
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #777777;
+                color: var(--text-body);
                 line-height: 20px;
               }
               .name-label-span {
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #20232a;
+                color: var(--text-title);
                 line-height: 20px;
               }
               .name-date {
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #a2a5ac;
+                color: var(--text-caption);
                 line-height: 20px;
               }
             }
@@ -376,8 +387,8 @@ function closeDialog () {
           // 新增图片放置
           .level-img {
             position: absolute;
-            bottom: 0px;
-            right: 10px;
+            bottom: 0;
+            right: var(--space-3);
 
             .image-card {
               width: 44px;
@@ -387,19 +398,19 @@ function closeDialog () {
             .img-word {
               font-style:italic;
               position: absolute;
-              bottom: 12px;
-              right: 12px;
-              font-size: 12px;
-              font-family: 'Noto Sans SC', Arial, Arial-ItalicMT;
+              bottom: var(--space-3);
+              right: var(--space-3);
+              font-size: var(--font-xs);
+              font-family: var(--font-sans);
               font-weight: ItalicMT;
               text-align: left;
-              color: #999999;
+              color: var(--text-caption);
               line-height: 14px;
-              text-shadow: 0px 1px 2px 0px rgba(0,0,0,0.2);
+              text-shadow: var(--shadow-card);
             }
 
             .first-word {
-              color: red;
+              color: var(--state-danger);
             }
           }
         }
@@ -409,7 +420,7 @@ function closeDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           // min-width: 150px;
         }
       }
@@ -418,7 +429,7 @@ function closeDialog () {
           float: left;
           width: 49.4%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
         }
       }
 
@@ -426,17 +437,14 @@ function closeDialog () {
         content: '';
         width: 24.3%;
       }
-      .no-move {
-
-      }
       .pick {
         width: 24.3%;
         overflow: hidden;
       }
       .active {
-        background: #ebf1f0;
+        background: var(--brand-tint);
         .card {
-          background: #ebf1f0;
+          background: var(--brand-tint);
         }
       }
     }
@@ -457,57 +465,49 @@ function closeDialog () {
           display: block;
           width: 200px;
           height: 168px;
-          border: 1px dashed #ccc;
+          border: 1px dashed var(--line-strong);
         }
         p {
           margin: 0;
-          margin-top: 32px;
-          font-size: 16px;
+          margin-top: var(--space-6);
+          font-size: var(--font-lg);
           font-family: SourceHanSansCN, SourceHanSansCN-Normal;
           font-weight: Normal;
           text-align: center;
-          color: #20232a;
+          color: var(--text-title);
           line-height: 24px;
         }
       }
     }
 
     :deep(.el-dialog) {
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
     .diaLog-span {
       display: block;
       width: 100%;
-      font-size: 20px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+      font-size: var(--font-xl);
+      font-family: var(--font-sans);
       font-weight: 600;
       text-align: center;
-      color: #333333;
+      color: var(--text-title);
       line-height: 28px;
     }
-    .dialog-footer {
-      .btn-sty {
-        margin-right: 20px;
-        margin-bottom: 30px;
-        padding: 10px 20px;
-      }
-    }
-    .dia-pass {
-      // 弹框按钮样式迭代
-      // 朴素按钮样式迭代
-      // hover
-      :deep(.el-button:first-child:hover) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-      :deep(.el-button:first-child:focus) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-    }
 
-    :deep(.el-card__body) {
-      padding: 14px;
+    .footer-btn {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-5);
+
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
+
+      .btn-sty {
+        padding: var(--space-3) var(--space-5);
+      }
     }
   }
 </style>

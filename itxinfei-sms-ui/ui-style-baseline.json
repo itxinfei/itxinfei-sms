@@ -1,12 +1,12 @@
 {
   "note": "样式存量基线（7.7）。基线内放行，新增即失败；清一页下调一次，不要用它洗新违规。",
   "fingerprint": "文件|规则|该行声明文本",
-  "generatedAt": "2026-12-26T08:20:57.692Z",
-  "total": 426,
+  "generatedAt": "2026-12-26T09:02:06.358Z",
+  "total": 380,
   "metrics": {
     "inlineStyle": {
-      "files": 29,
-      "occurrences": 68
+      "files": 27,
+      "occurrences": 60
     },
     "tableTags": {
       "files": 0,
@@ -233,13 +233,6 @@
     "src/components/marketSMS/WholeSMSDialog.vue|scale-unlimited/declaration-strict-value|font-size: 16px;": 1,
     "src/components/marketSMS/WholeSMSDialog.vue|scale-unlimited/declaration-strict-value|margin-right: 50px;": 1,
     "src/components/marketSMS/WholeSMSDialog.vue|scale-unlimited/declaration-strict-value|margin-top: 6px;": 1,
-    "src/components/messageService/PassageWayDialog.vue|declaration-no-important|height: 134px!important;": 1,
-    "src/components/messageService/PassageWayDialog.vue|scale-unlimited/declaration-strict-value|<el-button @click=\"closeDialog\" style=\"margin-right:30px;padding: 10px 20px;\">取消</el-button>": 2,
-    "src/components/messageService/PassageWayDialog.vue|scale-unlimited/declaration-strict-value|<el-button type=\"primary\" style=\"margin-bottom:20px;padding: 10px 20px;\" @click=\"addOrUpdateSign\">确认</el-button>": 2,
-    "src/components/messageService/PassageWayDialog.vue|scale-unlimited/declaration-strict-value|border-radius: 10px;": 1,
-    "src/components/messageService/PassageWayDialog.vue|scale-unlimited/declaration-strict-value|color: #333333;": 1,
-    "src/components/messageService/PassageWayDialog.vue|scale-unlimited/declaration-strict-value|font-size: 16px;": 1,
-    "src/components/messageService/PassageWayDialog.vue|scale-unlimited/declaration-strict-value|margin-right: 50px;": 1,
     "src/components/messageService/ReceiveLog.vue|scale-unlimited/declaration-strict-value|background-color:  #0bb290;": 1,
     "src/components/messageService/ReceiveLog.vue|scale-unlimited/declaration-strict-value|color: #0bb290;": 1,
     "src/components/messageService/ReceiveLog.vue|scale-unlimited/declaration-strict-value|color: #ff5a5a;": 1,
@@ -356,34 +349,6 @@
     "src/pages/marketSMS/HistoryRecords.vue|scale-unlimited/declaration-strict-value|color: #5771de;": 1,
     "src/pages/marketSMS/HistoryRecords.vue|scale-unlimited/declaration-strict-value|color: #ff5a5a;": 1,
     "src/pages/marketSMS/HistoryRecords.vue|scale-unlimited/declaration-strict-value|margin-right: 10px;": 1,
-    "src/pages/messageService/ChannelDeploy.vue|scale-unlimited/declaration-strict-value|<el-breadcrumb separator=\"/\" style=\"margin-bottom: 20px;\">": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|<el-button type=\"primary\" @click=\"detelePassDialog\" style=\"padding: 10px 20px;\">确 定</el-button>": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|<el-switch style=\"margin-left:15px;width: 32px;height:16px;\" v-model=\"item.isActive\" :disabled=\"item.isActive === 0\" @change=\"getSwitchValue(item)\"></el-switch>": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|background-color: #fff;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|background: #ebf1f0;": 2,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|border-radius: 10px;": 3,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|color: #20232a;": 3,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|color: #333333;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|color: #777777;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|color: #999999;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|color: #a2a5ac;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|color: red;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|font-size: 12px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|font-size: 14px;": 3,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|font-size: 16px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|font-size: 18px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|font-size: 20px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-bottom: 30px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-bottom: 50px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-left: 20px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-right: 20px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-top: 10px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-top: 12px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-top: 14px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-top: 32px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|margin-top: 6px;": 2,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|padding: 10px 20px;": 1,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|padding: 10px;": 2,
-    "src/pages/messageService/PassagewayManage.vue|scale-unlimited/declaration-strict-value|padding: 14px;": 1
+    "src/pages/messageService/ChannelDeploy.vue|scale-unlimited/declaration-strict-value|<el-breadcrumb separator=\"/\" style=\"margin-bottom: 20px;\">": 1
   }
 }
