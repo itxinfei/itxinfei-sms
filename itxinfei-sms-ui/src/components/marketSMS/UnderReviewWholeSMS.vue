@@ -299,7 +299,7 @@ function getRecords () {
 <style lang="scss" scoped>
   .whole-SMS {
 
-    .search-actions {
+    :deep(.search-actions) {
       display: flex;
       gap: var(--space-4);
     }

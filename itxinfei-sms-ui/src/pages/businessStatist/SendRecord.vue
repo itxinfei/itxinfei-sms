@@ -5,7 +5,7 @@
     </div>
     <m-table :tableData="tableData" :columns="tableColumns" @pageChange="pageChange" :page="pageInfo" :stripe="true" layout="total, prev, pager, next, jumper">
       <template #name="{ row }">
-        <div class="name-color" style="height: 40px;line-height: 40px;">
+        <div class="record-status">
           <span class="name-color-success" v-if="row.status === 1">发送成功</span>
           <span class="name-color" v-else>发送失败</span>
         </div>
@@ -132,8 +132,9 @@ const formColumns = computed(() => {
       span: 7,
       labelWidth: '0',
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 0px;margin-right: 17px;', onClick: getList }, '搜索'),
+        // m-form 的 render 结果由子组件渲染，容器类需父组件用 :deep() 才能命中
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -246,24 +247,26 @@ function pageChange (pageInfoData: PageInfo) {
 
 <style lang="scss" scoped>
   .SendRecord {
+    .record-status {
+      display: flex;
+      align-items: center;
+      height: 40px;
+    }
+
     .name-color {
-      color: rgba(255,90,90,1);
+      color: var(--state-danger);
       font-weight: 700;
     }
 
     .name-color-success {
-      color: rgba(11,178,144,1);
+      color: var(--brand);
       font-weight: 700;
     }
-    :deep(.el-range-editor.is-active), :deep(.el-range-editor.is-active:hover) {
-      border-color: rgba(11,178,144,1);
-    }
 
-    :deep(.el-select .el-input.is-focus .el-input__inner) {
-      border-color: rgba(11,178,144,1);
-    }
-    :deep(.el-input.is-active .el-input__inner), :deep(.el-input__inner:focus) {
-      border-color: rgba(11,178,144,1);
+    // 搜索按钮区在 m-form 内渲染，必须穿透
+    :deep(.search-actions) {
+      display: flex;
+      gap: var(--space-4);
     }
 
   }

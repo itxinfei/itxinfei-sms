@@ -1,6 +1,6 @@
 <template>
   <div class="MarketSMSStatist">
-    <el-breadcrumb separator="/" style="margin-bottom: 20px;margin-left: 20px" v-if="route.query.type === '营销'">
+    <el-breadcrumb separator="/" class="page-breadcrumb" v-if="route.query.type === '营销'">
       <el-breadcrumb-item :to="{ path: '/MarketSMS' }">营销短信</el-breadcrumb-item>
       <el-breadcrumb-item>营销短信统计</el-breadcrumb-item>
     </el-breadcrumb>
@@ -18,7 +18,7 @@
         <span class="file">{{ row.fail }}</span>
       </template>
       <template #btn="{ row }">
-        <div style="height: 40px;">
+        <div class="btn-cell">
           <el-tooltip class="item" effect="dark" content="点击查看失败详情" placement="top">
             <el-button @click="goDetail(row)" type="text" class="btn-img" v-show="row.fail !== 0">
               <img src="@/assets/marketSMS/xiangqing.png" alt="" />
@@ -88,8 +88,9 @@ const formColumns = computed(() => {
       prop: 'btn',
       span: 6,
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+        // m-form 的 render 结果由子组件渲染，容器类需父组件用 :deep() 才能命中
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -175,38 +176,50 @@ function recordsFun (item: any) {
       getList()
     }
   })
-
 }
 </script>
 
 <style lang="scss" scoped>
   .MarketSMSStatist {
+    .page-breadcrumb {
+      margin-bottom: var(--space-5);
+      margin-left: var(--space-5);
+    }
     .total-info {
-      color: #5771de;
+      color: var(--text-title);
       font-weight: 700;
     }
     .success {
-      color: #0bb290;
+      color: var(--brand);
       font-weight: 700;
     }
     .file {
-      color: #ff5a5a;
+      color: var(--state-danger);
       font-weight: 700;
     }
     :deep(.el-table--border), :deep(.el-table--group) {
-      border: 1px solid #EBEEF5;
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
     }
+
+    // 搜索按钮区在 m-form 内渲染，必须穿透
+    :deep(.search-actions) {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .btn-cell {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      height: 40px;
+    }
+
     .btn-img {
       img {
         width: 24px;
         height: 24px;
-        margin-right: 10px;
       }
-    }
-    // 日期框hover颜色覆盖
-    :deep(.el-range-editor.is-active), :deep(.el-range-editor.is-active:hover) {
-      border-color: rgba(11,178,144,1);
     }
   }
 </style>

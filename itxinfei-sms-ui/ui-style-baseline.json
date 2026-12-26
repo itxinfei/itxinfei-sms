@@ -1,12 +1,12 @@
 {
   "note": "样式存量基线（7.7）。基线内放行，新增即失败；清一页下调一次，不要用它洗新违规。",
   "fingerprint": "文件|规则|该行声明文本",
-  "generatedAt": "2026-12-26T10:43:36.610Z",
-  "total": 158,
+  "generatedAt": "2026-12-26T10:49:36.817Z",
+  "total": 146,
   "metrics": {
     "inlineStyle": {
-      "files": 13,
-      "occurrences": 14
+      "files": 10,
+      "occurrences": 10
     },
     "tableTags": {
       "files": 0,
@@ -134,17 +134,6 @@
     "src/pages/Main.vue|scale-unlimited/declaration-strict-value|padding-bottom: 20px;": 1,
     "src/pages/Main.vue|scale-unlimited/declaration-strict-value|padding-right: 20px;": 1,
     "src/pages/Main.vue|scale-unlimited/declaration-strict-value|padding-top: 20px;": 1,
-    "src/pages/businessStatist/MarketSMSStatist.vue|scale-unlimited/declaration-strict-value|<el-breadcrumb separator=\"/\" style=\"margin-bottom: 20px;margin-left: 20px\" v-if=\"route.query.type === '营销'\">": 2,
-    "src/pages/businessStatist/MarketSMSStatist.vue|scale-unlimited/declaration-strict-value|border-radius: 10px;": 1,
-    "src/pages/businessStatist/MarketSMSStatist.vue|scale-unlimited/declaration-strict-value|color: #0bb290;": 1,
-    "src/pages/businessStatist/MarketSMSStatist.vue|scale-unlimited/declaration-strict-value|color: #5771de;": 1,
-    "src/pages/businessStatist/MarketSMSStatist.vue|scale-unlimited/declaration-strict-value|color: #ff5a5a;": 1,
-    "src/pages/businessStatist/MarketSMSStatist.vue|scale-unlimited/declaration-strict-value|margin-right: 10px;": 1,
-    "src/pages/businessStatist/SendingNum.vue|scale-unlimited/declaration-strict-value|border-radius: 10px;": 1,
-    "src/pages/businessStatist/SendingNum.vue|scale-unlimited/declaration-strict-value|color: #0bb290;": 1,
-    "src/pages/businessStatist/SendingNum.vue|scale-unlimited/declaration-strict-value|color: #5771de;": 1,
-    "src/pages/businessStatist/SendingNum.vue|scale-unlimited/declaration-strict-value|color: #ff5a5a;": 1,
-    "src/pages/businessStatist/SendingNum.vue|scale-unlimited/declaration-strict-value|margin-right: 10px;": 1,
     "src/pages/error/403.vue|scale-unlimited/declaration-strict-value|background: #f3f3f3;": 1,
     "src/pages/error/403.vue|scale-unlimited/declaration-strict-value|color: #00a854;": 1,
     "src/pages/error/403.vue|scale-unlimited/declaration-strict-value|color: #777;": 1,

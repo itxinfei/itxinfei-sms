@@ -226,7 +226,7 @@ function closeDialog () {
       }
     }
 
-    .search-actions {
+    :deep(.search-actions) {
       display: flex;
       gap: var(--space-4);
     }

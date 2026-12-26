@@ -253,7 +253,7 @@ function closeDialog () {
     height: 100%;
     // position: relative;
 
-    .search-actions {
+    :deep(.search-actions) {
       display: flex;
       gap: var(--space-4);
     }
