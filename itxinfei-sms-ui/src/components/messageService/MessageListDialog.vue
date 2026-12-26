@@ -3,9 +3,9 @@
     <el-dialog :title="title" v-model="dialogModel" :before-close="closeDialog" :close-on-click-modal="false" :show-close="true" width="660px" top="22vh">
       <m-form :formData="diaFormData" :columns="formColumns" ref="mformRef" />
       <template #footer>
-        <div style="text-align:center;">
-          <el-button @click="closeDialog" style="margin-right:30px;padding: 10px 20px;font-weight: 300;">取消</el-button>
-          <el-button type="primary" style="margin-bottom:20px;padding: 10px 20px;font-weight: 300;" @click="addOrUpdateSign">确认</el-button>
+        <div class="footer-btn">
+          <el-button @click="closeDialog" class="btn-sty">取消</el-button>
+          <el-button type="primary" class="btn-sty" @click="addOrUpdateSign">确认</el-button>
         </div>
       </template>
     </el-dialog>
@@ -119,36 +119,38 @@ function addOrUpdateSign () {
 <style lang="scss" scoped>
   .dialog-item {
     :deep(.el-dialog) {
-      border-radius: 10px;
-    }
-    :deep(.el-dialog__title) {
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
-      font-weight: 600;
-      text-align: left;
-      color: #333333;
-      line-height: 22px;
-    }
-    :deep(.el-textarea__inner) {
-      height: 134px!important;
-    }
-    :deep(.el-input__inner:focus) {
-      border-color: rgba(11,178,144,1);
-    }
-    :deep(.el-textarea__inner:focus) {
-      border-color: rgba(11,178,144,1);
+      border-radius: var(--radius-sm);
     }
 
-    // 弹框按钮样式迭代
-    // 朴素按钮样式迭代
-    // hover
-    :deep(.el-button:first-child:hover) {
-      color: rgba(11,178,144,1);
-      border-color: rgba(11,178,144,1);
+    :deep(.el-dialog__title) {
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      text-align: left;
+      color: var(--text-title);
+      line-height: 22px;
     }
-    :deep(.el-button:first-child:focus) {
-      color: rgba(11,178,144,1);
-      border-color: rgba(11,178,144,1);
+
+    // 文本域高度：组件内元素只能穿透改，去掉原先的 !important
+    :deep(.el-textarea__inner) {
+      height: 134px;
+    }
+
+    .footer-btn {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-5);
+
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
+
+      .btn-sty {
+        padding: var(--space-3) var(--space-5);
+        font-weight: 300;
+      }
     }
   }
 </style>
