@@ -1,6 +1,6 @@
 <template>
   <div class="ChannelDeploy">
-    <el-breadcrumb separator="/" style="margin-bottom: 20px;">
+    <el-breadcrumb separator="/" class="page-breadcrumb">
       <el-breadcrumb-item :to="{ path: '/messageService/PassagewayManage' }">通道管理</el-breadcrumb-item>
       <el-breadcrumb-item>通道配置</el-breadcrumb-item>
     </el-breadcrumb>
@@ -27,5 +27,8 @@ function getToggleTabs (index: number) {
   .ChannelDeploy {
     width: 100%;
     height: 100%;
+    .page-breadcrumb {
+      margin-bottom: var(--space-5);
+    }
   }
 </style>

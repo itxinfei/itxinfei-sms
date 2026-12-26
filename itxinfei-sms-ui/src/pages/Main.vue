@@ -1,26 +1,9 @@
 <template>
   <div class="layout">
-		<SiderBar :menuList="mainStore.menuList" :isCollapse="mainStore.isCollapse">
-			<template #logo>
-				<!-- <img :src="isCollapse ? require() : require()" alt="" /> -->
-			</template>
-		</SiderBar>
+		<SiderBar :menuList="mainStore.menuList" :isCollapse="mainStore.isCollapse" />
 		<div class="layout-right">
-			<!-- <HeaderBar @toggleClick='toggleClick'>
-				<div class="bar">
-					<el-dropdown>
-						<span class="el-dropdown-link">
-							欢迎您，{{ sysInfoName }} <i class="el-icon-arrow-down el-icon--right"></i>
-						</span>
-						<el-dropdown-menu #dropdown class="dropdown">
-							<el-dropdown-item @click="logout">退出</el-dropdown-item>
-							<el-dropdown-item @click="showModifyPass">修改密码</el-dropdown-item>
-						</el-dropdown-menu>
-					</el-dropdown>
-				</div>
-			</HeaderBar> -->
+			<!-- 路由区尺寸随窗口与侧栏折叠态动态计算，无法静态化，保留绑定 -->
 			<div class="main-router" :style="routeStyle" v-loading="mainStore.loading" element-loading-spinner="el-icon-loading" element-loading-text="拼命加载中" element-loading-background="rgba(255, 255, 255, 0.7)">
-				<!-- <BreadcrumBar :breadcrumbList='breadcrumbList' /> -->
 				<transition name="fade-transform" mode="out-in">
 					<router-view class="router"></router-view>
 				</transition>
@@ -36,24 +19,19 @@ import { useMainStore } from '@/store'
 
 const mainStore = useMainStore()
 
-// 侧栏宽度随 windowSize 自适应（原 computed routeStyle）
+// 布局尺寸魔数：56 = 顶栏高度，200 / 54 = 侧栏展开 / 折叠后的宽度
+const HEADER_HEIGHT = 56
+const SIDER_EXPANDED = 200
+const SIDER_COLLAPSED = 54
+
+// 路由区尺寸随窗口与侧栏折叠态自适应
 const routeStyle = computed(() => {
   const { height, width } = mainStore.windowSize || {}
   return {
-    height: height ? height - 56 + 'px' : '100%',
-    width: width ? (mainStore.isCollapse ? width - 54 + 'px' : width - 200 + 'px') : '100%'
+    height: height ? height - HEADER_HEIGHT + 'px' : '100%',
+    width: width ? (mainStore.isCollapse ? width - SIDER_COLLAPSED + 'px' : width - SIDER_EXPANDED + 'px') : '100%'
   }
 })
-
-// 原 methods.toggleClick：侧栏折叠开关（HeaderBar 注释掉了，保留逻辑备用）
-function toggleClick () {
-  mainStore.setIsCollapse(!mainStore.isCollapse)
-}
-
-// eslint-disable-next-line @typescript-eslint/no-empty-function
-function logout () {}
-// eslint-disable-next-line @typescript-eslint/no-empty-function
-function showModifyPass () {}
 </script>
 
 <style lang="scss" scoped>
@@ -64,26 +42,13 @@ function showModifyPass () {}
 			overflow: auto;
 			width: 100%;
 			min-width: 1200px;
-			.bar {
-				display: flex;
-				align-items: center;
-			}
-			.el-dropdown-link {
-				color: #fff;
-			}
 		}
 		.main-router {
-			// padding: 10px;
-			padding-top: 20px;
-			padding-right: 20px;
-			padding-bottom: 20px;
-			border-radius: 5px;
+			padding: var(--space-5);
+			border-radius: var(--radius-sm);
 			box-sizing: border-box;
 			transition: all 0.5s;
-			// overflow: auto;
-			background-color: #f5f5f5;
-			// 处理一些分页数据不够不能统一展示问题
-			// position: relative;
+			background-color: var(--surface-page);
 		}
 	}
 </style>
