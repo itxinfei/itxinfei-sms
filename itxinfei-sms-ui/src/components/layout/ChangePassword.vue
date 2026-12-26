@@ -3,15 +3,15 @@
     <el-dialog :title="title" v-model="dialogModel" :before-close="closeDialog" :close-on-click-modal="false" :show-close="true" width="660px" top="22vh" :modal-append-to-body="false" class="dia-changpass">
       <m-form :formData="formData" :columns="formColumns" ref="mformRef" />
       <template #footer>
-        <div style="text-align:center;">
-          <el-button @click="closeDialog" style="margin-right:30px;padding: 10px 20px;">取消</el-button>
-          <el-button type="primary" style="margin-bottom:20px;padding: 10px 20px;" @click="updatePassWord">确认</el-button>
+        <div class="footer-btn">
+          <el-button @click="closeDialog" class="btn-sty">取消</el-button>
+          <el-button type="primary" class="btn-sty" @click="updatePassWord">确认</el-button>
         </div>
       </template>
     </el-dialog>
     <!-- 修改成功弹框 -->
     <ChangePassSuccInfo title="" :dialogChangeShow="dialogChangeShow" @closeChangeDialog="closeChangeDialog" class="edit-success">
-      <span style="font-size: 20px;color: #333333;font-weight: 400;">{{ changeSuccContent }}</span>
+      <span class="succ-text">{{ changeSuccContent }}</span>
     </ChangePassSuccInfo>
   </div>
 </template>
@@ -94,7 +94,7 @@ const formColumns = computed(() => [
   },
   {
     label: '确认密码：',
-    prop: '确认密码',
+    prop: 'confirmNewPaw',
     span: 22,
     el: 'input',
     type: 'password',
@@ -147,54 +147,42 @@ function updatePassWord () {
 <style lang="scss" scoped>
   .ChangePassword {
     :deep(.el-dialog) {
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
     :deep(.el-dialog__title) {
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
       font-weight: 600;
       text-align: left;
-      color: #333333;
+      color: var(--text-title);
       line-height: 22px;
     }
+
+    // 文本域高度：组件内元素只能穿透改，去掉原先的 !important
     :deep(.el-textarea__inner) {
-      height: 134px!important;
-    }
-    :deep(.el-input__inner:focus) {
-      border-color: rgba(11,178,144,1);
-    }
-    :deep(.el-textarea__inner:focus) {
-      border-color: rgba(11,178,144,1);
+      height: 134px;
     }
 
-    :deep(.el-radio-group) {
-      width: 100%;
-    }
-    // 单选框部分
-    :deep(.el-radio__input.is-checked .el-radio__inner) {
-      border-color: rgba(11,178,144,1);
-      background: rgba(11,178,144,1);
-    }
-    :deep(.el-radio__input.is-checked+.el-radio__label) {
-      color: rgba(11,178,144,1);
-    }
+    .footer-btn {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-5);
 
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
 
-
-    .dia-changpass {
-      // 弹框按钮样式迭代
-      // 朴素按钮样式迭代
-      // hover
-      :deep(.el-button:first-child:hover) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-      :deep(.el-button:first-child:focus) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
+      .btn-sty {
+        padding: var(--space-3) var(--space-5);
       }
     }
 
-
+    .succ-text {
+      font-size: var(--font-xl);
+      color: var(--text-title);
+      font-weight: 400;
+    }
   }
 </style>

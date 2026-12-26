@@ -1,8 +1,8 @@
 <template>
-  <el-breadcrumb separator="/" style="margin-bottom:10px">
+  <el-breadcrumb separator="/" class="breadcrumb-bar">
     <transition-group name="breadcrumb">
       <el-breadcrumb-item :to="main.path" :key="main.title">
-        <i class="i-icon menuicon iconfont" style="font-size:14px;" :class="main.icon"></i> {{main.title}}
+        <i class="i-icon menuicon iconfont" :class="main.icon"></i> {{main.title}}
       </el-breadcrumb-item>
       <el-breadcrumb-item :to="getRoute(obj)" v-for="obj in breadcrumbList" :key="obj.id">
         <i class='menuicon iconfont' :class="obj.icon"></i> {{obj.title}}
@@ -34,8 +34,13 @@ function getRoute (route: any) {
 </script>
 
 <style lang="scss" scoped>
+  .breadcrumb-bar {
+    margin-bottom: var(--space-3);
+  }
+
   .i-icon {
-    width: 16px!important;
-    height: 16px!important;
+    width: var(--space-4);
+    height: var(--space-4);
+    font-size: var(--font-base);
   }
 </style>
