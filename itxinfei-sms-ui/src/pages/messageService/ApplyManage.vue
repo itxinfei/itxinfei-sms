@@ -3,8 +3,8 @@
     <div class="search">
       <m-form :formData="formData" :columns="formColumns" />
     </div>
-    <div class="">
-      <el-button type="primary" @click="addApply('add')" style="margin-left: 0px;">
+    <div>
+      <el-button type="primary" @click="addApply('add')">
         <el-icon class="icon-sign"><CirclePlus /></el-icon>
         添加应用
       </el-button>
@@ -16,7 +16,7 @@
             <span>{{ item.name }}</span>
             <el-tooltip class="item" effect="dark" content="点击切换通道状态" placement="top">
               <!-- :disabled="item.needAuth === 1" -->
-              <el-switch style="margin-left:15px;width: 32px;height:16px;" v-model="item.isActive" @change="getSwitchValue(item)"></el-switch>
+              <el-switch class="switch-status" v-model="item.isActive" @change="getSwitchValue(item)"></el-switch>
             </el-tooltip>
             <el-tooltip class="item" effect="dark" content="点击修改应用" placement="top">
               <img class="img-edit" src="@/assets/messageService/edit.png" alt="" @click="addApply('edit', item)" />
@@ -62,11 +62,11 @@
     <ApplyDialog :title="applyTitle" :dialogShow="dialogShow" @closeDialog="closeDialog" :dialogData="sendApplyDiaData" />
     <!-- 删除动作 -->
     <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-apply">
-      <span class="diaLog-span" style="text-align:center;">确认删除?</span>
+      <span class="diaLog-span">确认删除?</span>
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-          <el-button type="primary" @click="deteleApplyDialog" style="padding: 10px 20px;">确 定</el-button>
+          <el-button type="primary" @click="deteleApplyDialog" class="btn-sty">确 定</el-button>
         </span>
       </template>
     </el-dialog>
@@ -107,8 +107,8 @@ const formColumns = computed(() => {
       prop: 'btn',
       span: 6,
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -209,50 +209,53 @@ function deteleApplyDialog () {
     width: 100%;
     height: 100%;
     position: relative;
-    // min-width: 1000px;
-    // min-height: 800px;
+
+    .search-actions {
+      display: flex;
+      gap: var(--space-4);
+    }
+
     .data-list {
-      // width: 100%;
-      // height: 100%;
-      // margin-top: 20px;
-      margin-top: 6px;
+      margin-top: var(--space-2);
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
       justify-content: space-between;
+
       .box-card {
         width: 24.3%;
-        margin-top: 14px;
-        border-radius: 10px;
-        // min-width: 400px;
+        margin-top: var(--space-4);
+        border-radius: var(--radius-md);
+        // 卡片内边距由 Element Plus 变量控制，不写 :deep()
+        --el-card-padding: 0;
+
         .card {
           width: 100%;
-          // margin-top: 20px;
           height: 172px;
-          background-color: #fff;
-          border-radius: 10px;
+          background-color: var(--surface-card);
+          border-radius: var(--radius-md);
+
           .card-title {
-            span {
-              margin-left: 20px;
-              font-size: 18px;
-              font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
-              font-weight: 700;
-              text-align: left;
-              color: #20232a;
-              line-height: 25px;
-            }
             position: relative;
             width: 100%;
             height: 40px;
             line-height: 40px;
-            margin-top: 10px;
-            .title-logo {
-              width: 70px;
-              height: 33px;
-              vertical-align: middle;
-              margin-left: 30px;
+            margin-top: var(--space-3);
 
+            span {
+              margin-left: var(--space-5);
+              font-size: var(--font-lg);
+              font-family: var(--font-sans);
+              font-weight: 700;
+              text-align: left;
+              color: var(--text-title);
+              line-height: 25px;
             }
+
+            .switch-status {
+              margin-left: var(--space-4);
+            }
+
             .img-edit {
               cursor: pointer;
               position: absolute;
@@ -277,52 +280,55 @@ function deteleApplyDialog () {
               vertical-align: middle;
             }
           }
+
           .card-content {
             width: 100%;
-            margin-left: 20px;
-            margin-top: 12px;
+            margin-left: var(--space-5);
+            margin-top: var(--space-3);
+
             p {
               margin: 0;
-              margin-top: 6px;
+              margin-top: var(--space-2);
+
               .name-label {
                 display: inline-block;
                 width: 80px;
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #777777;
+                color: var(--text-body);
                 line-height: 20px;
               }
+
               .name-label-span {
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #20232a;
+                color: var(--text-title);
                 line-height: 20px;
               }
+
               .name-date {
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #a2a5ac;
+                color: var(--text-caption);
                 line-height: 20px;
               }
             }
           }
-          // &.active {
-          //   background: #ebf1f0;
-          // }
         }
       }
+
       @media (max-width:1720px) {
         .box-card {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
@@ -331,7 +337,7 @@ function deteleApplyDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
@@ -340,101 +346,87 @@ function deteleApplyDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
+
       .pick {
         width: 24.3%;
         overflow: hidden;
       }
-      .active {
-        background: #ebf1f0;
-        .card {
-          background: #ebf1f0;
-        }
-      }
     }
+
     .data-list:after{
       content: '';
       width: 24.3%;
     }
+
     // no-data
     .no-data {
-      // margin-top: 100px;
       width: 100%;
       height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
+
       div {
         img {
           display: block;
           width: 200px;
           height: 168px;
-          border: 1px dashed #ccc;
+          border: 1px dashed var(--line-strong);
         }
+
         p {
           margin: 0;
-          margin-top: 32px;
-          font-size: 16px;
-          font-family: SourceHanSansCN, SourceHanSansCN-Normal;
-          font-weight: Normal;
+          margin-top: var(--space-6);
+          font-size: var(--font-lg);
+          font-family: var(--font-sans);
+          font-weight: 400;
           text-align: center;
-          color: #20232a;
+          color: var(--text-title);
           line-height: 24px;
         }
       }
     }
 
     .paging {
-      // position: absolute;
-      margin-top: 40px;
-      margin-bottom: 50px;
+      margin-top: var(--space-6);
+      margin-bottom: var(--space-6);
       text-align: right;
-      // bottom: -220px;
-      // margin-top: 20px;
       right: 20px;
     }
 
     :deep(.el-dialog) {
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
 
     .dia-apply {
-      // 弹框按钮样式迭代
-      // 朴素按钮样式迭代
-      // hover
-      :deep(.el-button:first-child:hover) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-      :deep(.el-button:first-child:focus) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
 
       .diaLog-span {
         display: block;
         width: 100%;
-        font-size: 20px;
-        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+        font-size: var(--font-xl);
+        font-family: var(--font-sans);
         font-weight: 600;
         text-align: center;
-        color: #333333;
+        color: var(--text-title);
         line-height: 28px;
       }
+
       .dialog-footer {
         .btn-sty {
-          margin-right: 20px;
-          margin-bottom: 30px;
-          padding: 10px 20px;
+          margin-right: var(--space-5);
+          margin-bottom: var(--space-6);
+          padding: var(--space-3) var(--space-5);
         }
       }
-    }
-
-    :deep(.el-card__body) {
-      padding: 0px;
     }
   }
 </style>

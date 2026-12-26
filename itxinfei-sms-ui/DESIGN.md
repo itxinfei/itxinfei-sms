@@ -58,6 +58,7 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 - **批 sms-ui-1（2026-12-26）**：token 层激活——`tokens.css` 从 `src/tokens.css` 迁入 `src/styles/` 并由 `index.scss` 引入，品牌值按本文件定档；`lib-bridge.css` 的主色阶改为由 `--brand` 派生。同批清 `systemManage/BlacklistManage.vue` + `components/systemManage/BlacklistManageDialog.vue` 一屏（内联 style 改 class、裸值改 var()、删 !important、删 Element Plus 已能用变量表达的 `:deep()`）。
 - **批 sms-ui-2（2026-12-26）**：清「模板管理」一屏（`pages/messageService/TemplateManage.vue` + `components/messageService/TemplateDialog.vue`）：卡片网格、空态、分页、删除弹窗与表单弹窗全部 token 化；卡片内边距改用 `--el-card-padding`、按钮配色改用 `--el-button-*` 变量；删掉失效的 `.el-button-primary`（紫底）死样式与冗余 checkbox/radio 穿透。基线 620→522，audit 得分 39→46。
 - **批 sms-ui-3（2026-12-26）**：清「签名管理」一屏（`pages/messageService/SignManage.vue` + `components/messageService/MessageListDialog.vue`）：与模板页同构的卡片/空态/分页/弹窗全部 token 化；删 `.el-button-primary` 死样式、checkbox 悬停穿透、`:deep(.el-card__body)`，文本域高度去掉 `!important`。基线 522→472，audit 得分 46→49。存量其余页面按「一次一屏」继续。
+- **批 sms-ui-4（2026-12-26）**：清「申请管理」一屏（`pages/messageService/ApplyManage.vue` + `components/messageService/ApplyDialog.vue`）：删空 class 与内联 margin、switch 改 class、卡片网格与查询区改 flex gap、`--el-card-padding:0`、按钮配色改用 `--el-button-*` 变量、媒体查询与空态/分页 token 化；删 `.title-logo` / `.active` 死样式与 `:deep(.el-card__body)`，文本域高度去掉 `!important`。基线 472→426，audit 得分 49→52。
 
 ## 待收敛项（改动时顺手做，不单独立项）
 
