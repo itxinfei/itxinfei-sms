@@ -17,41 +17,41 @@
           </el-radio-group>
         </template>
         <template #fileUpdate v-if="formData.value === 0">
-          <UploadBtn :disabled="fileName.length >= 1" type="primary" style="margin-left: 15px;vertical-align: middle;" :fileSuffix="fileSuffixXls" maxSize="10" icon="iconfont icon-wenjian" @success="wholeSMSSuccess" updateType="营销">选择文件</UploadBtn>
+          <UploadBtn :disabled="fileName.length >= 1" type="primary" class="upload-btn" :fileSuffix="fileSuffixXls" maxSize="10" icon="iconfont icon-wenjian" @success="wholeSMSSuccess" updateType="营销">选择文件</UploadBtn>
           <div class="change-position">
             <el-button type="text" class="btn-style" @click="downLoadFile">下载模板</el-button>
             <span>（仅支持Excel文件，小于2M）</span>
           </div>
           <!-- 展示上传文件名部分 -->
-          <div style="margin-top: 6px;margin-left: 15px;">
-            <p v-for="(item, index) in fileName" :key="index" style="color: #20232a;">
+          <div class="file-list">
+            <p class="file-item" v-for="(item, index) in fileName" :key="index">
               <span>{{ item.name }}</span>（<span>{{ item.size }}</span>）
-              <el-button @click="deleteUpdateFiles(item, index)" type="text" style="margin-left: 20px;color: rgba(255,90,90,1);">删除</el-button>
-              <el-button v-if="item.errormsgs.length > 0" @click="detailsUpdateFiles(index)" type="text" style="margin-left: 20px;color: #0bb290;">失败详情</el-button>
+              <el-button @click="deleteUpdateFiles(item, index)" type="text" class="file-delete">删除</el-button>
+              <el-button v-if="item.errormsgs.length > 0" @click="detailsUpdateFiles(index)" type="text" class="file-detail">失败详情</el-button>
             </p>
           </div>
         </template>
       </m-form>
       <template #footer>
-        <div style="text-align:center;">
-          <el-button @click="closeDialog" style="margin-right:30px;padding: 10px 20px;">取消</el-button>
-          <el-button type="primary" style="margin-bottom:20px;padding: 10px 20px;" @click="addOrUpdateSign">确认</el-button>
+        <div class="footer-btn">
+          <el-button @click="closeDialog" class="btn-sty">取消</el-button>
+          <el-button type="primary" class="btn-sty" @click="addOrUpdateSign">确认</el-button>
         </div>
       </template>
     </el-dialog>
     <el-dialog title="失败详情" v-model="centerDialogVisible" width="435px" center :show-close="true" top="32vh" class="dia-fail-black">
       <div class="over-info">
         <div class="fail-content">
-          <h3 style="color: #ff5a5a;text-align: center;">导入失败，格式错误!</h3>
+          <h3 class="fail-title">导入失败，格式错误!</h3>
           <p>
             <span>{{fileName.length > 0 && fileName[this.failIndex]?.errormsgs?.join(',')}}</span>
           </p>
         </div>
       </div>
       <template #footer>
-        <span class="dialog-footer">
-          <el-button type="primary" @click="centerDialogVisible = false" style="padding: 10px 20px;">确 定</el-button>
-        </span>
+        <div class="footer-btn">
+          <el-button type="primary" @click="centerDialogVisible = false" class="btn-sty">确 定</el-button>
+        </div>
       </template>
     </el-dialog>
   </div>
@@ -245,14 +245,15 @@ function wholeSMSSuccess (data: any) {
     mobiles: data.mobiles,
     errormsgs: data.errormsgs
   })
+  // ElMessageBox 渲染到 body，拿不到组件 scoped 属性，只能用内联样式（值统一走 token）
   const vnode = (
-    h('div', { style: 'border-radius: 10px;' }, [
-      h('h1', { style: 'text-align:center;font-size: 20px;' }, '导入完毕！'),
-      h('p', { style: 'text-align:center;margin-bottom: 17px;' }, [
-        h('span', { style: 'color: #333333;font-size: 16px;font-weight: 500;' }, '成功导入'),
-        h('span', { style: 'color: #0bb290;font-weight: 700;font-size: 16px;' }, `${data.count - data.fail}`),
-        h('span', ''), h('span', { style: 'color: #333333;font-size: 16px;font-weight: 500;' }, '失败'),
-        h('span', { style: 'color:red;font-weight: 700;font-size: 16px;' }, `${data.fail}`)
+    h('div', { style: 'border-radius: var(--radius-md);' }, [
+      h('h1', { style: 'text-align:center;font-size: var(--font-xl);' }, '导入完毕！'),
+      h('p', { style: 'text-align:center;margin-bottom: var(--space-4);' }, [
+        h('span', { style: 'color: var(--text-title);font-size: var(--font-lg);font-weight: 500;' }, '成功导入'),
+        h('span', { style: 'color: var(--brand);font-weight: 700;font-size: var(--font-lg);' }, `${data.count - data.fail}`),
+        h('span', ''), h('span', { style: 'color: var(--text-title);font-size: var(--font-lg);font-weight: 500;' }, '失败'),
+        h('span', { style: 'color: var(--state-danger);font-weight: 700;font-size: var(--font-lg);' }, `${data.fail}`)
       ])
     ])
   )
@@ -439,103 +440,108 @@ function detailsUpdateFiles (index: number) {
   .WholeSMSDialog {
 
     :deep(.el-dialog) {
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
     :deep(.el-dialog__title) {
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
       font-weight: 600;
       text-align: left;
-      color: #333333;
+      color: var(--text-title);
       line-height: 22px;
     }
+
+    // 文本域高度：组件内元素只能穿透改，去掉原先的 !important
     :deep(.el-textarea__inner) {
-      height: 134px!important;
-    }
-    :deep(.el-input__inner:focus) {
-      border-color: rgba(11,178,144,1);
-    }
-    :deep(.el-textarea__inner:focus) {
-      border-color: rgba(11,178,144,1);
+      height: 134px;
     }
 
     :deep(.el-radio-group) {
       width: 100%;
     }
-    // 单选框部分
-    :deep(.el-radio__input.is-checked) .el-radio__inner {
-      border-color: rgba(11,178,144,1);
-      background: rgba(11,178,144,1);
-    }
-    :deep(.el-radio__input.is-checked) + .el-radio__label {
-      color: rgba(11,178,144,1);
-    }
-
-    :deep(.el-radio__inner:hover) {
-      border-color: rgba(11,178,144,1);
-    }
     :deep(.el-radio) {
-      margin-right: 50px;
-    }
-
-    .render-style {
-      img {
-        width: 18px;
-        height: 18px;
-      }
+      margin-right: var(--space-6);
     }
 
     // 设置短信模板样式
     .wordText {
-      font-size: 14px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
+      font-size: var(--font-base);
+      font-family: var(--font-sans);
       font-weight: 400;
       text-align: left;
-      color: #bac0cd;
+      color: var(--text-caption);
       line-height: 20px;
       p {
         margin: 0;
-        margin-top: 6px;
+        margin-top: var(--space-1);
       }
     }
+
+    .upload-btn {
+      margin-left: var(--space-4);
+      vertical-align: middle;
+    }
+
+    // 已上传文件列表
+    .file-list {
+      margin-top: var(--space-1);
+      margin-left: var(--space-4);
+    }
+    .file-item {
+      color: var(--text-title);
+    }
+    .file-delete {
+      margin-left: var(--space-5);
+      color: var(--state-danger);
+    }
+    .file-detail {
+      margin-left: var(--space-5);
+      color: var(--brand);
+    }
+
     // 改变下载模板位置
     .change-position {
       position: absolute;
       right: 0;
       display: inline-block;
       .btn-style {
-        font-size: 14px;
-        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
+        font-size: var(--font-base);
+        font-family: var(--font-sans);
         font-weight: 400;
         text-align: left;
-        color: #0bb290;
+        color: var(--brand);
         line-height: 20px;
       }
       span {
-        font-size: 14px;
-        font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Regular;
+        font-size: var(--font-base);
+        font-family: var(--font-sans);
         font-weight: 400;
         text-align: left;
-        color: #bac0cd;
+        color: var(--text-caption);
         line-height: 20px;
       }
     }
 
+    .footer-btn {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-5);
 
-    // 弹框按钮样式迭代
-    // 朴素按钮样式迭代
-    // hover
-    :deep(.el-button:first-child:hover) {
-      color: rgba(11,178,144,1);
-      // border-color: rgba(11,178,144,1);
-      border-color: none;
-    }
-    :deep(.el-button:first-child:focus) {
-      color: rgba(11,178,144,1);
-      // border-color: rgba(11,178,144,1);
-      border-color: none;
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
+
+      .btn-sty {
+        padding: var(--space-3) var(--space-5);
+      }
     }
 
+    .fail-title {
+      color: var(--state-danger);
+      text-align: center;
+    }
 
     .dia-fail-black {
       .over-info {
@@ -543,21 +549,19 @@ function detailsUpdateFiles (index: number) {
         height: 200px;
         overflow: auto;
         z-index: 1;
-        .fail-content {
-        }
       }
       .over-info::-webkit-scrollbar {
         width: 5px;
         height: 1px;
       }
       .over-info::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        background-color: #ccc;
+        border-radius: var(--radius-sm);
+        background-color: var(--line-strong);
       }
       .over-info::-webkit-scrollbar-track {
-        box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
-        background: #ededed;
-        border-radius: 10px;
+        box-shadow: var(--shadow-card);
+        background: var(--fill-hover);
+        border-radius: var(--radius-sm);
       }
     }
   }
