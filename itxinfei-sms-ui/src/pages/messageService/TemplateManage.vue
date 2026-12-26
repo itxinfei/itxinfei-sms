@@ -4,7 +4,7 @@
       <m-form :formData="formData" :columns="formColumns"></m-form>
     </div>
     <div class="list">
-      <el-button type="primary" style="margin-left: 0px;margin-right: 26px;" @click="addTemplate('add')">
+      <el-button type="primary" @click="addTemplate('add')">
         <el-icon class="icon-sign"><CirclePlus /></el-icon>
         添加模板
       </el-button>
@@ -63,11 +63,11 @@
     <TemplateDialog :dialogShow="dialogShow" @closeDialog="closeDialog" :title="TemTitle" :diaFormData="templateFormData" />
     <!-- 删除动作 -->
     <el-dialog v-model="centerDialogVisible" width="322px" center :show-close="false" top="22vh" class="dia-tem">
-      <span class="diaLog-span" style="text-align:center;">确认删除?</span>
+      <span class="diaLog-span">确认删除?</span>
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="centerDialogVisible = false" class="btn-sty">取 消</el-button>
-          <el-button type="primary" @click="deteleSignDialog" style="padding: 10px 20px;">确 定</el-button>
+          <el-button type="primary" @click="deteleSignDialog" class="btn-sty">确 定</el-button>
         </span>
       </template>
     </el-dialog>
@@ -116,8 +116,8 @@ const formColumns = computed(() => {
       span: 6,
       prop: 'btn',
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 17px;', onClick: getList }, '搜索'),
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -228,100 +228,114 @@ function deteleSignDialog () {
     width: 100%;
     height: 100%;
     position: relative;
+
     .list {
+      display: flex;
+      gap: var(--space-5);
+
       .icon-sign {
-        margin-right: 6px;
-        :deep(.el-button--small), :deep(.el-button--small.is-round) {
-          padding: 8px 20px!important;
-        }
+        margin-right: var(--space-2);
       }
     }
+
+    .search-actions {
+      display: flex;
+      gap: var(--space-4);
+    }
+
     .data-list {
-      // width: 100%;
-      // height: 100%;
-      // margin-top: 20px;
-      margin-top: 6px;
+      margin-top: var(--space-2);
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
       justify-content: space-between;
+
       .box-card {
         width: 24.3%;
-        margin-top: 14px;
-        border-radius: 10px;
-        // min-width: 400px;
+        margin-top: var(--space-4);
+        border-radius: var(--radius-md);
+        // 卡片内边距由 Element Plus 变量控制，不写 :deep()
+        --el-card-padding: 0;
+
         .card {
           width: 100%;
-          // margin-top: 20px;
           height: 160px;
-          background-color: #fff;
-          border-radius: 10px;
+          background-color: var(--surface-card);
+          border-radius: var(--radius-md);
+
           .checkbox-style {
-            margin-top: 10px;
-            margin-left: 10px;
-            :deep(.el-checkbox__input.is-checked .el-checkbox__inner), :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
-              background-color: #0bb290;
-              border-color: #0bb290;
-            }
+            margin-top: var(--space-3);
+            margin-left: var(--space-3);
           }
+
           .card-word {
-            margin-left: 20px;
-            // text-align: center;
+            margin-left: var(--space-5);
             position: relative;
+
             .word-text {
-              font-size: 18px;
-              font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Medium;
+              display: block;
+              max-width: calc(100% - 96px);
+              overflow: hidden;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+              font-size: var(--font-lg);
+              font-family: var(--font-sans);
               font-weight: 700;
               text-align: left;
-              color: #20232a;
+              color: var(--text-title);
               line-height: 25px;
-              margin-right: 80px;
             }
+
             .card-img {
               cursor: pointer;
               display: inline-block;
               text-align: right;
+
               img {
                 width: 18px;
                 height: 18px;
                 vertical-align: middle;
               }
             }
+
             .edit {
               position: absolute;
               right: 40px;
             }
+
             .juli {
-              // margin-left: 15px;
               position: absolute;
               right: 14px;
             }
           }
+
           .name-date {
-            // margin-left: 70px;
-            margin-left: 20px;
-            margin-top: 18px;
+            margin-left: var(--space-5);
+            margin-top: var(--space-4);
+
             p {
               margin: 0;
-              margin-top: 6px;
+              margin-top: var(--space-2);
+
               .name-label {
-                font-size: 14px;
-                font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Light;
+                font-size: var(--font-base);
+                font-family: var(--font-sans);
                 font-weight: 300;
                 text-align: left;
-                color: #777777;
+                color: var(--text-body);
                 line-height: 20px;
               }
             }
           }
         }
       }
+
       @media (max-width:1630px) {
         .box-card {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
@@ -330,7 +344,7 @@ function deteleSignDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
@@ -339,132 +353,97 @@ function deteleSignDialog () {
           float: left;
           width: 32.6%;
           box-sizing: border-box;
-          padding: 10px;
+          padding: var(--space-3);
           min-width: 150px;
         }
       }
+
       .pick {
         width: 24.3%;
         overflow: hidden;
       }
     }
+
     .data-list:after{
       content: '';
       width: 24.3%;
     }
+
     // no-data
     .no-data {
-      // margin-top: 100px;
       width: 100%;
       height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
+
       div {
         img {
           display: block;
           width: 200px;
           height: 168px;
-          border: 1px dashed #ccc;
+          border: 1px dashed var(--line-strong);
         }
+
         p {
           margin: 0;
-          margin-top: 32px;
-          font-size: 16px;
-          font-family: SourceHanSansCN, SourceHanSansCN-Normal;
-          font-weight: Normal;
+          margin-top: var(--space-6);
+          font-size: var(--font-lg);
+          font-family: var(--font-sans);
+          font-weight: 400;
           text-align: center;
-          color: #20232a;
+          color: var(--text-title);
           line-height: 24px;
         }
       }
     }
+
     .paging {
-      // position: absolute;
-      margin-top: 40px;
-      margin-bottom: 50px;
+      margin-top: var(--space-6);
+      margin-bottom: var(--space-6);
       text-align: right;
-      // bottom: -60px;
       right: 20px;
     }
 
-    // js内部面板样式
-    .dia-htitle {
-      width: 100px;
-      height: 28px;
-      font-size: 20px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
-      font-weight: 600;
-      text-align: left;
-      color: #333333;
-      line-height: 28px;
-    }
     :deep(.el-dialog) {
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
+
     .diaLog-span {
       display: block;
       width: 100%;
-      font-size: 20px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+      font-size: var(--font-xl);
+      font-family: var(--font-sans);
       font-weight: 600;
       text-align: center;
-      color: #333333;
+      color: var(--text-title);
       line-height: 28px;
     }
+
     .dialog-footer {
       .btn-sty {
-        margin-right: 20px;
-        margin-bottom: 30px;
-        padding: 10px 20px;
+        margin-right: var(--space-5);
+        margin-bottom: var(--space-6);
+        padding: var(--space-3) var(--space-5);
       }
     }
 
-    // 按钮样式修改
-    .el-button-primary {
-      color: rgba(11,178,144,1);
-      background-color: #8B83D2;
-      border-color: #8B83D2;
+    // 批量删除：白底品牌边，用 Element Plus 按钮变量，不写 :deep()
+    .delete.el-button {
+      --el-button-bg-color: var(--surface-card);
+      --el-button-text-color: var(--brand);
+      --el-button-border-color: var(--line-strong);
+      --el-button-hover-bg-color: var(--surface-card);
+      --el-button-hover-text-color: var(--brand-hover);
+      --el-button-hover-border-color: var(--brand);
     }
-    .el-button-primary:hover {
-      background-color: #0ABBF9;
-      border-color: #0ABBF9;
-    }
-    .el-button-primary:focus {
-      background-color: #0ABBF9;
-      border-color: #0ABBF9;
-    }
-    .delete {
-      :deep(.el-button) {
-        background: #FFF;
-        border: 1px solid #DCDFE6;
-        color: rgba(11,178,144,1);
-      }
-    }
-
-    :deep(.el-checkbox__inner:hover) {
-      border-color: rgba(11,178,144,1);
-    }
-
-
 
     .dia-tem {
-      // 弹框按钮样式迭代
-      // 朴素按钮样式迭代
-      // hover
-      :deep(.el-button:first-child:hover) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-      :deep(.el-button:first-child:focus) {
-        color: rgba(11,178,144,1);
-        border-color: rgba(11,178,144,1);
-      }
-    }
-
-
-    :deep(.el-card__body) {
-      padding: 0px;
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
     }
   }
 </style>

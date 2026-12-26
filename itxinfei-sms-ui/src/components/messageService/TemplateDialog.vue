@@ -3,9 +3,9 @@
     <el-dialog :title="title" v-model="dialogModel" :before-close="closeDialog" :close-on-click-modal="false" :show-close="true" width="660px" top="22vh">
       <m-form :formData="diaFormData" :columns="formColumns" ref="mformRef"></m-form>
       <template #footer>
-        <div style="text-align:center;">
-          <el-button @click="closeDialog" style="margin-right:30px;padding: 10px 20px;">取消</el-button>
-          <el-button type="primary" style="margin-bottom:20px;padding: 10px 20px;" @click="addOrUpdateSign">确认</el-button>
+        <div class="footer-btn">
+          <el-button @click="closeDialog" class="btn-sty">取消</el-button>
+          <el-button type="primary" class="btn-sty" @click="addOrUpdateSign">确认</el-button>
         </div>
       </template>
     </el-dialog>
@@ -156,56 +156,45 @@ function resetForm () {
 <style lang="scss" scoped>
   .template-dialog {
     :deep(.el-dialog) {
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
+
     :deep(.el-dialog__title) {
-      font-size: 16px;
-      font-family: 'Noto Sans SC', PingFangSC, PingFangSC-Semibold;
+      font-size: var(--font-lg);
+      font-family: var(--font-sans);
       font-weight: 600;
       text-align: left;
-      color: #333333;
+      color: var(--text-title);
       line-height: 22px;
     }
+
+    // 文本域高度：组件内元素只能穿透改，去掉原先的 !important
     :deep(.el-textarea__inner) {
-      height: 134px!important;
-    }
-    :deep(.el-input__inner:focus) {
-      border-color: rgba(11,178,144,1);
-    }
-    :deep(.el-textarea__inner:focus) {
-      border-color: rgba(11,178,144,1);
+      height: 134px;
     }
 
     :deep(.el-radio-group) {
       width: 100%;
     }
-    // 单选框部分
-    :deep(.el-radio__input.is-checked .el-radio__inner) {
-      border-color: rgba(11,178,144,1);
-      background: rgba(11,178,144,1);
-    }
-    :deep(.el-radio__input.is-checked+.el-radio__label) {
-      color: rgba(11,178,144,1);
-    }
 
-    :deep(.el-radio__inner:hover) {
-      border-color: rgba(11,178,144,1);
-    }
     :deep(.el-radio) {
-      margin-right: 50px;
+      margin-right: var(--space-6);
     }
 
+    .footer-btn {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-5);
 
-    // 弹框按钮样式迭代
-    // 朴素按钮样式迭代
-    // hover
-    :deep(.el-button:first-child:hover) {
-      color: rgba(11,178,144,1);
-      border-color: rgba(11,178,144,1);
-    }
-    :deep(.el-button:first-child:focus) {
-      color: rgba(11,178,144,1);
-      border-color: rgba(11,178,144,1);
+      // 朴素按钮的 hover / focus：交给 Element Plus 按钮变量
+      --el-button-hover-text-color: var(--brand);
+      --el-button-hover-border-color: var(--brand);
+      --el-button-active-text-color: var(--brand);
+      --el-button-active-border-color: var(--brand);
+
+      .btn-sty {
+        padding: var(--space-3) var(--space-5);
+      }
     }
   }
 </style>

@@ -55,7 +55,8 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 
 ## 清理进度
 
-- **批 sms-ui-1（2026-12-26）**：token 层激活——`tokens.css` 从 `src/tokens.css` 迁入 `src/styles/` 并由 `index.scss` 引入，品牌值按本文件定档；`lib-bridge.css` 的主色阶改为由 `--brand` 派生。同批清 `systemManage/BlacklistManage.vue` + `components/systemManage/BlacklistManageDialog.vue` 一屏（内联 style 改 class、裸值改 var()、删 !important、删 Element Plus 已能用变量表达的 `:deep()`）。存量其余页面按「一次一屏」继续。
+- **批 sms-ui-1（2026-12-26）**：token 层激活——`tokens.css` 从 `src/tokens.css` 迁入 `src/styles/` 并由 `index.scss` 引入，品牌值按本文件定档；`lib-bridge.css` 的主色阶改为由 `--brand` 派生。同批清 `systemManage/BlacklistManage.vue` + `components/systemManage/BlacklistManageDialog.vue` 一屏（内联 style 改 class、裸值改 var()、删 !important、删 Element Plus 已能用变量表达的 `:deep()`）。
+- **批 sms-ui-2（2026-12-26）**：清「模板管理」一屏（`pages/messageService/TemplateManage.vue` + `components/messageService/TemplateDialog.vue`）：卡片网格、空态、分页、删除弹窗与表单弹窗全部 token 化；卡片内边距改用 `--el-card-padding`、按钮配色改用 `--el-button-*` 变量；删掉失效的 `.el-button-primary`（紫底）死样式与冗余 checkbox/radio 穿透。基线 620→522，audit 得分 39→46。存量其余页面按「一次一屏」继续。
 
 ## 待收敛项（改动时顺手做，不单独立项）
 
