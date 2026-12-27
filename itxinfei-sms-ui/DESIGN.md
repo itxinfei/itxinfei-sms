@@ -89,6 +89,8 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 
 - **批 sms-ui-22（2026-12-27）**：修 `MForm` 命名插槽不渲染。原 Vue2 mcommon 的「slot 列」语义（列上不写 `el`、由父组件提供 `#prop` 插槽）在重写时丢失，导致 `BlacklistManageDialog` 的 `#addressBook` / `#fileList` 与 `WholeSMSDialog` 的 `#template` / `#wordText` / `#value` / `#fileUpdate` 从未渲染——导入类弹窗里上传按钮整个缺失，只剩空输入框。修法：`setup` 取 `slots`，`renderItem` 在 `column.render` 之后增加判定——未指定 `el` 且存在同名插槽函数时直接渲染插槽内容（传 `{ row, column }`）；无 `el` 又无插槽时保持原有 input 兜底不变。基线 4→**4**；`vue-tsc` 0 错误、`npm run build` 通过。实测：黑名单「导入黑名单」弹窗已出现「导入文件」按钮（含 Paperclip 图标）与「下载模板」，文案顺序恢复为「通信录：｜导入文件｜下载模板｜取消｜确认」；发送量统计页表单回归正常。**遗留**：`WholeSMSDialog` 路由本地不可达（mock 菜单营销短信项注释中），其四个插槽只做了编译级确认；另外该组件 `#template` 插槽里用了 `<m-select>`，而全仓只全局注册了 `m-form` / `m-table` / `Tabs` / `UploadBtn` / `ToastDialog`，真打开时会解析失败，待营销短信页面可达后一并处理。
 
+- **批 sms-ui-23（2026-12-27）**：`TotalTrafficCom/TotalTrend.vue` 三卡错误态收口。原先接口失败时三个数字静默留空（连加载中没有占位），现与同屏五个图表统一：新增 `chartError`，成功首行置 false 并 `Object.assign` 数据、`catch` 置 true；模板加 `<div v-if="chartError" class="chart-error">数据加载失败 + 重试</div>` 与 `<template v-else>` 包住三卡；三个数字改 `?? '--'` 占位；新增 `retry()`（清态后按当前 `mounthArr` 重新拉取）。样式 `.chart-error` 只用令牌（gap `--space-4`、字号 `--font-sm`、色 `--text-caption`）。基线 4→**4**，audit 得分 **79** 不变；`vue-tsc` 0 错误、`npm run build` 通过、`ui:check` PASS。实测（无后端）：首页「总发送量趋势」区显示「数据加载失败 + 重试」，点重试不崩、仍停在错误态（接口还是失败属预期）；截图确认三卡被错误占位替换。视觉变化需过目：接口失败时该区域由三卡空白改为整块居中错误提示。
+
 ## 待收敛项（改动时顺手做，不单独立项）
 
 1. `.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；
@@ -97,6 +99,6 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 4. ~~echarts 内部配色（坐标轴 `#999999`、系列橙 / 绿 / 蓝）仍是写死的十六进制，待单独立项统一图表主题。~~ 已于批 sms-ui-18 新建 `styles/echarts-theme.ts` 从令牌读取并收口；
 5. ~~`/403`、`/404` 直接访问被重定向回首页，错误页实际不可达（疑似动态路由 `*` 兜底或菜单加载后的跳转逻辑），批 sms-ui-16 的错误页改动目前无法在浏览器里亲眼验证。~~ 已于批 sms-ui-20 收口（真因是菜单加载时机 + 无条件 `push('/')`，详见该批记录）；
 6. ~~首页图表接口失败时回落到写死的假数据（如 `ApplicateNum` 的 1800 / 1780 / 20），与「不编造数据冒充真实」相悖，需改为空态 + 重试。~~ 已于批 sms-ui-20 改为错误态 + 重试（五个图表组件统一）；
-8. `TotalTrafficCom/TotalTrend.vue` 三卡数字接口失败时静默留空，未跟随同批错误态口径，待顺手补；
+8. ~~`TotalTrafficCom/TotalTrend.vue` 三卡数字接口失败时静默留空，未跟随同批错误态口径，待顺手补。~~ 已于批 sms-ui-23 收口（错误态 + 重试 + `--` 占位）。
 7. ~~iconfont 字体文件缺失（`styles/font.scss` 为空、全仓无 woff / ttf），输入框前缀图标不会显示；批 sms-ui-19 已把插槽就位，补齐字体资源即可显示。~~ 已于批 sms-ui-21 收口：整体改用 Element Plus 内置 SVG 图标，空 `font.scss` 与 `.iconfont` 死规则一并删除；
 9. ~~`MForm` 不渲染 `#prop` 命名的表单插槽（`BlacklistManageDialog` 的 `#addressBook` / `#fileList` 从未出现，导入弹窗里「导入文件」按钮整个缺失，只剩空输入框），需在 `renderItem` 增加 slot 分支或改造调用方式。~~ 已于批 sms-ui-22 收口（`renderItem` 加 slot 分支）；连带发现 `WholeSMSDialog` 的 `#template` 用了未全局注册的 `<m-select>`，待该页可达后处理。

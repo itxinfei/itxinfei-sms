@@ -1,9 +1,14 @@
 <template>
   <div class="TotalTrend">
+    <div v-if="chartError" class="chart-error">
+      <span>数据加载失败</span>
+      <el-button size="small" @click="retry">重试</el-button>
+    </div>
+    <template v-else>
     <div class="TotalTrend-left">
       <div class="left">
         <div class="left-word">
-          <h3>{{ totalObj.count }}</h3>
+          <h3>{{ totalObj.count ?? '--' }}</h3>
           <p>发送总量（条）</p>
         </div>
         <div class="left-img">
@@ -14,7 +19,7 @@
     <div class="TotalTrend-center">
       <div class="left">
         <div class="left-word">
-          <h3>{{ totalObj.success }}</h3>
+          <h3>{{ totalObj.success ?? '--' }}</h3>
           <p>发送成功量（条）</p>
         </div>
         <div class="left-img">
@@ -25,7 +30,7 @@
     <div class="TotalTrend-right">
       <div class="left">
         <div class="left-word">
-          <h3>{{ totalObj.fail }}</h3>
+          <h3>{{ totalObj.fail ?? '--' }}</h3>
           <p>发送失败量（条）</p>
         </div>
         <div class="left-img">
@@ -33,6 +38,7 @@
         </div>
       </div>
     </div>
+    </template>
   </div>
 </template>
 
@@ -43,7 +49,7 @@
  * 仓库：https://gitee.com/itxinfei/itxinfei-sms
  * 描述：发送总量趋势三卡（无图表，纯数据展示）
  */
-import { reactive, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import api from '@/api'
 
 const props = defineProps<{
@@ -52,6 +58,9 @@ const props = defineProps<{
 
 const totalObj = reactive<Record<string, any>>({})
 
+// 接口失败不再静默留空：显式错误态 + 重试，与同屏五个图表口径一致
+const chartError = ref(false)
+
 const getTotalTrend = (arr?: any) => {
   const params = {
     startCreateTime: arr ? arr[0] : null,
@@ -59,9 +68,17 @@ const getTotalTrend = (arr?: any) => {
   }
   api.getStatisticsCount(params).then((res: any) => {
     if (res && res !== null) {
+      chartError.value = false
       Object.assign(totalObj, res)
     }
+  }).catch(() => {
+    chartError.value = true
   })
+}
+
+const retry = () => {
+  chartError.value = false
+  getTotalTrend(props.mounthArr)
 }
 
 watch(() => props.mounthArr, (val) => {
@@ -130,6 +147,19 @@ watch(() => props.mounthArr, (val) => {
       .left-word h3 {
         color: var(--state-danger);
       }
+    }
+
+    // 接口失败占位：只用令牌，居中提示 + 重试
+    .chart-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      width: 100%;
+      height: 100%;
+      font-size: var(--font-sm);
+      color: var(--text-caption);
     }
   }
 </style>
