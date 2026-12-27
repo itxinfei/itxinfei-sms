@@ -21,7 +21,7 @@ import { ref, reactive, computed } from 'vue'
 import { useMainStore } from '@/store'
 import ChangePassSuccInfo from './ChangePassSuccInfo.vue'
 
-defineProps<{
+const props = defineProps<{
   title: string
   dialogShow: boolean
 }>()
@@ -29,6 +29,12 @@ defineProps<{
 const emit = defineEmits<{
   (e: 'closeDialog'): void
 }>()
+
+// el-dialog v-model 不能直接绑 prop，computed 中转
+const dialogModel = computed({
+  get: () => props.dialogShow,
+  set: () => emit('closeDialog')
+})
 
 const mainStore = useMainStore()
 

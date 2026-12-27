@@ -4,7 +4,8 @@ import { mainMenu } from '@/router/menu'
 import router from '@/router'
 import Cookies from 'js-cookie'
 import { formatMenus, getRouters } from '@/router/layzLoading'
-import { menuList } from '@/api/menuList'
+// 别名避免与本 store 的 menuList ref 同名遮蔽（原写法会调用到 ref 导致运行时报错）
+import { menuList as fetchMenuList } from '@/api/menuList'
 import api from '@/api'
 
 // 原 Vuex store 的 Pinia 化迁移：state 字段全部平铺为 ref，
@@ -77,7 +78,7 @@ export const useMainStore = defineStore('main', () => {
 
   // 原 store.actions.menuListForMessage
   const menuListForMessage = (): Promise<void> => {
-    return menuList().then((res: any) => {
+    return fetchMenuList().then((res: any) => {
       if (res && res.length) {
         const arr: any[] = formatMenus(res)
         setMenuList(arr)

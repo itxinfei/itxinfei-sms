@@ -44,7 +44,7 @@
         <div class="fail-content">
           <h3 class="fail-title">导入失败，格式错误!</h3>
           <p>
-            <span>{{fileName.length > 0 && fileName[this.failIndex]?.errormsgs?.join(',')}}</span>
+            <span>{{fileName.length > 0 && fileName[failIndex]?.errormsgs?.join(',')}}</span>
           </p>
         </div>
       </div>
@@ -82,6 +82,12 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{
   (e: 'closeDialog'): void
 }>()
+
+// el-dialog v-model 不能直接绑 prop，computed 中转
+const dialogModel = computed({
+  get: () => props.dialogShow,
+  set: () => emit('closeDialog')
+})
 
 const mformRef = ref<any>(null)
 const centerDialogVisible = ref(false)

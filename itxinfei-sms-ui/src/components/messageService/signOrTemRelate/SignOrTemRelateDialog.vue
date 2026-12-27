@@ -39,6 +39,12 @@ const emit = defineEmits<{
   (e: 'closeDialog'): void
 }>()
 
+// el-dialog v-model 不能直接绑 prop，computed 中转
+const dialogModel = computed({
+  get: () => props.dialogShow,
+  set: () => emit('closeDialog')
+})
+
 // m-form 组件实例（validate/resetFields 直接取组件实例调用）
 const mformRef = ref<any>(null)
 

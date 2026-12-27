@@ -24,6 +24,7 @@
     "vuedraggable": "4.1.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "6.1.1",
     "postcss-html": "1.8.0",
     "postcss-less": "4.0.1",

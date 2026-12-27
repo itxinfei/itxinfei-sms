@@ -26,8 +26,18 @@ function localhttpMiddleware (req: any, res: any, next: () => void) {
   req.pipe(proxyReq)
 }
 
+// configureServer 是插件钩子而非 server 配置项（原 server.configureServer 会被 Vite 忽略）
+const localhttpPlugin = {
+  name: 'localhttp-middleware',
+  configureServer (server) {
+    return () => {
+      server.middlewares.use(localhttpMiddleware)
+    }
+  }
+}
+
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), localhttpPlugin],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
@@ -59,18 +69,6 @@ export default defineConfig({
         changeOrigin: true,
         cookieDomainRewrite: { '*': '' },
         rewrite: (p) => p.replace(/^\/production/, '')
-      }
-    },
-    configureServer(server) {
-      return () => {
-        server.middlewares.use(localhttpMiddleware)
-      }
-    }
-  },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        api: 'modern-compiler'
       }
     }
   },

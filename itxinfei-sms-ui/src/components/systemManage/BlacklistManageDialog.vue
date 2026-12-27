@@ -30,22 +30,22 @@
     <el-dialog title="失败详情" v-model="centerDialogVisible" width="435px" center :show-close="true" top="32vh" class="dia-fail-black">
       <div class="over-info">
         <div class="all-info">
-          <div class="fail-content" v-if="fileName.length > 0 && (fileName[this.failIndex]?.matchErrorMsg?.length ?? 0) > 0">
+          <div class="fail-content" v-if="fileName.length > 0 && (fileName[failIndex]?.matchErrorMsg?.length ?? 0) > 0">
             <h3 class="fail-title">导入失败，格式错误!</h3>
             <p>
-              <span>{{fileName[this.failIndex]?.matchErrorMsg && fileName[this.failIndex]?.matchErrorMsg?.join(',')}}</span>
+              <span>{{fileName[failIndex]?.matchErrorMsg && fileName[failIndex]?.matchErrorMsg?.join(',')}}</span>
             </p>
           </div>
-          <div class="fail-content" v-if="fileName.length > 0 && (fileName[this.failIndex]?.nullErrorMsg?.length ?? 0) > 0">
+          <div class="fail-content" v-if="fileName.length > 0 && (fileName[failIndex]?.nullErrorMsg?.length ?? 0) > 0">
             <h3 class="fail-title">导入失败，数据为空!</h3>
             <p>
-              <span>{{fileName[this.failIndex]?.nullErrorMsg && fileName[this.failIndex]?.nullErrorMsg?.join(',')}}</span>
+              <span>{{fileName[failIndex]?.nullErrorMsg && fileName[failIndex]?.nullErrorMsg?.join(',')}}</span>
             </p>
           </div>
-          <div class="fail-content" v-if="fileName.length > 0 && (fileName[this.failIndex]?.duplicateErrorMsg?.length ?? 0) > 0">
+          <div class="fail-content" v-if="fileName.length > 0 && (fileName[failIndex]?.duplicateErrorMsg?.length ?? 0) > 0">
             <h3 class="fail-title">导入失败，数据重复!</h3>
             <p>
-              <span>{{fileName[this.failIndex]?.duplicateErrorMsg && fileName[this.failIndex]?.duplicateErrorMsg?.join(',')}}</span>
+              <span>{{fileName[failIndex]?.duplicateErrorMsg && fileName[failIndex]?.duplicateErrorMsg?.join(',')}}</span>
             </p>
           </div>
         </div>
