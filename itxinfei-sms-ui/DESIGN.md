@@ -22,6 +22,7 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 | `--space-1..--space-6` | `4 / 8 / 12 / 16 / 24 / 32` | 全部间距 |
 | `--radius-xs` / `--radius-sm` / `--radius-md` | `2px / 4px / 6px` | 标签 / 输入框与弹窗 / 按钮 |
 | `--font-xs` / `--font-sm` / `--font-base` / `--font-lg` / `--font-xl` | `12 / 13 / 14 / 16 / 20` | 辅助 / 紧凑 / 正文 / 区块标题 / 汇总数值 |
+| `--font-2xl` / `--font-3xl` / `--font-display` | `28 / 32 / 250` | 统计大数字 / 超大数字 / 错误页特大数字 |
 | `--font-sans` | Noto Sans SC 字族 | 全栈字体 |
 | `--shadow-card` / `--shadow-float` | 中性灰两层 | 常驻卡片 or 浮层，二选一 |
 
@@ -71,6 +72,8 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 - **批 sms-ui-14（2026-12-26）**：清布局壳与通道配置页（`pages/Main.vue` / `pages/messageService/ChannelDeploy.vue`）：面包屑内联间距改 `.page-breadcrumb`；路由区三向内边距、圆角、底色全部 token 化，删掉只服务于已注释 HeaderBar 的 `.bar` / `.el-dropdown-link` 死样式与 `toggleClick` / `logout` / `showModifyPass` 死函数；布局尺寸魔数（顶栏 56、侧栏展开 200 / 折叠 54）提为具名常量并加注。`Main.vue` 的 `:style="routeStyle"` 属响应窗口与折叠态的动态计算，无法静态化，保留为最后一处内联（已加注说明）。基线 71→64，audit 得分 75→**76**（内联 2→**1**，仅剩该动态绑定；深探违规 100→100，坏字体 0）。
 
 - **批 sms-ui-15（2026-12-26）**：清公共组件组剩余三件（`components/common/Tabs.vue` / `UploadBtn.vue` / `ToastDialog.vue`）：Tab 容器底色 / 下边距 / 圆角、页签字号与文字色改 token，页签间距 40px 与左偏移 28px 归到 `--space-6`，选中下划线改 `--brand`，删掉从未生效的 `border-radius:1px` 与负 margin 垂直补偿、改 flex 居中；UploadBtn 删掉三段死穿透——`:deep(.el-button:first-child:hover/:focus)`（该选择器不可能命中）与 `:deep(.el-message-box)` / `__message` 及其 `.support`/`.not-support`（本组件用 el-dialog 而非 message-box），只留进度浮层的几何定位；ToastDialog 圆角 / 字号 / 字体 / 文字色改 token。同批经用户确认删除 Vue2 死代码目录 `components/common/toast/`（其 `index.js` 仍在 `import Vue from 'vue'` + `Vue.extend`，Vue3 跑不起来且全仓无引用）。基线 64→33，audit 得分 76→**78**（深探违规 100→96，内联 1→1，坏字体 0）。视觉变化需过目：Tab 页签间距 40→32、左偏移 28→32、页签文字垂直居中方式改为 flex。
+
+- **批 sms-ui-16（2026-12-26）**：清首页骨架与两个错误页（`pages/Index.vue` / `error/403.vue` / `error/404.vue`）：首页三处区块间距 20px→`--space-5`、底部两卡间距 10px→`--space-3`，卡片底色 / 圆角改 `--surface-card` / `--radius-sm`，删掉注释掉的旧高度；错误页底色 `#f3f3f3` 收敛到 `--surface-page`（页面略微变浅），错误码数字改 `--font-display`（250）、中间数字与文字色改 `--brand` / `--text-body`，提示文字 30px 归 `--font-2xl`，两个返回按钮的 100px 手工间距改 flex `gap: var(--space-5)`；404 删掉从未使用的 `useRouter` / `goBack` 死代码与整段空 `<script>`，虚线框颜色改 `--line-strong`；403 保留 `padding-bottom:200px`（纯布局偏移，非档几何值有意留存并加注）。token 层补 `--font-display:250px`，并把 `--font-2xl` / `--font-3xl` 补登进令牌表。基线 33→12，audit 得分 78→**79**（裸色 31→26，深探 96→96，内联 1，坏字体 0）。视觉变化需过目：错误页底色变浅、403 两按钮间距 100→24、404 图片虚线框由灰变浅灰线。
 
 ## 待收敛项（改动时顺手做，不单独立项）
 

@@ -50,6 +50,7 @@
   --font-xl: 20px;
   --font-2xl: 28px;
   --font-3xl: 32px;
+  --font-display: 250px; /* 错误页特大数字（403/404） */
 
   /* 字体 */
   --font-sans: 'Noto Sans SC', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',

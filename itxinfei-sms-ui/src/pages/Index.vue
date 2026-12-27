@@ -72,49 +72,54 @@ const getTitleNum = (data: number | Array<string> | Array<Date>) => {
 	.index-home {
 		width: 100%;
 		height: 100%;
-		// 新加的适应contaniter 10-28
 		min-width: 1366px;
 		overflow: auto;
+
 		.container {
 			width: 100%;
 			height: 100%;
 			min-width: 1366px;
 			overflow: auto;
 		}
+
 		// 中间部分
 		.toallAndPass {
-			width: 100%;
-			// height: 524px;
-			height: 600px;
-			margin-top: 20px;
 			display: flex;
+			width: 100%;
+			height: 600px;
+			margin-top: var(--space-5);
+
 			// 中间-左边部分
 			.toallAndPass-left {
 				flex: 1;
-				margin-right: 20px;
+				margin-right: var(--space-5);
 			}
+
 			// 中间-右边部分
 			.toallAndPass-right {
 				width: 400px;
 			}
 		}
+
 		// 底部
 		.chart-bottom {
+			display: flex;
 			width: 100%;
 			height: 350px;
-			margin-top: 20px;
-			display: flex;
+			margin-top: var(--space-5);
+
 			.chart-bottom-left {
 				flex: 1;
-				background-color: #fff;
-				margin-right: 10px;
-				border-radius: 10px;
+				margin-right: var(--space-3);
+				background-color: var(--surface-card);
+				border-radius: var(--radius-sm);
 			}
+
 			.chart-bottom-right {
 				flex: 1;
-				background-color: #fff;
-				margin-left: 10px;
-				border-radius: 10px;
+				margin-left: var(--space-3);
+				background-color: var(--surface-card);
+				border-radius: var(--radius-sm);
 			}
 		}
 	}

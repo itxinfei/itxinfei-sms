@@ -1,7 +1,6 @@
 <template>
   <div class="error-page">
 		<div class="error-code">
-			<!-- 4<span>0</span>4 -->
 			<img src="@/assets/Error/404.png" alt="">
 		</div>
 		<div class="error-desc">抱歉，您访问的页面不存在</div>
@@ -13,17 +12,6 @@
   </div>
 </template>
 
-<script setup lang="ts">
-// 无方法依赖（原 goBack 未在模板使用），保留 useRouter 以备扩展
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-
-function goBack () {
-  router.back()
-}
-</script>
-
 <style lang="scss" scoped>
 	.error-page {
 		display: flex;
@@ -32,35 +20,33 @@ function goBack () {
 		flex-direction: column;
 		width: 100%;
 		height: 100%;
-		background: #f3f3f3;
+		background: var(--surface-page);
 		box-sizing: border-box;
 	}
+
 	.error-code {
 		line-height: 1;
-		font-size: 250px;
 		font-weight: bolder;
+
 		img {
-			border: 1px dashed #ccc;
 			width: 760px;
 			height: 280px;
+			border: 1px dashed var(--line-strong);
 		}
 	}
+
 	.error-handle {
-		margin-top: 20px;
+		margin-top: var(--space-5);
+
 		.go-back {
-			border-radius: 5px;
+			border-radius: var(--radius-sm);
 		}
 
-		// 弹框按钮样式迭代
-		// 朴素按钮样式迭代
-		// hover
-		:deep(.el-button:first-child:hover) {
-			color: rgba(11,178,144,1);
-			border-color: rgba(11,178,144,1);
-		}
+		// 朴素按钮 hover / focus 统一到品牌色（Element Plus 变量已由 lib-bridge 派生）
+		:deep(.el-button:first-child:hover),
 		:deep(.el-button:first-child:focus) {
-			color: rgba(11,178,144,1);
-			border-color: rgba(11,178,144,1);
+			color: var(--brand);
+			border-color: var(--brand);
 		}
 	}
 </style>
