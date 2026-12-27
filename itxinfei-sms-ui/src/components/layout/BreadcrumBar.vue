@@ -2,10 +2,10 @@
   <el-breadcrumb separator="/" class="breadcrumb-bar">
     <transition-group name="breadcrumb">
       <el-breadcrumb-item :to="main.path" :key="main.title">
-        <i class="i-icon menuicon iconfont" :class="main.icon"></i> {{main.title}}
+        <component :is="menuIcon(main.icon)" class="i-icon menuicon" /> {{main.title}}
       </el-breadcrumb-item>
       <el-breadcrumb-item :to="getRoute(obj)" v-for="obj in breadcrumbList" :key="obj.id">
-        <i class='menuicon iconfont' :class="obj.icon"></i> {{obj.title}}
+        <component :is="menuIcon(obj.icon)" class="menuicon" /> {{obj.title}}
       </el-breadcrumb-item>
     </transition-group>
   </el-breadcrumb>
@@ -13,6 +13,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { menuIcon } from '@/router/layzLoading'
 
 // 面包屑：首页固定项 + 动态菜单链
 defineProps<{

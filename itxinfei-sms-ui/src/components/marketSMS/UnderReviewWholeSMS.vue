@@ -9,7 +9,7 @@
         新建短信
       </el-button>
       <el-button @click="getRecords" class="delete">
-        <i class="menuicon iconfont icon-lishi record-icon"></i>
+        <Clock class="record-icon" />
         历史记录
       </el-button>
     </div>
@@ -61,6 +61,7 @@
 </template>
 
 <script setup lang="ts">
+import { Clock } from '@element-plus/icons-vue'
 import { ref, computed, watch, h } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElButton, ElMessage } from 'element-plus'

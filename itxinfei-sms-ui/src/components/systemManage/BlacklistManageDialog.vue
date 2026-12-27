@@ -3,7 +3,7 @@
     <el-dialog :title="title" v-model="dialogShowProxy" :before-close="closeDialog" :close-on-click-modal="false" :show-close="true" width="660px" top="32vh" class="info-dialog">
       <m-form :columns="formColumns" :formData="formData" ref="mformRef">
         <template #addressBook>
-          <UploadBtn :fileSuffix="['xlsx', 'xls']" maxSize="10" icon="iconfont icon-wenjian" @success="getBlackList" updateType="黑名单">导入文件</UploadBtn>
+          <UploadBtn :fileSuffix="['xlsx', 'xls']" maxSize="10" @success="getBlackList" updateType="黑名单"><Paperclip class="btn-icon" />导入文件</UploadBtn>
           <div class="change-position">
             <el-button type="text" class="btn-style" @click="downLoadFile">下载模板</el-button>
             <span>（仅支持Excel文件，小于2M）</span>
@@ -61,6 +61,7 @@
 </template>
 
 <script setup lang="ts">
+import { Paperclip } from '@element-plus/icons-vue'
 import { ref, computed, h } from 'vue'
 import { ElMessageBox, ElMessage } from 'element-plus'
 

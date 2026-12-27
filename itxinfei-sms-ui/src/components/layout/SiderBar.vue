@@ -8,7 +8,7 @@
         <el-submenu :index="String(obj.id)" v-if='obj.children&&obj.children.length'>
             <template #title>
               <div @click="goto(obj)">
-                <i class='menuicon iconfont' :class="obj.icon||'el-icon-menu'"> &nbsp;</i>
+                <component :is="menuIcon(obj.icon)" class="menuicon" />
                 <span >{{obj.title}}</span>
               </div>
             </template>
@@ -17,18 +17,18 @@
               <el-submenu :index="String(item.id)" v-if='item.children&&item.children.length'>
                   <template #title>
                     <div @click="goto(obj)">
-                      <i class='menuicon iconfont' :class="item.icon" v-if="item.icon">&nbsp;</i>
+                      <component :is="menuIcon(item.icon)" class="menuicon" v-if="item.icon" />
                       <span >{{obj.title}}</span>
                     </div>
                   </template>
                 <el-menu-item  @click="goto(child)" :index="String(child.id)" v-for="child in item.children" :key='String(child.id)'>
-                  <i class='menuicon iconfont' :class="child.icon" v-if="child.icon">&nbsp;</i>
+                  <component :is="menuIcon(child.icon)" class="menuicon" v-if="child.icon" />
                   <span>{{child.title}}</span>
                 </el-menu-item>
               </el-submenu>
               <el-menu-item   @click="goto(item)"  :index="String(item.id)" :key='String(item.id)' v-else>
                 <template #title>
-                  <i class='menuicon iconfont' :class="item.icon" v-if="item.icon">&nbsp;</i>
+                  <component :is="menuIcon(item.icon)" class="menuicon" v-if="item.icon" />
                   <span>{{item.title}}</span>
                 </template>
               </el-menu-item>
@@ -37,7 +37,7 @@
       </el-submenu>
       <el-menu-item @click="goto(obj)"   :index="String(obj.id)" v-else :key="String(obj.id)">
         <template #title>
-          <i class='menuicon iconfont' :class="obj.icon||'el-icon-menu'">&nbsp;</i>
+          <component :is="menuIcon(obj.icon)" class="menuicon" />
           <span>{{obj.title}}</span>
         </template>
       </el-menu-item>
@@ -55,6 +55,7 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
 import UserInfo from './UserInfo.vue'
+import { menuIcon } from '@/router/layzLoading'
 
 defineProps<{
   isCollapse: boolean

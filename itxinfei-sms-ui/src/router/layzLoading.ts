@@ -1,9 +1,27 @@
+// 历史菜单数据里的 icon 是 iconfont 类名，但全仓没有 iconfont 字体（styles/font.scss 为空且从未引用），
+// 全部渲染成空白。统一映射为 Element Plus 内置 SVG 图标组件，未登记的类名回落 Menu。
+import { HomeFilled, Message, Setting, DataLine, Menu } from '@element-plus/icons-vue'
+
+const MENU_ICON_MAP: Record<string, any> = {
+  'icon-shouye': HomeFilled,
+  'icon-zhuye-copy': HomeFilled,
+  'icon-duanxinfuwu': Message,
+  'icon-yewutongji': DataLine,
+  'icon-xitong': Setting
+}
+
+// 幂等：已经是组件（经 formatMenus 处理过）直接返回，字符串才查表
+export const menuIcon = (name: any): any => {
+  if (typeof name === 'string') return MENU_ICON_MAP[name] || Menu
+  return name || Menu
+}
+
 export const formatMenus = (arr: any[]) => {
   return arr.map(function f (obj: any) {
     return {
       path: obj.menuUrl,
       component: obj.component,
-      icon: obj.icon,
+      icon: menuIcon(obj.icon),
       title: obj.menuName,
       children: obj.childMenuInfos ? obj.childMenuInfos.map(f) : [],
       isRoute: obj.isRoute,

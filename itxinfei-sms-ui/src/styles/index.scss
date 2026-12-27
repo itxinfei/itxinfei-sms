@@ -69,19 +69,6 @@ body,
     width: 100%;
   }
 }
-.iconfont {
-  font-weight: 400;
-  font-variant: normal;
-  text-transform: none;
-  line-height: 1;
-  vertical-align: middle;
-  display: inline-block;
-  font-size: inherit !important;
-}
-.el-button [class*="iconfont"] + span {
-  margin-left: 5px;
-}
-
 .el-table {
   .el-button + .el-button {
     margin-left: 0;

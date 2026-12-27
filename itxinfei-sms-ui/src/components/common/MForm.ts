@@ -103,8 +103,8 @@ const MForm = defineComponent({
       const row = props.model || props.formData
       const value = getByPath(row, column.prop)
       const Control = CONTROL_MAP[column.el || 'input'] || resolveDynamicComponent(column.el || 'el-input')
-      // element-plus 的 prefixIcon / suffixIcon 只接受组件；项目历史用法传的是 iconfont class 串，
-      // 必须改走 prefix / suffix 插槽包成 <i>，否则会被当标签名解析并抛 InvalidCharacterError
+      // element-plus 的 prefixIcon / suffixIcon 只接受组件；字符串（历史 iconfont class）走插槽包成 <i>，
+      // 组件（Element Plus 图标）直接渲染，避免被 resolveDynamicComponent 当标签名解析而抛 InvalidCharacterError
       const { prefixIcon, suffixIcon, ...columnRest } = column
       const commonProps = {
         modelValue: value,
@@ -118,8 +118,16 @@ const MForm = defineComponent({
       }
       const onUpdate = (v: any) => setByPath(row, column.prop, v)
       const slots: Record<string, any> = {}
-      if (typeof prefixIcon === 'string') slots.prefix = () => h('i', { class: prefixIcon })
-      if (typeof suffixIcon === 'string') slots.suffix = () => h('i', { class: suffixIcon })
+      if (prefixIcon) {
+        slots.prefix = typeof prefixIcon === 'string'
+          ? () => h('i', { class: prefixIcon })
+          : () => h(prefixIcon as any)
+      }
+      if (suffixIcon) {
+        slots.suffix = typeof suffixIcon === 'string'
+          ? () => h('i', { class: suffixIcon })
+          : () => h(suffixIcon as any)
+      }
       return h(
         Control,
         {

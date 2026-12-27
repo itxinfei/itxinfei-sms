@@ -10,7 +10,7 @@
         <span>退出登录</span>
       </li>
       <li>
-        <i class="iconfont icon-quanxianguanli perm-icon"></i>
+        <Lock class="perm-icon" />
         <el-link href="http://68.79.7.219:8080/#/login" target="_blank" class="link-a" :underline="false">权限系统</el-link>
       </li>
     </ul>
@@ -18,6 +18,8 @@
 </template>
 
 <script setup lang="ts">
+import { Lock } from '@element-plus/icons-vue'
+
 const emit = defineEmits<{
   (e: 'sendLogout', data: string): void
 }>()

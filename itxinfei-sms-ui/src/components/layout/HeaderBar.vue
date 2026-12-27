@@ -1,7 +1,7 @@
 <template>
   <div class="layout-header">
     <slot name="icon" >
-      <i class="iconfont icon-zhedie" :class="mainStore.isCollapse ? 'rote90' : ''" @click="toggleClick" />
+      <Fold class="collapse-btn" :class="mainStore.isCollapse ? 'rote90' : ''" @click="toggleClick" />
     </slot>
     <slot></slot>
   </div>
@@ -9,6 +9,7 @@
 
 <script setup lang="ts">
 import { useMainStore } from '@/store'
+import { Fold } from '@element-plus/icons-vue'
 
 const mainStore = useMainStore()
 
@@ -33,7 +34,7 @@ function toggleClick () {
     box-sizing: border-box;
     box-shadow: var(--shadow-float);
     color: var(--text-inverse);
-    .icon-zhedie {
+    .collapse-btn {
       cursor: pointer;
       transition: all 1s ease;
       font-size: var(--font-base);

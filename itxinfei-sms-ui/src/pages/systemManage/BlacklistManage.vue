@@ -5,7 +5,7 @@
     </div>
     <div class="list">
       <el-button type="primary" @click="importDialog">
-        <i class="iconfont icon-xiazai"></i>
+        <el-icon><Download /></el-icon>
         导入
       </el-button>
       <el-button @click="cancelNums" class="btn-cancel" :disabled="ids.length === 0">
@@ -40,7 +40,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, h } from 'vue'
 import { ElButton, ElMessage } from 'element-plus'
-import { Delete } from '@element-plus/icons-vue'
+import { Delete, Download } from '@element-plus/icons-vue'
 import { PageInfo } from '@/types/index'
 import BlacklistManageDialog from '@/components/systemManage/BlacklistManageDialog.vue'
 import api from '@/api'

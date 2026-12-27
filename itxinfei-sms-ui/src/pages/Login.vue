@@ -25,6 +25,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { Iphone, Lock } from '@element-plus/icons-vue'
 import { useMainStore } from '@/store'
 
 const mainStore = useMainStore()
@@ -46,7 +47,7 @@ const formColumns = computed(() => {
       span: 22,
       offset: 1,
       placeholder: '请输入手机号',
-      prefixIcon: 'iconfont icon-shouji',
+      prefixIcon: Iphone,
       rules: {
         required: true,
         trigger: 'blur',
@@ -72,7 +73,7 @@ const formColumns = computed(() => {
       span: 22,
       offset: 1,
       placeholder: '请输入密码',
-      prefixIcon: 'iconfont icon-suo',
+      prefixIcon: Lock,
       showPassword: true,
       rules: {
         required: true,

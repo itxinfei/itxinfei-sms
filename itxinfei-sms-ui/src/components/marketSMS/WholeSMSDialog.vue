@@ -17,7 +17,7 @@
           </el-radio-group>
         </template>
         <template #fileUpdate v-if="formData.value === 0">
-          <UploadBtn :disabled="fileName.length >= 1" type="primary" class="upload-btn" :fileSuffix="fileSuffixXls" maxSize="10" icon="iconfont icon-wenjian" @success="wholeSMSSuccess" updateType="营销">选择文件</UploadBtn>
+          <UploadBtn :disabled="fileName.length >= 1" type="primary" class="upload-btn" :fileSuffix="fileSuffixXls" maxSize="10" @success="wholeSMSSuccess" updateType="营销"><Paperclip class="btn-icon" />选择文件</UploadBtn>
           <div class="change-position">
             <el-button type="text" class="btn-style" @click="downLoadFile">下载模板</el-button>
             <span>（仅支持Excel文件，小于2M）</span>
@@ -58,6 +58,7 @@
 </template>
 
 <script setup lang="ts">
+import { Paperclip } from '@element-plus/icons-vue'
 import { ref, reactive, computed, watch, h } from 'vue'
 import { ElButton, ElTooltip, ElMessageBox, ElMessage } from 'element-plus'
 import api from '@/api'
