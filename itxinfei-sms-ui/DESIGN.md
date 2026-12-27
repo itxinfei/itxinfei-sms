@@ -81,9 +81,14 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 
 - **批 sms-ui-18（2026-12-27）**：统一 echarts 图表主题（新建 `styles/echarts-theme.ts` + `components/home/` 五个图表组件 `SuccessAndRateCom/LineChart.vue` / `PieChart.vue` / `TotalTrafficCom/BarChartAndLineChart.vue` / `ApplicateNum.vue` / `MarketSMSTotal.vue`）：token 层新增 `--chart-axis:#909399` / `--chart-muted:#dae8ff` / `--chart-1..6`；桥文件在运行时从 `tokens.css` 读出色值（TS 侧不复制十六进制，令牌缺失时回落定档值），保证图表与页面同一真源。LineChart 删掉本地 `colorList`、option 改为函数式并按数据点取色；PieChart 分类色板与饼图描边底色改令牌；两个趋势图坐标轴文字统一走 `--chart-axis`，成功线统一 `--brand`、失败线统一 `--state-danger`（echarts 6 已移除 `itemStyle.normal` 嵌套，一并扁平化）；ApplicateNum 堆叠条改为危险 / 品牌 / 浅底三色。基线 4→**4**（本批只动 TS 逻辑与新增令牌，无样式声明增减），audit 得分 **80** 不变；`npm run build` 通过（vue-tsc 0 错误，`✓ built in 2.75s`）。**「echarts 内部配色写死」这条待收敛项关闭**。视觉变化需过目：成功线由偏灰绿改为品牌绿、失败线由橙色改为危险红、总量柱浅蓝与坐标轴文字色不变。
 
+- **批 sms-ui-19（2026-12-27）**：首次跑起来做截图自查，发现并修掉一个阻断性缺陷。dev server 原配 8080 落在系统端口排除段（8066-8165）报 EACCES，改用 `--port 5173` 启动；后端因仓库不含建库脚本（README 明示「克隆后启动连不上数据源属预期」）无法本地起，接口 502 属预期。截图登录页时发现整页空白：`MForm` 把列上的 `prefixIcon` / `suffixIcon` 字符串（如 `iconfont icon-shouji`）透传给 Element Plus 的 `prefixIcon` prop，EP 用 `resolveDynamicComponent` 当组件解析，抛 `InvalidCharacterError: ... is not a valid name`，导致**所有含 m-form 的页面（含登录页）渲染崩溃**；改为从透传 props 中剔除这两个字段，字符串情形改走 `prefix` / `suffix` 插槽包 `<i>`。同批删掉 `Login.vue` 的多余空列 `{ prop: 'btn' }`（会多渲染一个空输入框）。基线 4→**4**，audit 得分 **80** 不变；`npm run build` 通过（vue-tsc 0 错误）。**遗留：echarts 配色变化因无后端数据未做视觉验证**（图表区域空白）。
+
 ## 待收敛项（改动时顺手做，不单独立项）
 
 1. `.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；
 2. 主色三处不一致（`#1F9F85` / `#0bb290` / `#1890ff`）：token 层已定档 `#1F9F85`，剩余历史值随各屏清理逐处替换；
 3. ~~无 28 / 32 字号与阴影变量，统计页大数字目前靠内联样式（清理该屏时一并收）。~~ 已于批 sms-ui-12 补 `--font-2xl:28px` / `--font-3xl:32px` 并收口；
 4. ~~echarts 内部配色（坐标轴 `#999999`、系列橙 / 绿 / 蓝）仍是写死的十六进制，待单独立项统一图表主题。~~ 已于批 sms-ui-18 新建 `styles/echarts-theme.ts` 从令牌读取并收口；
+5. `/403`、`/404` 直接访问被重定向回首页，错误页实际不可达（疑似动态路由 `*` 兜底或菜单加载后的跳转逻辑），批 sms-ui-16 的错误页改动目前无法在浏览器里亲眼验证；
+6. 首页图表接口失败时回落到写死的假数据（如 `ApplicateNum` 的 1800 / 1780 / 20），与「不编造数据冒充真实」相悖，需改为空态 + 重试；
+7. iconfont 字体文件缺失（`styles/font.scss` 为空、全仓无 woff / ttf），输入框前缀图标不会显示；批 sms-ui-19 已把插槽就位，补齐字体资源即可显示。

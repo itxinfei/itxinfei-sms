@@ -103,6 +103,9 @@ const MForm = defineComponent({
       const row = props.model || props.formData
       const value = getByPath(row, column.prop)
       const Control = CONTROL_MAP[column.el || 'input'] || resolveDynamicComponent(column.el || 'el-input')
+      // element-plus 的 prefixIcon / suffixIcon 只接受组件；项目历史用法传的是 iconfont class 串，
+      // 必须改走 prefix / suffix 插槽包成 <i>，否则会被当标签名解析并抛 InvalidCharacterError
+      const { prefixIcon, suffixIcon, ...columnRest } = column
       const commonProps = {
         modelValue: value,
         placeholder: column.placeholder,
@@ -111,13 +114,20 @@ const MForm = defineComponent({
         showPassword: column.showPassword,
         type: column.type,
         maxlength: column.maxlength,
-        ...column
+        ...columnRest
       }
       const onUpdate = (v: any) => setByPath(row, column.prop, v)
-      return h(Control, {
-        ...commonProps,
-        'onUpdate:modelValue': onUpdate
-      })
+      const slots: Record<string, any> = {}
+      if (typeof prefixIcon === 'string') slots.prefix = () => h('i', { class: prefixIcon })
+      if (typeof suffixIcon === 'string') slots.suffix = () => h('i', { class: suffixIcon })
+      return h(
+        Control,
+        {
+          ...commonProps,
+          'onUpdate:modelValue': onUpdate
+        },
+        Object.keys(slots).length ? slots : undefined
+      )
     }
 
     const renderCol = (column: Column) => {

@@ -79,11 +79,6 @@ const formColumns = computed(() => {
         message: '请输入密码',
         trigger: 'blur'
       }
-    },
-    {
-      prop: 'btn',
-      labelWidth: '0px',
-      span: 24
     }
   ]
 })
