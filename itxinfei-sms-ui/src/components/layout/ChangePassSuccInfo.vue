@@ -38,7 +38,7 @@ function onModelChange (value: boolean) {
     padding: 0;
   }
   :deep(.el-dialog__body) {
-    padding-top: 45px;
+    padding-top: var(--space-6);
     font-family: var(--font-sans);
     text-align: center;
     color: var(--text-title);

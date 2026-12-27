@@ -95,8 +95,8 @@ const formColumns = computed(() => {
       prop: 'btn',
       span: 6,
       render: () => {
-        return h('div', [
-          h(ElButton, { type: 'primary', style: 'margin-left: 34px;margin-right: 34px;', onClick: getList }, '搜索'),
+        return h('div', { class: 'search-actions' }, [
+          h(ElButton, { type: 'primary', onClick: getList }, '搜索'),
           h(ElButton, { onClick: resetFun }, '重置')
         ])
       }
@@ -157,24 +157,31 @@ function recordsFun (item: any) {
 
 <style lang="scss" scoped>
   .HistoryRecords {
+    // 统计三色口径：总数 --text-title、成功 --brand、失败 --state-danger
     .total {
-      color: #5771de;
+      color: var(--text-title);
       font-weight: 500;
     }
     .success {
-      color: #0bb290;
+      color: var(--brand);
       font-weight: 500;
     }
     .file {
-      color: #ff5a5a;
+      color: var(--state-danger);
       font-weight: 500;
     }
     .btn-img {
       img {
         width: 24px;
         height: 24px;
-        margin-right: 10px;
+        margin-right: var(--space-3);
       }
+    }
+    // 搜索按钮区在 m-form 内渲染，必须穿透
+    :deep(.search-actions) {
+      display: flex;
+      gap: var(--space-4);
+      padding: 0 var(--space-6);
     }
   }
 </style>

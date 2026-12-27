@@ -66,13 +66,14 @@ const getArrDate = () => {
       padding-left: var(--space-6);
       box-sizing: border-box;
       ul {
-        height: 18px;
-        line-height: 48px;
-        width: 100%;
-        padding: 0;
         display: flex;
-        text-align: center;
+        align-items: center;
+        height: 48px;
+        width: 100%;
         margin: 0;
+        padding: 0;
+        line-height: 48px;
+        text-align: center;
         li {
           position: relative;
           font-size: var(--font-lg);
@@ -80,7 +81,6 @@ const getArrDate = () => {
           display:inline-block;
           text-align: center;
           color: var(--text-caption);
-          margin-bottom: -20px;
         }
         li:last-child {
           margin-left: var(--space-6);
@@ -106,6 +106,7 @@ const getArrDate = () => {
       line-height: 48px;
       :deep(.el-date-editor--daterange.el-input, .el-date-editor--daterange.el-input__inner, .el-date-editor--timerange.el-input, .el-date-editor--timerange.el-input__inner) {
         width: 350px;
+        // 日期区间胶囊形，特殊形状圆角有意保留非档值
         border-radius: 40px;
       }
       :deep(.el-input__inner) {

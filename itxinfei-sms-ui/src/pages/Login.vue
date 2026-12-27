@@ -151,6 +151,7 @@ function submitForm () {
 		}
 		:deep(.el-button) {
 			width: 90%;
+			// 登录按钮胶囊形，特殊形状圆角有意保留非档值
 			border-radius: 12px;
 			padding: var(--space-5);
 			box-sizing: border-box;

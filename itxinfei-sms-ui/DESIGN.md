@@ -75,6 +75,8 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 
 - **批 sms-ui-16（2026-12-26）**：清首页骨架与两个错误页（`pages/Index.vue` / `error/403.vue` / `error/404.vue`）：首页三处区块间距 20px→`--space-5`、底部两卡间距 10px→`--space-3`，卡片底色 / 圆角改 `--surface-card` / `--radius-sm`，删掉注释掉的旧高度；错误页底色 `#f3f3f3` 收敛到 `--surface-page`（页面略微变浅），错误码数字改 `--font-display`（250）、中间数字与文字色改 `--brand` / `--text-body`，提示文字 30px 归 `--font-2xl`，两个返回按钮的 100px 手工间距改 flex `gap: var(--space-5)`；404 删掉从未使用的 `useRouter` / `goBack` 死代码与整段空 `<script>`，虚线框颜色改 `--line-strong`；403 保留 `padding-bottom:200px`（纯布局偏移，非档几何值有意留存并加注）。token 层补 `--font-display:250px`，并把 `--font-2xl` / `--font-3xl` 补登进令牌表。基线 33→12，audit 得分 78→**79**（裸色 31→26，深探 96→96，内联 1，坏字体 0）。视觉变化需过目：错误页底色变浅、403 两按钮间距 100→24、404 图片虚线框由灰变浅灰线。
 
+- **批 sms-ui-17（2026-12-26）**：收平剩余零头（`pages/marketSMS/HistoryRecords.vue` / `components/home/TitleIndex.vue` / `components/home/TotalTrafficCom/TotalTrend.vue` / `components/layout/ChangePassSuccInfo.vue` / `components/layout/Logout.vue` / `pages/Login.vue`）：历史记录三列统计色收敛为 `--text-title` / `--brand` / `--state-danger`，操作图标间距归 `--space-3`，搜索按钮 `h()` 里的内联 margin 删除并统一到 `:deep(.search-actions)`；TitleIndex 删掉负 margin 垂直补偿改 flex 居中，日期区间 40px 胶囊圆角加注释声明为特殊形状保留；TotalTrend 两处非档间距 50 / 60px 归 `--space-6`；修改密码成功弹窗上内边距 45→`--space-6`；Logout 悬停胶囊 20px、Login 登录按钮胶囊 12px 加注释声明保留。基线 12→4，audit 得分 79→**80**（裸色 26→24，深探 96→97——新增 `:deep(.search-actions)` 所致）。**全站仅剩 4 处违规，均为有意保留的特殊形状 / 布局偏移（均已在代码内加注）**：TitleIndex 日期胶囊 40px、Logout 悬停胶囊 20px、Login 登录按钮胶囊 12px、error/403 底部布局留白 200px。
+
 ## 待收敛项（改动时顺手做，不单独立项）
 
 1. `.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；

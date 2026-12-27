@@ -85,6 +85,7 @@ function goLogin () {
       }
       li:hover {
         background: var(--brand-tint);
+        // 下拉项悬停为胶囊形，特殊形状圆角有意保留非档值
         border-radius: 20px;
       }
     }

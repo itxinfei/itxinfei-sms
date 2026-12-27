@@ -73,7 +73,7 @@ watch(() => props.mounthArr, (val) => {
   .TotalTrend {
     width: 100%;
     height: 136px;
-    margin-top: 50px;
+    margin-top: var(--space-6);
     padding-left: var(--space-6);
     box-sizing: border-box;
     display: flex;
@@ -91,7 +91,7 @@ watch(() => props.mounthArr, (val) => {
         display: flex;
         .left-word {
           flex: 1;
-          margin-left: 60px;
+          margin-left: var(--space-6);
           h3 {
             margin: 0;
             font-size: var(--font-2xl);
