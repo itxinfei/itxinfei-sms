@@ -15,6 +15,7 @@
 import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { init } from 'echarts'
 import api from '@/api'
+import { chartAxisColor, chartMutedColor, chartSuccessColor, chartDangerColor } from '@/styles/echarts-theme'
 
 const props = defineProps<{
   mounthArr: any
@@ -24,7 +25,8 @@ const container = ref<HTMLElement | null>(null)
 const dataObjList = ref<any>({})
 
 const option = () => ({
-  color: ['#dae8ff', 'rgba(79,171,152,1)', 'rgba(255,94,32,1)'],
+  // 总量浅底 / 成功品牌色 / 失败危险色，均从设计令牌读取
+  color: [chartMutedColor(), chartSuccessColor(), chartDangerColor()],
   legend: {
     data: ['总量', '成功', '失败'],
     icon: 'circle',
@@ -43,7 +45,7 @@ const option = () => ({
       type: 'category',
       data: dataObjList.value.date,
       axisLabel: {
-        color: '#999999'
+        color: chartAxisColor()
       }
     }
   ],
@@ -64,7 +66,7 @@ const option = () => ({
         show: true
       },
       axisLabel: {
-        color: '#999999'
+        color: chartAxisColor()
       }
     }
   ],
@@ -81,10 +83,10 @@ const option = () => ({
       data: dataObjList.value.success,
       symbol: 'circle',
       itemStyle: {
-        color: 'rgba(79,171,152,1)',
-        borderColor: 'rgba(79,171,152,1)',
+        color: chartSuccessColor(),
+        borderColor: chartSuccessColor(),
         lineStyle: {
-          color: 'rgba(79,171,152,1)'
+          color: chartSuccessColor()
         }
       }
     },
@@ -94,10 +96,10 @@ const option = () => ({
       data: dataObjList.value.fail,
       symbol: 'circle',
       itemStyle: {
-        color: 'rgba(255,94,32,1)',
-        borderColor: 'rgba(255,94,32,1)',
+        color: chartDangerColor(),
+        borderColor: chartDangerColor(),
         lineStyle: {
-          color: 'rgba(255,94,32,1)'
+          color: chartDangerColor()
         }
       }
     }

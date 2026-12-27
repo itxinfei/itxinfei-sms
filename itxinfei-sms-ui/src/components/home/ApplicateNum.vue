@@ -17,6 +17,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import api from '@/api'
+import { chartAxisColor, chartMutedColor, chartSuccessColor, chartDangerColor } from '@/styles/echarts-theme'
 
 // 原 class 组件的静态属性，迁移后保留以兼容外部引用
 const componentName = 'ApplicateNum'
@@ -37,7 +38,8 @@ const erectBarChartRef = ref<HTMLElement | null>(null)
 
 const option = computed(() => {
   return {
-    color: ['rgba(255,94,32,1)', 'rgba(11,178,144,1)', 'rgba(218,232,255,1)'],
+    // 系列顺序为失败 / 成功，第三色预留；均从设计令牌读取
+    color: [chartDangerColor(), chartSuccessColor(), chartMutedColor()],
     tooltip: {
       trigger: 'axis',
       axisPointer: {
@@ -62,14 +64,14 @@ const option = computed(() => {
         show: false
       },
       axisLabel: {
-        color: '#999999'
+        color: chartAxisColor()
       }
     },
     yAxis: {
       type: 'category',
       data: dataApplicList.value.platformNames.reverse(),
       axisLabel: {
-        color: '#999999'
+        color: chartAxisColor()
       }
     },
     series: [

@@ -15,6 +15,7 @@
 import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { init } from 'echarts'
 import api from '@/api'
+import { chartPalette, chartAxisColor } from '@/styles/echarts-theme'
 
 const props = defineProps<{
   mounthArr: any
@@ -23,9 +24,10 @@ const props = defineProps<{
 const lineChart = ref<HTMLElement | null>(null)
 const dataLineList = ref<any>({})
 
-const colorList = ['rgba(255,94,32,1)', 'rgba(158,174,197,1)', 'rgba(31,159,133,1)', 'rgba(87,113,222,1)', 'rgba(249,179,82,1)', 'rgba(96,159,74,1)']
-
-const option = () => ({
+const option = () => {
+  // 色板从设计令牌读取，逐柱分色
+  const palette = chartPalette()
+  return ({
   legend: {
     icon: 'circle',
     bottom: '15',
@@ -43,7 +45,7 @@ const option = () => ({
       type: 'category',
       data: dataLineList.value.name,
       axisLabel: {
-        color: '#999999'
+        color: chartAxisColor()
       }
     }
   ],
@@ -64,7 +66,7 @@ const option = () => ({
         show: true
       },
       axisLabel: {
-        color: '#999999'
+        color: chartAxisColor()
       }
     }
   ],
@@ -76,12 +78,13 @@ const option = () => ({
         emphasis: {
           borderRadius: 30
         },
-        color: (params: any) => colorList[params.dataIndex]
+        color: (params: any) => palette[params.dataIndex]
       },
       data: dataLineList.value.rate ? dataLineList.value.rate : [10, 10, 10]
     }
   ]
-})
+  })
+}
 
 let myChart: any = null
 const resize = () => myChart && myChart.resize()

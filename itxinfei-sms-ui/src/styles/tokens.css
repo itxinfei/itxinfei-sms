@@ -56,6 +56,16 @@
   --font-sans: 'Noto Sans SC', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', Arial, sans-serif;
 
+  /* 图表（echarts）：仅用于系列分色与坐标轴，不参与文字 / 控件语义 */
+  --chart-axis: #909399;
+  --chart-muted: #dae8ff;
+  --chart-1: #1f9f85;
+  --chart-2: #5771de;
+  --chart-3: #e6a23c;
+  --chart-4: #f56c6c;
+  --chart-5: #909399;
+  --chart-6: #67c23a;
+
   /* 阴影：常驻卡片 or 浮层，二选一，不叠加 */
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
   --shadow-float: 0 8px 24px -12px rgba(16, 24, 40, 0.18);

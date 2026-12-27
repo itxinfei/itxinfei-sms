@@ -15,6 +15,7 @@
 import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { init } from 'echarts'
 import api from '@/api'
+import { chartPalette, chartSurfaceColor } from '@/styles/echarts-theme'
 
 const props = defineProps<{
   mounthArr: any
@@ -24,7 +25,8 @@ const pieChart = ref<HTMLElement | null>(null)
 const dataPieList = ref<any[]>([])
 
 const option = () => ({
-  color: ['rgba(255,94,32,1)', 'rgba(158,174,197,1)', 'rgba(31,159,133,1)', 'rgba(87,113,222,1)', 'rgba(249,179,82,1)', 'rgba(96,159,74,1)'],
+  // 分类色板从设计令牌读取
+  color: chartPalette(),
   title: {
     left: 'center'
   },
@@ -42,7 +44,7 @@ const option = () => ({
       data: dataPieList.value.length ? dataPieList.value : [0, 0, 0],
       itemStyle: {
         borderWidth: 4,
-        borderColor: '#ffffff'
+        borderColor: chartSurfaceColor()
       }
     }
   ]

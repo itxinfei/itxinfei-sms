@@ -19,6 +19,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import api from '@/api'
+import { chartAxisColor, chartMutedColor, chartSuccessColor, chartDangerColor } from '@/styles/echarts-theme'
 
 // 原 class 组件的静态属性，迁移后保留以兼容外部引用
 const componentName = 'MarketSMSTotal'
@@ -34,7 +35,8 @@ const smsTotalChartRef = ref<HTMLElement | null>(null)
 
 const option = computed(() => {
   return {
-    color: ['#dae8ff', 'rgba(79,171,152,1)', 'rgba(255,94,32,1)'],
+    // 系列顺序为总量 / 成功 / 失败；均从设计令牌读取
+    color: [chartMutedColor(), chartSuccessColor(), chartDangerColor()],
     legend: {
       data: ['总量', '成功', '失败'],
       icon: "circle",
@@ -53,7 +55,7 @@ const option = computed(() => {
         type: 'category',
         data: dataObjList.value.date,
         axisLabel: {
-          color: '#999999'
+          color: chartAxisColor()
         }
       }
     ],
@@ -74,7 +76,7 @@ const option = computed(() => {
           show: true
         },
         axisLabel: {
-          color: '#999999'
+          color: chartAxisColor()
         }
       }
     ],
@@ -90,13 +92,12 @@ const option = computed(() => {
         type: 'line',
         data: dataObjList.value.success,
         symbol:'circle',
+        // echarts 6 已移除 normal 嵌套，直接写扁平属性；色值走设计令牌
         itemStyle: {
-          normal: {
-            color: 'rgba(79,171,152,1)',
-            borderColor: 'rgba(79,171,152,1)',
-            lineStyle: {
-              color: 'rgba(79,171,152,1)'
-            }
+          color: chartSuccessColor(),
+          borderColor: chartSuccessColor(),
+          lineStyle: {
+            color: chartSuccessColor()
           }
         }
       },
@@ -105,13 +106,12 @@ const option = computed(() => {
         type: 'line',
         data: dataObjList.value.fail,
         symbol:'circle',
+        // 失败统一走危险色，与全站统计口径一致
         itemStyle: {
-          normal: {
-            color: 'rgba(255,94,32,1)',
-            borderColor: 'rgba(255,94,32,1)',
-            lineStyle: {
-              color: 'rgba(255,94,32,1)'
-            }
+          color: chartDangerColor(),
+          borderColor: chartDangerColor(),
+          lineStyle: {
+            color: chartDangerColor()
           }
         }
       }

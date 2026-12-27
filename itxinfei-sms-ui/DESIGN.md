@@ -25,6 +25,8 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 | `--font-2xl` / `--font-3xl` / `--font-display` | `28 / 32 / 250` | 统计大数字 / 超大数字 / 错误页特大数字 |
 | `--font-sans` | Noto Sans SC 字族 | 全栈字体 |
 | `--shadow-card` / `--shadow-float` | 中性灰两层 | 常驻卡片 or 浮层，二选一 |
+| `--chart-axis` / `--chart-muted` | `#909399` / `#DAE8FF` | 图表坐标轴文字、总量柱浅底 |
+| `--chart-1 .. --chart-6` | `#1F9F85 / #5771DE / #E6A23C / #F56C6C / #909399 / #67C23A` | 图表系列分色（饼图 / 多系列顺序固定） |
 
 历史值 `#0bb290`、`#1890ff`、`#409EFF` 均为待收敛值，新代码不得再出现。
 
@@ -77,9 +79,11 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 
 - **批 sms-ui-17（2026-12-26）**：收平剩余零头（`pages/marketSMS/HistoryRecords.vue` / `components/home/TitleIndex.vue` / `components/home/TotalTrafficCom/TotalTrend.vue` / `components/layout/ChangePassSuccInfo.vue` / `components/layout/Logout.vue` / `pages/Login.vue`）：历史记录三列统计色收敛为 `--text-title` / `--brand` / `--state-danger`，操作图标间距归 `--space-3`，搜索按钮 `h()` 里的内联 margin 删除并统一到 `:deep(.search-actions)`；TitleIndex 删掉负 margin 垂直补偿改 flex 居中，日期区间 40px 胶囊圆角加注释声明为特殊形状保留；TotalTrend 两处非档间距 50 / 60px 归 `--space-6`；修改密码成功弹窗上内边距 45→`--space-6`；Logout 悬停胶囊 20px、Login 登录按钮胶囊 12px 加注释声明保留。基线 12→4，audit 得分 79→**80**（裸色 26→24，深探 96→97——新增 `:deep(.search-actions)` 所致）。**全站仅剩 4 处违规，均为有意保留的特殊形状 / 布局偏移（均已在代码内加注）**：TitleIndex 日期胶囊 40px、Logout 悬停胶囊 20px、Login 登录按钮胶囊 12px、error/403 底部布局留白 200px。
 
+- **批 sms-ui-18（2026-12-27）**：统一 echarts 图表主题（新建 `styles/echarts-theme.ts` + `components/home/` 五个图表组件 `SuccessAndRateCom/LineChart.vue` / `PieChart.vue` / `TotalTrafficCom/BarChartAndLineChart.vue` / `ApplicateNum.vue` / `MarketSMSTotal.vue`）：token 层新增 `--chart-axis:#909399` / `--chart-muted:#dae8ff` / `--chart-1..6`；桥文件在运行时从 `tokens.css` 读出色值（TS 侧不复制十六进制，令牌缺失时回落定档值），保证图表与页面同一真源。LineChart 删掉本地 `colorList`、option 改为函数式并按数据点取色；PieChart 分类色板与饼图描边底色改令牌；两个趋势图坐标轴文字统一走 `--chart-axis`，成功线统一 `--brand`、失败线统一 `--state-danger`（echarts 6 已移除 `itemStyle.normal` 嵌套，一并扁平化）；ApplicateNum 堆叠条改为危险 / 品牌 / 浅底三色。基线 4→**4**（本批只动 TS 逻辑与新增令牌，无样式声明增减），audit 得分 **80** 不变；`npm run build` 通过（vue-tsc 0 错误，`✓ built in 2.75s`）。**「echarts 内部配色写死」这条待收敛项关闭**。视觉变化需过目：成功线由偏灰绿改为品牌绿、失败线由橙色改为危险红、总量柱浅蓝与坐标轴文字色不变。
+
 ## 待收敛项（改动时顺手做，不单独立项）
 
 1. `.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；
 2. 主色三处不一致（`#1F9F85` / `#0bb290` / `#1890ff`）：token 层已定档 `#1F9F85`，剩余历史值随各屏清理逐处替换；
 3. ~~无 28 / 32 字号与阴影变量，统计页大数字目前靠内联样式（清理该屏时一并收）。~~ 已于批 sms-ui-12 补 `--font-2xl:28px` / `--font-3xl:32px` 并收口；
-4. echarts 内部配色（坐标轴 `#999999`、系列橙 / 绿 / 蓝）仍是写死的十六进制，待单独立项统一图表主题。
+4. ~~echarts 内部配色（坐标轴 `#999999`、系列橙 / 绿 / 蓝）仍是写死的十六进制，待单独立项统一图表主题。~~ 已于批 sms-ui-18 新建 `styles/echarts-theme.ts` 从令牌读取并收口；
