@@ -70,7 +70,7 @@ const MForm = defineComponent({
     size: { type: String, default: '' },
     labelWidth: { type: String, default: '100px' }
   },
-  setup (props, { expose }) {
+  setup (props, { expose, slots: formSlots }) {
     const formRef = ref()
     const selectData = reactive<Record<string, any[]>>({})
 
@@ -101,6 +101,11 @@ const MForm = defineComponent({
         return column.render()
       }
       const row = props.model || props.formData
+      // slot 列：未指定 el 且父组件提供了同名插槽（如 #addressBook / #wordText），
+      // 按原 Vue2 mcommon 语义渲染插槽内容，避免整个表单项只剩一个空输入框
+      if (!column.el && formSlots && typeof formSlots[column.prop] === 'function') {
+        return (formSlots[column.prop] as any)({ row, column })
+      }
       const value = getByPath(row, column.prop)
       const Control = CONTROL_MAP[column.el || 'input'] || resolveDynamicComponent(column.el || 'el-input')
       // element-plus 的 prefixIcon / suffixIcon 只接受组件；字符串（历史 iconfont class）走插槽包成 <i>，
