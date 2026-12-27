@@ -77,28 +77,44 @@ export const useMainStore = defineStore('main', () => {
   }
 
   // 原 store.actions.menuListForMessage
-  const menuListForMessage = (): Promise<void> => {
-    return fetchMenuList().then((res: any) => {
-      if (res && res.length) {
-        const arr: any[] = formatMenus(res)
-        setMenuList(arr)
-        const routes = getRouters(arr)
-        const root = mainMenuRef.value[0] as any
-        if (root.children) {
-          root.children.push(...routes)
-          router.removeRoute(root.path)
-          router.addRoute(root)
-        }
-        if (initRoute.value) {
-          router.push(initRoute.value)
-        } else {
-          router.push('/')
-        }
-        setIntRoute()
-      } else {
-        throw new Error('没有权限访问')
+  const menuListForMessage = async (): Promise<void> => {
+    const res: any = await fetchMenuList()
+    if (res && res.length) {
+      const arr: any[] = formatMenus(res)
+      setMenuList(arr)
+      const routes = getRouters(arr)
+      const root = mainMenuRef.value[0] as any
+      if (root.children) {
+        root.children.push(...routes)
+        router.removeRoute(root.path)
+        router.addRoute(root)
       }
-    })
+      // 通配兜底：mainMenu 里的 '*' 从未被注册，未匹配路径此前无 404 可去
+      if (!router.getRoutes().some((r: any) => r.path === '/:pathMatch(.*)*')) {
+        router.addRoute({ path: '/:pathMatch(.*)*', redirect: '/404' })
+      }
+      // 必须先等首次导航结束再读当前位置：App.vue onMounted 拉菜单时 currentRoute
+      // 仍是 START_LOCATION（matched 为空），否则会把 /403、/404 等深链误弹回首页
+      await router.isReady()
+      const cur = router.currentRoute.value
+      // 真实路由匹配判定：排除末尾的 404 通配，避免未知路径被误判为「已匹配」
+      const hasRealMatch = (path: string) =>
+        router.resolve(path).matched.some((r: any) => r.path !== '/:pathMatch(.*)*')
+      // 不再无条件跳首页：整页刷新 / 深度链接（含 /403、/404、/login）留在原路径，
+      // 登录后的跳转由 Login.vue 的 submitForm 负责
+      if (initRoute.value) {
+        router.replace(initRoute.value).catch(() => {})
+      } else if (!hasRealMatch(cur.path)) {
+        // 无任何路由可匹配（未知路径）：去 404，而不是弹回首页
+        router.replace('/404').catch(() => {})
+      } else if (cur.matched.length === 0) {
+        // 首次导航早于动态菜单注入完成，重新解析一次即可落到首页等动态路由
+        router.replace(cur.fullPath).catch(() => {})
+      }
+      setIntRoute()
+    } else {
+      throw new Error('没有权限访问')
+    }
   }
 
   // 原 store.actions.login

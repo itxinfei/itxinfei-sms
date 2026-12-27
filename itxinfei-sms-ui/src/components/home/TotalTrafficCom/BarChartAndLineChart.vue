@@ -1,6 +1,10 @@
 <template>
   <div class="barAndLine">
-    <div ref="container" class="chart-container"></div>
+    <div v-if="chartError" class="chart-error">
+      <span>数据加载失败</span>
+      <el-button size="small" @click="retry">重试</el-button>
+    </div>
+    <div v-else ref="container" class="chart-container"></div>
   </div>
 </template>
 
@@ -23,6 +27,8 @@ const props = defineProps<{
 
 const container = ref<HTMLElement | null>(null)
 const dataObjList = ref<any>({})
+// 接口失败不再静默留空图，改为显式错误态 + 重试
+const chartError = ref(false)
 
 const option = () => ({
   // 总量浅底 / 成功品牌色 / 失败危险色，均从设计令牌读取
@@ -116,19 +122,32 @@ const getBarAndLineChart = (arr?: any) => {
   }
   api.getStatisticsTrend(params).then((res: any) => {
     if (res && res !== null) {
+      chartError.value = false
       dataObjList.value = {
         date: res.date,
         count: res.count,
         fail: res.fail,
         success: res.success
       }
-      if (container.value) {
-        myChart = init(container.value)
-        myChart.setOption(option(), true)
-        window.addEventListener('resize', resize)
-      }
+      // 等 DOM（含错误态切换后的重建）就绪再 init，避免拿到 null 容器
+      nextTick(() => {
+        if (container.value) {
+          myChart = init(container.value)
+          myChart.setOption(option(), true)
+          window.addEventListener('resize', resize)
+        }
+      })
     }
+  }).catch(() => {
+    chartError.value = true
   })
+}
+
+// 重试：先清错误态让图表容器重新渲染，待 DOM 就绪后再拉数据并 init
+const retry = async () => {
+  chartError.value = false
+  await nextTick()
+  getBarAndLineChart(props.mounthArr)
 }
 
 watch(() => props.mounthArr, (val) => {
@@ -158,5 +177,17 @@ onBeforeUnmount(() => {
 
   .chart-container {
     height: 100%;
+  }
+
+  // 接口失败占位：只用令牌，居中提示 + 重试
+  .chart-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    height: 100%;
+    font-size: var(--font-sm);
+    color: var(--text-caption);
   }
 </style>

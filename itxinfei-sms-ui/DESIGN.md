@@ -83,12 +83,15 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 
 - **批 sms-ui-19（2026-12-27）**：首次跑起来做截图自查，发现并修掉一个阻断性缺陷。dev server 原配 8080 落在系统端口排除段（8066-8165）报 EACCES，改用 `--port 5173` 启动；后端因仓库不含建库脚本（README 明示「克隆后启动连不上数据源属预期」）无法本地起，接口 502 属预期。截图登录页时发现整页空白：`MForm` 把列上的 `prefixIcon` / `suffixIcon` 字符串（如 `iconfont icon-shouji`）透传给 Element Plus 的 `prefixIcon` prop，EP 用 `resolveDynamicComponent` 当组件解析，抛 `InvalidCharacterError: ... is not a valid name`，导致**所有含 m-form 的页面（含登录页）渲染崩溃**；改为从透传 props 中剔除这两个字段，字符串情形改走 `prefix` / `suffix` 插槽包 `<i>`。同批删掉 `Login.vue` 的多余空列 `{ prop: 'btn' }`（会多渲染一个空输入框）。基线 4→**4**，audit 得分 **80** 不变；`npm run build` 通过（vue-tsc 0 错误）。**遗留：echarts 配色变化因无后端数据未做视觉验证**（图表区域空白）。
 
+- **批 sms-ui-20（2026-12-27）**：修错误页不可达 + 清图表假数据回落。根因定位：`store/index.ts` 的 `menuListForMessage` 末尾无条件 `router.push('/')`，且它在 `App.vue` onMounted 里执行时首次导航尚未结束，`currentRoute` 还是 `START_LOCATION`——任何整页深链（`/403`、`/404`）都被弹回首页；修复为注册 `/:pathMatch(.*)*` → `/404` 兜底（`mainMenu` 里的 `'*'` 从未被注册），`await router.isReady()` 后再判定位置：仅 `initRoute` 存在时恢复目标路径、无真实路由匹配时去 404、首次导航早于动态菜单注入时重新解析一次（否则整页打开首页会被误判无匹配送去 404）。五个图表组件（`ApplicateNum` / `LineChart` / `PieChart` / `BarChartAndLineChart` / `MarketSMSTotal`）统一加「加载失败 + 重试」错误态：删掉写死初值（`1800/1780/20`、`[10,10,10]`、`[0,0,0]`），请求 `catch` 置错误态，`retry` 先清态再等 `nextTick` 让图表容器重建后重新 init（避免拿到 null 容器）；`ApplicateNum` 顶部统计在无数据时显示 `--`。基线 4→**4**，audit 得分 **80** 不变；`vue-tsc` 0 错误、`npm run build` 通过、`npm run ui:check` PASS。实测（整页 navigate）：`/403` 停 403、`/404` 停 404、未知路径 → `/404`、`/` 停在首页且侧栏 9 项渲染、5 个图表区均显示重试占位，点重试不崩。视觉变化需过目：图表区失败时由空白改为「数据加载失败 + 重试」。遗留：接口成功时图表仍无法本地视觉验证（后端起不来，同批 sms-ui-19）。
+
 ## 待收敛项（改动时顺手做，不单独立项）
 
 1. `.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；
 2. 主色三处不一致（`#1F9F85` / `#0bb290` / `#1890ff`）：token 层已定档 `#1F9F85`，剩余历史值随各屏清理逐处替换；
 3. ~~无 28 / 32 字号与阴影变量，统计页大数字目前靠内联样式（清理该屏时一并收）。~~ 已于批 sms-ui-12 补 `--font-2xl:28px` / `--font-3xl:32px` 并收口；
 4. ~~echarts 内部配色（坐标轴 `#999999`、系列橙 / 绿 / 蓝）仍是写死的十六进制，待单独立项统一图表主题。~~ 已于批 sms-ui-18 新建 `styles/echarts-theme.ts` 从令牌读取并收口；
-5. `/403`、`/404` 直接访问被重定向回首页，错误页实际不可达（疑似动态路由 `*` 兜底或菜单加载后的跳转逻辑），批 sms-ui-16 的错误页改动目前无法在浏览器里亲眼验证；
-6. 首页图表接口失败时回落到写死的假数据（如 `ApplicateNum` 的 1800 / 1780 / 20），与「不编造数据冒充真实」相悖，需改为空态 + 重试；
+5. ~~`/403`、`/404` 直接访问被重定向回首页，错误页实际不可达（疑似动态路由 `*` 兜底或菜单加载后的跳转逻辑），批 sms-ui-16 的错误页改动目前无法在浏览器里亲眼验证。~~ 已于批 sms-ui-20 收口（真因是菜单加载时机 + 无条件 `push('/')`，详见该批记录）；
+6. ~~首页图表接口失败时回落到写死的假数据（如 `ApplicateNum` 的 1800 / 1780 / 20），与「不编造数据冒充真实」相悖，需改为空态 + 重试。~~ 已于批 sms-ui-20 改为错误态 + 重试（五个图表组件统一）；
+8. `TotalTrafficCom/TotalTrend.vue` 三卡数字接口失败时静默留空，未跟随同批错误态口径，待顺手补；
 7. iconfont 字体文件缺失（`styles/font.scss` 为空、全仓无 woff / ttf），输入框前缀图标不会显示；批 sms-ui-19 已把插槽就位，补齐字体资源即可显示。

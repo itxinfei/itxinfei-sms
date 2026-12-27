@@ -1,7 +1,11 @@
 <template>
   <div class="LineChart">
     <h1>各通道送达率（%）</h1>
-    <div ref="lineChart" class="chart-container"></div>
+    <div v-if="chartError" class="chart-error">
+      <span>数据加载失败</span>
+      <el-button size="small" @click="retry">重试</el-button>
+    </div>
+    <div v-else ref="lineChart" class="chart-container"></div>
   </div>
 </template>
 
@@ -23,6 +27,8 @@ const props = defineProps<{
 
 const lineChart = ref<HTMLElement | null>(null)
 const dataLineList = ref<any>({})
+// 接口失败不再回落写死数据，改为显式错误态 + 重试
+const chartError = ref(false)
 
 const option = () => {
   // 色板从设计令牌读取，逐柱分色
@@ -80,7 +86,7 @@ const option = () => {
         },
         color: (params: any) => palette[params.dataIndex]
       },
-      data: dataLineList.value.rate ? dataLineList.value.rate : [10, 10, 10]
+      data: dataLineList.value.rate || []
     }
   ]
   })
@@ -96,14 +102,27 @@ const getLineChart = (arr?: any) => {
   }
   api.getStatisticsRateForConfig(params).then((res: any) => {
     if (res && res !== null) {
+      chartError.value = false
       dataLineList.value = { ...res }
-      if (lineChart.value) {
-        myChart = init(lineChart.value)
-        myChart.setOption(option(), true)
-        window.addEventListener('resize', resize)
-      }
+      // 等 DOM（含错误态切换后的重建）就绪再 init，避免拿到 null 容器
+      nextTick(() => {
+        if (lineChart.value) {
+          myChart = init(lineChart.value)
+          myChart.setOption(option(), true)
+          window.addEventListener('resize', resize)
+        }
+      })
     }
+  }).catch(() => {
+    chartError.value = true
   })
+}
+
+// 重试：先清错误态让图表容器重新渲染，待 DOM 就绪后再拉数据并 init
+const retry = async () => {
+  chartError.value = false
+  await nextTick()
+  getLineChart(props.mounthArr)
 }
 
 watch(() => props.mounthArr, (val) => {
@@ -150,6 +169,17 @@ onBeforeUnmount(() => {
     }
     .chart-container {
       height: 100%;
+    }
+    // 接口失败占位：只用令牌，居中提示 + 重试
+    .chart-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      height: 100%;
+      font-size: var(--font-sm);
+      color: var(--text-caption);
     }
   }
 </style>

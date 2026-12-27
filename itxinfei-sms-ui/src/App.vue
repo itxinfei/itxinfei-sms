@@ -17,7 +17,8 @@ import { useMainStore } from '@/store'
 const mainStore = useMainStore()
 
 onMounted(() => {
-  mainStore.menuListForMessage()
+  // 同一会话内菜单已加载则不重复拉取，避免重复 addRoute
+  if (!mainStore.menuList.length) mainStore.menuListForMessage()
 })
 </script>
 

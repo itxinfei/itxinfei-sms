@@ -1,7 +1,11 @@
 <template>
   <div class="PieChart">
     <h1>各通道成功量（条）</h1>
-    <div ref="pieChart" class="chart-container"></div>
+    <div v-if="chartError" class="chart-error">
+      <span>数据加载失败</span>
+      <el-button size="small" @click="retry">重试</el-button>
+    </div>
+    <div v-else ref="pieChart" class="chart-container"></div>
   </div>
 </template>
 
@@ -23,6 +27,8 @@ const props = defineProps<{
 
 const pieChart = ref<HTMLElement | null>(null)
 const dataPieList = ref<any[]>([])
+// 接口失败不再回落写死数据，改为显式错误态 + 重试
+const chartError = ref(false)
 
 const option = () => ({
   // 分类色板从设计令牌读取
@@ -41,7 +47,7 @@ const option = () => ({
       radius: [30, 90],
       center: ['50%', '50%'],
       roseType: 'radius',
-      data: dataPieList.value.length ? dataPieList.value : [0, 0, 0],
+      data: dataPieList.value,
       itemStyle: {
         borderWidth: 4,
         borderColor: chartSurfaceColor()
@@ -60,14 +66,27 @@ const getPieChart = (arr?: any) => {
   }
   api.getStatisticsCountForConfig(params).then((res: any) => {
     if (res && res !== null) {
+      chartError.value = false
       dataPieList.value = [...res]
-      if (pieChart.value) {
-        myChart = init(pieChart.value)
-        myChart.setOption(option(), true)
-        window.addEventListener('resize', resize)
-      }
+      // 等 DOM（含错误态切换后的重建）就绪再 init，避免拿到 null 容器
+      nextTick(() => {
+        if (pieChart.value) {
+          myChart = init(pieChart.value)
+          myChart.setOption(option(), true)
+          window.addEventListener('resize', resize)
+        }
+      })
     }
+  }).catch(() => {
+    chartError.value = true
   })
+}
+
+// 重试：先清错误态让图表容器重新渲染，待 DOM 就绪后再拉数据并 init
+const retry = async () => {
+  chartError.value = false
+  await nextTick()
+  getPieChart(props.mounthArr)
 }
 
 watch(() => props.mounthArr, (val) => {
@@ -113,6 +132,17 @@ onBeforeUnmount(() => {
     }
     .chart-container {
       height: 100%;
+    }
+    // 接口失败占位：只用令牌，居中提示 + 重试
+    .chart-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      height: 100%;
+      font-size: var(--font-sm);
+      color: var(--text-caption);
     }
   }
 </style>

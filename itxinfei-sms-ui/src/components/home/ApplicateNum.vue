@@ -4,12 +4,16 @@
     <div class="num-message">
       <p>
         <span class="success">成功：&nbsp;</span>
-        <span class="success tetails">{{dataInfo.success}}</span>
+        <span class="success tetails">{{ dataInfo.success ?? '--' }}</span>
         <span class="fail">失败：&nbsp;</span>
-        <span class="fail">{{dataInfo.fail}}</span>
+        <span class="fail">{{ dataInfo.fail ?? '--' }}</span>
       </p>
     </div>
-    <div id="erectBarChart" ref="erectBarChartRef" class="chart-container"></div>
+    <div v-if="chartError" class="chart-error">
+      <span>数据加载失败</span>
+      <el-button size="small" @click="retry">重试</el-button>
+    </div>
+    <div v-else id="erectBarChart" ref="erectBarChartRef" class="chart-container"></div>
   </div>
 </template>
 
@@ -26,13 +30,16 @@ const props = defineProps<{
   mounthArr?: Array<string>
 }>()
 
+// 初值不再写死演示数字：无数据时显示 '--'，接口失败有独立错误态
 const dataInfo = ref<any>({
-  count: 1800,
-  success: 1780,
-  fail: 20
+  count: null,
+  success: null,
+  fail: null
 })
 
 const dataApplicList = ref<any>({})
+// 接口失败不再回落写死数据，改为显式错误态 + 重试
+const chartError = ref(false)
 
 const erectBarChartRef = ref<HTMLElement | null>(null)
 
@@ -107,27 +114,39 @@ const getErectBarChart = (arr?: Array<string>) => {
   }
   api.getStatisticsTop10(params).then((res: any) => {
     if (res && res !== null) {
-
+      chartError.value = false
       dataApplicList.value = {
         ...res
       }
       dataInfo.value = {
         ...res.dataInfo
       }
-      const dom = erectBarChartRef.value
-      const myChart = echarts.init(dom)
-      myChart.setOption(option.value, true)
-      const onResize = () => {
-        myChart.resize()
-      }
-      window.addEventListener('resize', onResize)
-      // 组件销毁前移除监听，避免内存泄漏
-      onBeforeUnmount(() => {
-        window.removeEventListener('resize', onResize)
-        myChart.dispose()
+      // 等 DOM（含错误态切换后的重建）就绪再 init，避免拿到 null 容器
+      nextTick(() => {
+        const dom = erectBarChartRef.value
+        const myChart = echarts.init(dom)
+        myChart.setOption(option.value, true)
+        const onResize = () => {
+          myChart.resize()
+        }
+        window.addEventListener('resize', onResize)
+        // 组件销毁前移除监听，避免内存泄漏
+        onBeforeUnmount(() => {
+          window.removeEventListener('resize', onResize)
+          myChart.dispose()
+        })
       })
     }
+  }).catch(() => {
+    chartError.value = true
   })
+}
+
+// 重试：先清错误态让图表容器重新渲染，待 DOM 就绪后再拉数据并 init
+const retry = async () => {
+  chartError.value = false
+  await nextTick()
+  getErectBarChart(props.mounthArr)
 }
 
 watch(
@@ -187,6 +206,17 @@ onMounted(() => {
     }
     .chart-container {
       height: 100%;
+    }
+    // 接口失败占位：只用令牌，居中提示 + 重试
+    .chart-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      height: 100%;
+      font-size: var(--font-sm);
+      color: var(--text-caption);
     }
   }
 </style>
