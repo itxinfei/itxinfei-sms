@@ -91,10 +91,12 @@ token 唯一真源是 **`src/styles/tokens.css`**，由 `src/styles/index.scss` 
 
 - **批 sms-ui-23（2026-12-27）**：`TotalTrafficCom/TotalTrend.vue` 三卡错误态收口。原先接口失败时三个数字静默留空（连加载中没有占位），现与同屏五个图表统一：新增 `chartError`，成功首行置 false 并 `Object.assign` 数据、`catch` 置 true；模板加 `<div v-if="chartError" class="chart-error">数据加载失败 + 重试</div>` 与 `<template v-else>` 包住三卡；三个数字改 `?? '--'` 占位；新增 `retry()`（清态后按当前 `mounthArr` 重新拉取）。样式 `.chart-error` 只用令牌（gap `--space-4`、字号 `--font-sm`、色 `--text-caption`）。基线 4→**4**，audit 得分 **79** 不变；`vue-tsc` 0 错误、`npm run build` 通过、`ui:check` PASS。实测（无后端）：首页「总发送量趋势」区显示「数据加载失败 + 重试」，点重试不崩、仍停在错误态（接口还是失败属预期）；截图确认三卡被错误占位替换。视觉变化需过目：接口失败时该区域由三卡空白改为整块居中错误提示。
 
+- **批 sms-ui-24（2026-12-27）**：全局样式收口——删死规则 `.button`、主色三处历史值统一到 `--brand`。盘点结果：`.button{width:102px;height:36px;background:#0bb290;...}` 在 `styles/element-ui.scss` 里定义但全仓无任何 `class="button"` 使用（模板里只有 `btn-sty` / `btn-img` / `btn-style` 等），属死规则，整条删除；主色 `#0bb290` / `rgba(11,178,144,1)`（element-ui.scss 的按钮、输入框 focus 边框、日期表、下拉选中色，index.scss 的分页选中/悬停、suffix hover 边框）与 `common.scss` 的 `$menu-active-text:#1890ff`（仅注释引用、无实际用途）全部改为 `var(--brand)`；`common.scss` 的 `$menu-background-color` / `$menu-background-hover` 也由字面量 `#1F9F85` 改走 `var(--brand)`。基线 4→**4**，audit 得分 79→**80**（裸色 24→20，裸 px 种 84→83）；`vue-tsc` 0 错误、`npm run build` 通过、`ui:check` PASS。验证方式：构建产物 CSS 里 `.el-button--primary{color:#fff;background-color:var(--brand)!important;border-color:var(--brand)!important}`、`.el-date-table td.start-date span{background-color:var(--brand)}`，旧字面量（`#0bb290` / `rgba(11,178,144` / `#1890ff`）出现次数为 **0**。视觉变化需过目：主色由偏蓝的 `#0bb290` 收敛为定档 `#1f9f85`（略偏暖绿），按钮 / 输入框聚焦边框 / 日期与分页选中色同步变化。
+
 ## 待收敛项（改动时顺手做，不单独立项）
 
-1. `.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；
-2. 主色三处不一致（`#1F9F85` / `#0bb290` / `#1890ff`）：token 层已定档 `#1F9F85`，剩余历史值随各屏清理逐处替换；
+1. ~~`.el-button--primary` 与 `.button` 两套按钮样式并存，新页面只用 `type="primary"`；~~ 已于批 sms-ui-24 收口（`.button` 全仓无使用，整条删除）；
+2. ~~主色三处不一致（`#1F9F85` / `#0bb290` / `#1890ff`）：token 层已定档 `#1F9F85`，剩余历史值随各屏清理逐处替换；~~ 已于批 sms-ui-24 收口（历史值全部改走 `var(--brand)`，dist 旧字面量为 0）；
 3. ~~无 28 / 32 字号与阴影变量，统计页大数字目前靠内联样式（清理该屏时一并收）。~~ 已于批 sms-ui-12 补 `--font-2xl:28px` / `--font-3xl:32px` 并收口；
 4. ~~echarts 内部配色（坐标轴 `#999999`、系列橙 / 绿 / 蓝）仍是写死的十六进制，待单独立项统一图表主题。~~ 已于批 sms-ui-18 新建 `styles/echarts-theme.ts` 从令牌读取并收口；
 5. ~~`/403`、`/404` 直接访问被重定向回首页，错误页实际不可达（疑似动态路由 `*` 兜底或菜单加载后的跳转逻辑），批 sms-ui-16 的错误页改动目前无法在浏览器里亲眼验证。~~ 已于批 sms-ui-20 收口（真因是菜单加载时机 + 无条件 `push('/')`，详见该批记录）；
