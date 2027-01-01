@@ -10,7 +10,7 @@ package com.itxinfei.sms.util;
  * <p>注意：发送服务（itxinfei-sms-api）鉴权用的 accessKeySecret 直接读库，
  * 不经过管理端接口，因此这里的脱敏不影响正常发短信。
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public final class SecretMaskUtil {
 
