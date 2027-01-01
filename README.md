@@ -187,7 +187,7 @@
 - 三个服务的 `bootstrap.yml` 均接入 Nacos（`spring.cloud.nacos.config` + `discovery`），共享 `common.yml`、`redis.yml`、`mysql.yml`（server 共享 `common.yml`、`mysql.yml`）；本地 `bootstrap-dev.yml` 为空文件，**端口与数据源等运行配置由 Nacos 配置中心下发**，本地代码未写死 `server.port`。
 - 旧版文档标注的管理 / 接入 / 发送端口 **8770 / 8771 / 8772** 来自历史部署约定；当前仓库以 Nacos 配置为准，首次部署请在 Nacos 中核对各服务 `server.port` 与 `context-path`。
 - `itxinfei-sms-ui/vite.config.ts` 开发服务器端口 8080，`/development` 代理到 `http://localhost:8770`，`/test`、`/preissue`、`/production` 代理到旧测试服务器 `161.189.19.206:8770`（历史地址，部署时替换为实际 manage 地址）。
-- 仓库根目录 `assets/` 下保留 2019 年的功能结构图、整体架构图与表结构图（PNG），是早期设计资料，不是当前系统 UI 截图。
+- 仓库根目录 `assets/` 的早期设计截图已于 2027-01-01 移除（含第三方环境界面，非本项目资产）；表结构与模块结构以实体 / Mapper 与 [`docs/sms-architecture.svg`](docs/sms-architecture.svg) 为准。
 
 </details>
 
@@ -227,7 +227,7 @@ mvn -DskipTests clean install
 **第 2 步：准备 Nacos 配置与数据库。**
 
 - 在 Nacos 中创建命名空间与 `common.yml`、`redis.yml`、`mysql.yml`（server 为 `common.yml`、`mysql.yml`），配置 MySQL、Redis、Nacos 地址与短信通道参数；各服务 `bootstrap.yml` 通过 Maven 占位符（`@pom.nacos.ip@`、`@pom.nacos.port@`、`@pom.nacos.namespace@`、`@pom.profile.name@`）注入，构建时由 profile 替换。
-- 业务表**未附带 `.sql` 建表脚本**（全仓仅 `docs/sql/sys_user.sql` 一份，为管理端登录鉴权所需），其余表结构可参考 `assets/` 下早期表结构图与实体 / Mapper 自行建表。
+- 业务表**未附带 `.sql` 建表脚本**（全仓仅 `docs/sql/sys_user.sql` 一份，为管理端登录鉴权所需），其余表结构可参考实体 / Mapper 自行建表。
 
 **第 3 步：按依赖顺序启动服务。**
 
@@ -266,7 +266,6 @@ npm run build      # vue-tsc 类型检查 + vite 打包到 dist/
 | --- | --- |
 | 在线演示（运营后台 / 业务方控制台 / 监控大屏） | [`docs/demo/`](docs/demo/)（部署产物见官网 `/demo/`） |
 | 分层架构图 | [`docs/sms-architecture.svg`](docs/sms-architecture.svg) |
-| 早期功能 / 架构 / 表结构资料图 | [`assets/`](assets/)（2019 年设计资料，非当前 UI 截图） |
 | 官网静态产物（Astro 构建） | [`docs/index.html`](docs/index.html)（源码在 Astro 母版工程，勿手改构建产物） |
 | 商业交付方案 | [`docs/paid/商业交付方案-sms.md`](docs/paid/商业交付方案-sms.md)　|　[Word 版](docs/paid/商业交付方案-sms.docx) |
 | 贡献指南 | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
@@ -280,13 +279,12 @@ npm run build      # vue-tsc 类型检查 + vite 打包到 dist/
 诚实说清楚，免得你踩坑：
 
 - **演示站是静态 mock，不是可运行后端**：`docs/demo/` 三端数据全为前端假数据，不连 api / manage / server，不能验证短信发送、通道切换、签名审核与统计口径。
-- **建库 SQL 仅一份**：`docs/sql/sys_user.sql`（管理端登录账号，鉴权必需，不含业务数据）；其余 MySQL 表结构需按实体、Mapper 与 `assets/` 早期表结构图自行整理；Nacos 配置中心的 `common.yml / redis.yml / mysql.yml` 也需自行准备。
+- **建库 SQL 仅一份**：`docs/sql/sys_user.sql`（管理端登录账号，鉴权必需，不含业务数据）；其余 MySQL 表结构需按实体与 Mapper 自行整理；Nacos 配置中心的 `common.yml / redis.yml / mysql.yml` 也需自行准备。
 - **端口与运行配置依赖 Nacos**：本地 `bootstrap-dev.yml` 为空，`server.port`、数据源、Redis、短信凭据均由 Nacos 下发；旧文档的 8770 / 8771 / 8772 是历史约定，部署以 Nacos 实际配置为准。
 - **通道自动切换未在完整环境验证**：代码含通道抽象与阿里云短信 SDK 集成，但多通道选举、故障自动切换、发送重试与对账的运行时效果未在真实短信通道与完整中间件环境跑通。
 - **前端代理含历史测试地址**：`itxinfei-sms-ui/vite.config.ts` 的 `/test`、`/preissue`、`/production` 指向 `161.189.19.206:8770`，联调前需替换；前端 `dist/` 为历史构建产物，源码改动后需重新 `npm run build`。
 - **无容器编排文件**：仓库未提供 Dockerfile 或 docker-compose（2026-12-19 实测），旧版 README 中「Docker 配置部署」的说法已不适用。
 - **无压测报告与安全审计**：关键数字是源码结构与本机编译统计，不是性能或生产数据；项目用于学习与二次开发参考，接真实短信通道前请自行完成容量、安全、密钥与备份评估。
-- **历史资料保留**：`assets/` 下为早期设计截图，部分命名与当前模块结构不一致，仅作参考。
 
 ---
 

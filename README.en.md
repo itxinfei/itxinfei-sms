@@ -100,7 +100,7 @@ The figures below come from the repository source and README; they are structure
 ## Local startup
 
 1. Prepare MySQL, Redis, RabbitMQ and Nacos, and configure connection addresses in each service's `application*.yml`.
-2. Initialise SMS database tables (see the table-structure diagrams under `assets/` and the project SQL).
+2. Initialise SMS database tables (see the entity classes, mappers and the project SQL).
 3. Run `mvn clean install` at the root to build all modules.
 4. Start Nacos and RabbitMQ first, then start manage (8770), api (8771) and server (8772) in order; or use the provided Docker configuration.
 
@@ -138,7 +138,6 @@ The figures below come from the repository source and README; they are structure
 
 - The online demo uses mock data; real SMS sending requires SMS-channel accounts and keys, and the repository contains no real credentials.
 - No load-test report or performance figures are attached; the numbers above are structure and version statistics, not performance data.
-- Images under `assets/` are function-structure, table-structure and SMS-style screenshots, not backend UI screenshots, so they are not counted as interface screenshots.
 - The project is for learning and secondary-development reference, with no production-grade security audit.
 
 ## License
