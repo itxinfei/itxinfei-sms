@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * 短信签名
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 @Service

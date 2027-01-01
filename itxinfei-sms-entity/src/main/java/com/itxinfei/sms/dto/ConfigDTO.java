@@ -10,7 +10,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 /**
  * 配置表
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 @Data

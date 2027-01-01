@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * 黑名单
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 public interface BlackListService extends IService<BlackListEntity> {

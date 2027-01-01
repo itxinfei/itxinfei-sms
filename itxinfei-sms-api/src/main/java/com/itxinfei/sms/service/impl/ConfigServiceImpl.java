@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * 通道配置
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 @Service

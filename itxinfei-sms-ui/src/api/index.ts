@@ -63,7 +63,7 @@ export class Api {
   uploadFile: Method
 
   constructor () {
-    this.login = createApiMethod({ url: baseUrl + '/user/login' })
+    this.login = createApiMethod({ url: baseUrl + '/user/login', method: 'post' })
 
     /**
      * 统计部分-发送量趋势

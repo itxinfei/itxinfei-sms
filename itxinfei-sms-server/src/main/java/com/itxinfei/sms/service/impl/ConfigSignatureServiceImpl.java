@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 /**
  * 配置—签名表
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 @Service

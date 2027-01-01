@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 /**
  * 通道配置表
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 @Service

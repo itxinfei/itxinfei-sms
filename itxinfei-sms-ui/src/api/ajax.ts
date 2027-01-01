@@ -9,6 +9,7 @@
 import axios, { AxiosInstance } from 'axios'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useMainStore } from '@/store'
+import Cookies from 'js-cookie'
 
 let isRest = false
 const instance = axios.create({
@@ -16,6 +17,9 @@ const instance = axios.create({
   timeout: 60000
 })
 instance.interceptors.request.use(config => {
+  // 会话令牌：写入 Authorization 头（后端 SessionHolder 同时兼容 Cookie sessionToken）
+  const sessionToken = Cookies.get('sessionToken')
+  if (sessionToken) config.headers.Authorization = sessionToken
   const data = {}
   if (!config.data) config.data = {}
   if (config.method === 'get' || config.method === 'delete') {
@@ -28,7 +32,6 @@ instance.interceptors.request.use(config => {
     const baseURL = 'development'
     if (baseURL.startsWith('http')) {
       config.baseURL = 'localhttp'
-      config.headers.token = 'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIzIiwiYWNjb3VudCI6InBpbmRhIiwibmFtZSI6IuW5s-WPsOeuoeeQhuWRmCIsIm9yZ2lkIjoxMDAsInN0YXRpb25pZCI6MTAwLCJleHAiOjE2MDI1MjkwMjR9.J-ozSUoFfDyoUZLdlTj75x07RRKWiF36j_FM8mnuwe11bWpeqic_P8LHeya4TSqutlLhx29AgYnvCId_H1G45KtcUmwvuAH8L9EOo5y2PIZydMmB6PsV29ZEpUdECeh4aINgQuRH3f3iOt6eH0xxXEowGEVwZ9gg8NevwGqy1R4'
       config.headers.localhttp = baseURL + (config.url || '').replace('/services/', '/service/').replace('/files/', '/file/')
     } else {
       config.baseURL = baseURL
@@ -92,6 +95,11 @@ instance.interceptors.response.use(response => {
         config.showMsg && msg && ElMessage.success(msg)
         return res.data
       }
+      if (String(res.code) === '401') {
+        ElMessage.error('登录已过期，请重新登录')
+        useMainStore().logout()
+        return Promise.reject(res)
+      }
       if (String(res.code) === '503' && !isRest) {
         isRest = true
         return ElMessageBox.confirm('长时间无操作，系统超时，需重新登录', '确定登出', {
@@ -111,6 +119,12 @@ instance.interceptors.response.use(response => {
   }
 }, error => {
   if (error.config && error.config.hideLoading) error.config.hideLoading()
+  // HTTP 401：会话缺失或过期，统一回登录页
+  if (error.response && error.response.status === 401) {
+    ElMessage.error('未登录或登录已过期')
+    useMainStore().logout()
+    return Promise.reject(error)
+  }
   ElMessage.error(error.message)
   return Promise.reject(error)
 })

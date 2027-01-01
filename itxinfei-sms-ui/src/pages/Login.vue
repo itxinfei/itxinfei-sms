@@ -85,10 +85,12 @@ const formColumns = computed(() => {
 })
 
 function submitForm () {
-  ruleFormRef.value?.validate().then((res: any) => {
-    if (ruleForm.loginName === '13800000000' && ruleForm.password === '123456') {
-      mainStore.login()
+  ruleFormRef.value?.validate().then(async () => {
+    try {
+      await mainStore.login(ruleForm.loginName, ruleForm.password)
       router.push('/')
+    } catch (e) {
+      // 失败提示已由请求拦截器统一弹出
     }
   })
 }

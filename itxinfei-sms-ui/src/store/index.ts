@@ -13,7 +13,9 @@ import api from '@/api'
 export const useMainStore = defineStore('main', () => {
   const loading = ref(false)
   const windowSize = ref<{ width: number; height: number } | null>(null)
-  const token = ref<string | undefined>(Cookies.get('st-creditech.com.session'))
+  // 会话令牌存 Cookie（后端 SessionHolder 读取该 Cookie 或 Authorization 请求头）
+  const TOKEN_COOKIE = 'sessionToken'
+  const token = ref<string | undefined>(Cookies.get(TOKEN_COOKIE))
   const isCollapse = ref(false)
   const menuList = ref<any[]>([])
   const mainMenuRef = ref(mainMenu)
@@ -54,8 +56,10 @@ export const useMainStore = defineStore('main', () => {
   }
   const setToken = (t: string | undefined) => {
     token.value = t
-    if (!t) {
-      Cookies.remove('sessionToken')
+    if (t) {
+      Cookies.set(TOKEN_COOKIE, t)
+    } else {
+      Cookies.remove(TOKEN_COOKIE)
     }
   }
   const setIsCollapse = (v: boolean) => {
@@ -117,15 +121,18 @@ export const useMainStore = defineStore('main', () => {
     }
   }
 
-  // 原 store.actions.login
-  const login = async () => {
-    Cookies.set('sessionToken', 'abcdefghigklm')
-    setToken('abcdefghigklm')
+  // 登录：调用真实接口换取会话令牌，成功后加载动态菜单
+  const login = async (loginName: string, password: string) => {
+    const res: any = await api.login({ loginName, password })
+    setToken(res?.token)
     await menuListForMessage()
   }
 
+  // 登出：清理本地会话并回到登录页
   const logout = () => {
     setLogout(false)
+    setToken(undefined)
+    router.push('/login').catch(() => {})
   }
 
   return {

@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.SignatureEntity;
 /**
  * 签名表
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 public interface SignatureService extends IService<SignatureEntity> {

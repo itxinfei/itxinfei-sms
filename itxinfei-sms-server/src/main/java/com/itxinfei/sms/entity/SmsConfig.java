@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 /**
  * 短信配置信息
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @Schema(description = "短信配置信息")

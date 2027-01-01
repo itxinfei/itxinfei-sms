@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.TimingPushEntity;
 /**
  * 定时发送
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 public interface TimingPushService extends IService<TimingPushEntity> {

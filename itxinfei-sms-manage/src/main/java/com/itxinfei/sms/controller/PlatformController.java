@@ -9,6 +9,7 @@ import com.itxinfei.sms.tools.database.mybatis.conditions.query.LbqWrapper;
 import com.itxinfei.sms.dto.PlatformDTO;
 import com.itxinfei.sms.entity.PlatformEntity;
 import com.itxinfei.sms.service.PlatformService;
+import com.itxinfei.sms.util.SecretMaskUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ import io.swagger.v3.oas.annotations.Operation;
 /**
  * 配置表
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 @RestController
@@ -38,7 +39,7 @@ public class PlatformController extends BaseController {
      * [查询] 分页查询
      *
      * @return
-     * @author itxinfei
+     * @author itxinfei（心飞为你飞）
      *
      */
     @GetMapping("page")
@@ -56,6 +57,8 @@ public class PlatformController extends BaseController {
                 .orderByDesc(PlatformEntity::getIsActive, PlatformEntity::getCreateTime);
 
         platformService.page(page, wrapper);
+        // 密钥不回显：统一替换为固定掩码，避免随列表接口外泄
+        page.getRecords().forEach(item -> item.setAccessKeySecret(SecretMaskUtil.mask(item.getAccessKeySecret())));
         return success(page);
     }
 
@@ -63,6 +66,9 @@ public class PlatformController extends BaseController {
     @Operation(summary = "信息")
     public R<PlatformEntity> get(@PathVariable("id") String id) {
         PlatformEntity data = platformService.getById(id);
+        if (data != null) {
+            data.setAccessKeySecret(SecretMaskUtil.mask(data.getAccessKeySecret()));
+        }
 
         return R.success(data);
     }
@@ -92,6 +98,12 @@ public class PlatformController extends BaseController {
         PlatformEntity platform = platformService.getByName(entity.getName());
         if (platform != null && !platform.getId().equals(entity.getId())) {
             return R.fail("应用名称重复");
+        }
+
+        // 密钥不回显：提交值若为掩码或空，回填库中原值，避免掩码被写库
+        if (SecretMaskUtil.maskedOrBlank(entity.getAccessKeySecret())) {
+            PlatformEntity origin = platformService.getById(entity.getId());
+            entity.setAccessKeySecret(origin == null ? null : origin.getAccessKeySecret());
         }
 
         platformService.updateById(entity);

@@ -1,5 +1,5 @@
 /**
- * Copyright 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import java.io.StringWriter;
 /**
  * Exception工具类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class ExceptionUtils {
 

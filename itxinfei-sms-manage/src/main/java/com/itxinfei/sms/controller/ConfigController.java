@@ -17,6 +17,7 @@ import com.itxinfei.sms.entity.ConfigSignatureEntity;
 import com.itxinfei.sms.entity.ConfigTemplateEntity;
 import com.itxinfei.sms.entity.base.BaseEntity;
 import com.itxinfei.sms.service.*;
+import com.itxinfei.sms.util.SecretMaskUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
@@ -33,7 +34,7 @@ import io.swagger.v3.oas.annotations.Operation;
 
 /**
  * 配置表
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 @RestController
@@ -77,6 +78,8 @@ public class ConfigController extends BaseController {
                 .orderByAsc(ConfigEntity::getLevel);
 
         configService.page(page, wrapper);
+        // 密钥不回显：统一替换为固定掩码，避免随列表接口外泄
+        page.getRecords().forEach(item -> item.setAccessKeySecret(SecretMaskUtil.mask(item.getAccessKeySecret())));
         return success(page);
     }
 
@@ -93,6 +96,8 @@ public class ConfigController extends BaseController {
         }
         ConfigDTO configDTO = new ConfigDTO();
         BeanUtils.copyProperties(data, configDTO);
+        // 密钥不回显：统一替换为固定掩码，避免随详情接口外泄
+        configDTO.setAccessKeySecret(SecretMaskUtil.mask(configDTO.getAccessKeySecret()));
 
         Map params = new HashMap();
         params.put("configId", id);
@@ -149,6 +154,12 @@ public class ConfigController extends BaseController {
         ConfigEntity config = configService.getByName(entity.getName());
         if (config != null && !config.getId().equals(entity.getId())) {
             return R.fail("通道名称重复");
+        }
+
+        // 密钥不回显：提交值若为掩码或空，回填库中原值，避免掩码被写库
+        if (SecretMaskUtil.maskedOrBlank(entity.getAccessKeySecret())) {
+            ConfigEntity origin = configService.getById(entity.getId());
+            entity.setAccessKeySecret(origin == null ? null : origin.getAccessKeySecret());
         }
 
         //根据id修改配置信息

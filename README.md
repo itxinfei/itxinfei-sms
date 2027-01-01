@@ -227,7 +227,7 @@ mvn -DskipTests clean install
 **第 2 步：准备 Nacos 配置与数据库。**
 
 - 在 Nacos 中创建命名空间与 `common.yml`、`redis.yml`、`mysql.yml`（server 为 `common.yml`、`mysql.yml`），配置 MySQL、Redis、Nacos 地址与短信通道参数；各服务 `bootstrap.yml` 通过 Maven 占位符（`@pom.nacos.ip@`、`@pom.nacos.port@`、`@pom.nacos.namespace@`、`@pom.profile.name@`）注入，构建时由 profile 替换。
-- 仓库**未附带 `.sql` 建表脚本**（2026-12-19 实测 0 个 `.sql`），表结构可参考 `assets/` 下早期表结构图与实体 / Mapper 自行建表。
+- 业务表**未附带 `.sql` 建表脚本**（全仓仅 `docs/sql/sys_user.sql` 一份，为管理端登录鉴权所需），其余表结构可参考 `assets/` 下早期表结构图与实体 / Mapper 自行建表。
 
 **第 3 步：按依赖顺序启动服务。**
 
@@ -254,7 +254,7 @@ npm run build      # vue-tsc 类型检查 + vite 打包到 dist/
 - `itxinfei-sms-ui/vite.config.ts` 中 `/test`、`/preissue`、`/production` 代理指向历史测试服务器 `161.189.19.206:8770`，部署 / 联调时替换为实际 manage 地址。
 - Nacos、MySQL、Redis、阿里云短信 AccessKey 等敏感配置走配置中心或环境变量，不要把真实密钥提交进仓库；开发默认口令不得用于生产。
 
-**只想看界面、不起后端：** 直接访问[在线演示](https://itxinfei-sms.pages.dev/demo/)，入口访问码 `itxinfei`（Cloudflare 与 GitHub Pages 一致）；登录页账号密码已预填、仅作示意，直接点「登录」即可（静态演示不校验密码），所有写操作只在前端模拟。
+**只想看界面、不起后端：** 直接访问[在线演示](https://itxinfei-sms.pages.dev/demo/)，入口访问码 `itxinfei`（Cloudflare 与 GitHub Pages 一致）；登录页账号密码已预填、仅作示意，直接点「登录」即可（静态演示不校验密码），所有写操作只在前端模拟。真实后端启动前需先执行 `docs/sql/sys_user.sql` 建表，用自动初始化的 `admin` 账号登录（见「系统管理服务」一节说明）。
 
 > 以上启动步骤依据 `pom.xml`、`bootstrap.yml`、`vite.config.ts` 与启动类整理；Nacos 配置中心、通道切换与阿里云短信下发未在完整中间件环境跑通，首次启动请以各服务日志为准。
 
@@ -280,7 +280,7 @@ npm run build      # vue-tsc 类型检查 + vite 打包到 dist/
 诚实说清楚，免得你踩坑：
 
 - **演示站是静态 mock，不是可运行后端**：`docs/demo/` 三端数据全为前端假数据，不连 api / manage / server，不能验证短信发送、通道切换、签名审核与统计口径。
-- **未附建库 SQL**：全仓 0 个 `.sql` 文件，MySQL 表结构需按实体、Mapper 与 `assets/` 早期表结构图自行整理；Nacos 配置中心的 `common.yml / redis.yml / mysql.yml` 也需自行准备。
+- **建库 SQL 仅一份**：`docs/sql/sys_user.sql`（管理端登录账号，鉴权必需，不含业务数据）；其余 MySQL 表结构需按实体、Mapper 与 `assets/` 早期表结构图自行整理；Nacos 配置中心的 `common.yml / redis.yml / mysql.yml` 也需自行准备。
 - **端口与运行配置依赖 Nacos**：本地 `bootstrap-dev.yml` 为空，`server.port`、数据源、Redis、短信凭据均由 Nacos 下发；旧文档的 8770 / 8771 / 8772 是历史约定，部署以 Nacos 实际配置为准。
 - **通道自动切换未在完整环境验证**：代码含通道抽象与阿里云短信 SDK 集成，但多通道选举、故障自动切换、发送重试与对账的运行时效果未在真实短信通道与完整中间件环境跑通。
 - **前端代理含历史测试地址**：`itxinfei-sms-ui/vite.config.ts` 的 `/test`、`/preissue`、`/production` 指向 `161.189.19.206:8770`，联调前需替换；前端 `dist/` 为历史构建产物，源码改动后需重新 `npm run build`。

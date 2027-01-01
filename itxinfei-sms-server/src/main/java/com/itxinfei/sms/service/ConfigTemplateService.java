@@ -6,7 +6,7 @@ import com.itxinfei.sms.entity.ConfigTemplateEntity;
 /**
  * 配置—模板表
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  *
  */
 public interface ConfigTemplateService extends IService<ConfigTemplateEntity> {
