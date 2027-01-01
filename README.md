@@ -270,7 +270,7 @@ npm run build      # vue-tsc 类型检查 + vite 打包到 dist/
 | 商业交付方案 | [`docs/paid/商业交付方案-sms.md`](docs/paid/商业交付方案-sms.md)　|　[Word 版](docs/paid/商业交付方案-sms.docx) |
 | 贡献指南 | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 开源协议 | [`LICENSE`](LICENSE)（Apache-2.0） |
-| 公众号二维码 | [`wechat-qr.jpg`](wechat-qr.jpg) |
+| 个人主页二维码 | [`wechat-qr.jpg`](wechat-qr.jpg) |
 
 ---
 
@@ -316,7 +316,7 @@ Apache-2.0 开源，源码自由使用，这部分不收费。上面边界那节
 - 微信公众号：心飞为你飞（回复 `itxinfei-sms` 获取演示入口与资料）
 
 <div align="center">
-  <img src="wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="160"/>
+  <img src="wechat-qr.jpg" alt="心飞为你飞 个人主页二维码" width="160"/>
 </div>
 
 - Gitee：[gitee.com/itxinfei/itxinfei-sms](https://gitee.com/itxinfei/itxinfei-sms)
