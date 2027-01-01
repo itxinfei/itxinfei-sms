@@ -1,4 +1,10 @@
 /**
+ * Copyright (c) 2019 联智合创 All rights reserved.
+ * <p>
+ * http://www.witlinked.com
+ * <p>
+ * 版权所有，侵权必究！
+ *
  * Copyright 2026 itxinfei
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
